@@ -7,6 +7,7 @@ import { ETICHETE, type Rol } from "@/lib/tipuri";
 export type ProcentBaza = { categorie: string; rol: string; procent: number | null };
 
 const RANDURI: { categorie: string; eticheta: string; nota?: string }[] = [
+  { categorie: "crm", eticheta: "CRM" },
   { categorie: "site", eticheta: "Site" },
   { categorie: "automatizari", eticheta: "Automatizări" },
   { categorie: "1la1", eticheta: "1 la 1" },

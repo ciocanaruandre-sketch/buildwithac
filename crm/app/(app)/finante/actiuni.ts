@@ -11,7 +11,7 @@ import type { Rol } from "@/lib/tipuri";
 
 const NEPERMIS = "Nu ai voie să faci asta.";
 const UUID = /^[0-9a-f-]{36}$/;
-const CATEGORII = ["site", "automatizari", "1la1", "altceva", "mentenanta"] as const;
+const CATEGORII = ["crm", "site", "automatizari", "1la1", "altceva", "mentenanta"] as const;
 const ROLURI_CU_PROCENT: Rol[] = ["caller", "closer", "constructor"];
 
 /** Doar Adminul: toate comisioanele neplătite ale omului devin plătite azi (minusurile se scad din ele). */

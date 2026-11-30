@@ -44,7 +44,7 @@ export function TextAdsManager({ deschis = false }: { deschis?: boolean }) {
           titlu="Linkul reclamei"
           unde={
             <>
-              Duce direct la formular, cu serviciul ales. În loc de <code>site</code> poți pune <code>automatizari</code>, <code>1la1</code> sau <code>altceva</code>.
+              Duce direct la formular, cu serviciul ales. În loc de <code>site</code> poți pune <code>crm</code>, <code>automatizari</code>, <code>1la1</code> sau <code>altceva</code>.
             </>
           }
           text={LINK}

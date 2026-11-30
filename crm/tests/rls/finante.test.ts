@@ -78,7 +78,7 @@ describe("finanțe: tabelele și permisiunile", () => {
     }
     const a = await conecteazaCa("admin");
     expect((await a.from("transe").select("id").eq("proiect_id", proiectId)).data).toHaveLength(1);
-    expect((await a.from("procente_baza").select("rol")).data).toHaveLength(15);
+    expect((await a.from("procente_baza").select("rol")).data).toHaveLength(18);
     const ins = await a.from("transe").insert({ proiect_id: proiectId, tip: "extra", eticheta: "Tranșă", suma_lei: 100, scadenta: azi() }).select("id");
     expect(ins.error).toBeNull();
   });
