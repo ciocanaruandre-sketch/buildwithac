@@ -31,6 +31,8 @@ export function Calculator() {
   return (
     <section className="calc bgs" id="calculator">
       <Aurora />
+      {/* centrat ca formularul de colaborare (.colab-in), ca pe ecranele late să nu rămână lipit în stânga */}
+      <div className="calc-lat">
       <div className="eb">Calculator</div>
       <h2>Cât poți câștiga dacă nu mai faci totul <span className="serif gtxt">manual?</span></h2>
       <div className="calc-in">
@@ -68,6 +70,7 @@ export function Calculator() {
           <p className="bon-nota">Estimare prudentă, nu o promisiune. Costul automatizării nu e scăzut din sumă.</p>
           <a className="bon-but" href="#formular" onClick={trimite}>Vreau analiza gratuită <span aria-hidden>→</span></a>
         </div>
+      </div>
       </div>
     </section>
   );

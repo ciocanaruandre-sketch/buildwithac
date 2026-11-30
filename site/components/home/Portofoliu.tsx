@@ -13,7 +13,7 @@ function Foaie({ el, mare }: { el: ElementPortofoliu; mare?: boolean }) {
   const continut = (
     <>
       <div className="im">
-        {el.imagine && <Image src={el.imagine} alt="" fill sizes={mare ? "(max-width: 700px) 100vw, 66vw" : "(max-width: 700px) 80vw, 33vw"} />}
+        {el.imagine && <Image src={el.imagine} alt={el.alt ?? ""} fill sizes={mare ? "(max-width: 700px) 100vw, 66vw" : "(max-width: 700px) 80vw, 33vw"} />}
         <span className={`ctag ${el.tip}`}>{ETICHETE[el.tip]}</span>
         {el.dateDemo && <span className="demo">date demo</span>}
       </div>

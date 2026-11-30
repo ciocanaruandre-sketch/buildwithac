@@ -1,7 +1,8 @@
 /* Fonturile site-ului, ținute pe site (public/fonts/), nu cerute de la Google la build.
    Pe 2026-11-09 build-ul de producție de pe Vercel pica la descărcarea lor de la Google
    („next/font/google queries have exactly one entry”), deși local trecea. Ca pe craftedbyvlad.com.
-   Fișierele: Google Fonts, licența SIL Open Font License; doar latin + latin-ext (ș, ț). */
+   Fișierele: Google Fonts, licența SIL Open Font License; doar latin + latin-ext. Latin-ext e tăiat la ă, ș, ț (și ş, ţ cu sedilă),
+   cu fontTools: de la ~300 KB la ~23 KB. Pentru altă literă, se taie din nou din fișierul întreg (în git, înainte de 2026-11-30). */
 
 :root {
   --nf-unbounded: "Unbounded", system-ui, sans-serif;
@@ -19,7 +20,7 @@
   font-weight: 600;
   font-display: swap;
   src: url(/fonts/unbounded-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Unbounded, latin */
 @font-face {
@@ -37,7 +38,7 @@
   font-weight: 800;
   font-display: swap;
   src: url(/fonts/unbounded-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Unbounded, latin */
 @font-face {
@@ -55,7 +56,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/inter-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Inter, latin */
 @font-face {
@@ -73,7 +74,7 @@
   font-weight: 500;
   font-display: swap;
   src: url(/fonts/inter-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Inter, latin */
 @font-face {
@@ -91,7 +92,7 @@
   font-weight: 600;
   font-display: swap;
   src: url(/fonts/inter-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Inter, latin */
 @font-face {
@@ -109,7 +110,7 @@
   font-weight: 700;
   font-display: swap;
   src: url(/fonts/inter-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Inter, latin */
 @font-face {
@@ -127,7 +128,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Instrument Serif, latin */
 @font-face {
@@ -145,7 +146,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/instrument-serif-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Instrument Serif, latin */
 @font-face {
@@ -163,7 +164,7 @@
   font-weight: 600;
   font-display: swap;
   src: url(/fonts/caveat-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Caveat, latin */
 @font-face {
@@ -181,7 +182,7 @@
   font-weight: 700;
   font-display: swap;
   src: url(/fonts/caveat-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Caveat, latin */
 @font-face {
@@ -199,7 +200,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/anton-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* Anton, latin */
 @font-face {
@@ -217,7 +218,7 @@
   font-weight: 400;
   font-display: swap;
   src: url(/fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* JetBrains Mono, latin */
 @font-face {
@@ -235,7 +236,7 @@
   font-weight: 500;
   font-display: swap;
   src: url(/fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 /* JetBrains Mono, latin */
 @font-face {

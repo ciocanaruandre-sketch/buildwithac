@@ -1,7 +1,8 @@
 /* CALCULATOR: cursoarele în stânga, bonul de casă în dreapta */
 .calc { padding: 110px clamp(20px, 6vw, 90px) 60px; background: #0b0908; overflow-x: clip; }
 .calc h2 { font-family: var(--nf-unbounded); font-weight: 800; font-size: clamp(30px, 4.4vw, 64px); letter-spacing: -.04em; line-height: 1.05; max-width: 900px; }
-.calc-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(30px, 6vw, 90px); align-items: center; margin-top: 44px; max-width: 1140px; }
+.calc-lat { max-width: 1240px; margin: 0 auto; }
+.calc-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(30px, 6vw, 90px); align-items: center; margin-top: 44px; }
 .calc-cursoare { display: flex; flex-direction: column; gap: 22px; }
 .cursor { display: block; }
 .cursor-sus { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; font-size: 15px; line-height: 1.4; color: #e6dcd2; }
