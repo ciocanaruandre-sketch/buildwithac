@@ -25,7 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   PRIMELE.forEach((f) => preload(f, { as: "font", type: "font/woff2", crossOrigin: "anonymous" }));
   return (
     <html lang="ro" className="antialiased">
-      <body className="font-inter bg-ink text-cream min-h-full">
+      {/* data-clarity-mask: în înregistrările Clarity tot textul e ascuns, orice ar fi setat în cont (promis în confidențialitate) */}
+      <body className="font-inter bg-ink text-cream min-h-full" data-clarity-mask="True">
         <LenisProvider>
           <Nav />
           {children}

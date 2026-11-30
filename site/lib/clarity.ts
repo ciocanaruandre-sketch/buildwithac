@@ -14,9 +14,16 @@ export function clarityPeGazda(gazda: string): boolean {
   return GAZDE.has(gazda);
 }
 
+const SCRIPT = (id: string) => `https://www.clarity.ms/tag/${id}`;
+
+/** Clarity e încărcat în pagina asta (chiar dacă alegerea n-a putut fi salvată, de ex. localStorage blocat). */
+export function clarityPornit(): boolean {
+  return document.querySelector('script[src^="https://www.clarity.ms/tag/"]') !== null;
+}
+
 /** Fragmentul oficial Clarity (coada + scriptul), plus semnalul de acord v2. O singură dată pe pagină. */
 export function pornesteClarity(id: string): void {
-  const src = `https://www.clarity.ms/tag/${id}`;
+  const src = SCRIPT(id);
   if (document.querySelector(`script[src="${src}"]`)) return;
   window.clarity =
     window.clarity ||

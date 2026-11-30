@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { citesteAcord, scrieAcord, EVENIMENT_SETARI } from "@/lib/acord";
-import { clarityPeGazda, opresteClarity, pornesteClarity } from "@/lib/clarity";
+import { clarityPeGazda, clarityPornit, opresteClarity, pornesteClarity } from "@/lib/clarity";
 import { SITE } from "@/lib/config";
 
 function pornesteDacaSePoate() {
@@ -39,7 +39,8 @@ export function BannerCookie() {
   };
 
   const refuz = () => {
-    const aveaAcord = citesteAcord()?.statistici === true;
+    // și după scriptul din pagină: cu localStorage blocat, „Accept” n-a fost salvat, dar Clarity rulează
+    const aveaAcord = citesteAcord()?.statistici === true || clarityPornit();
     scrieAcord(false);
     inchide();
     if (aveaAcord) opresteClarity();

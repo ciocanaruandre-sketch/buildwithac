@@ -37,6 +37,11 @@ test("la prima vizită apare bannerul și nu se cere nimic de la Clarity", async
   await linisteClarity(page);
 });
 
+test("tot textul paginii e ascuns în înregistrările Clarity, oricum ar fi setat contul", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("body")).toHaveAttribute("data-clarity-mask", "True");
+});
+
 test("Refuz: bannerul dispare, nu revine la reîncărcare, Clarity nu se încarcă", async ({ page }) => {
   await page.goto("/");
   await buton(page, "Refuz").click();
@@ -77,6 +82,8 @@ test("Detalii duce la secțiunea Cookie-uri din confidențialitate", async ({ pa
   await expect(page).toHaveURL(/\/confidentialitate#cookie-uri$/);
   await expect(page.locator("main.legal h2#cookie-uri")).toHaveText("Cookie-uri");
   await expect(page.locator("main.legal")).toContainText("Clarity");
+  // site-ul poate șterge doar cookie-urile lui; pe cele ale Microsoft nu (pagina nu promite mai mult)
+  await expect(page.locator("main.legal")).toContainText("pe cele ale Microsoft le ștergi din setările browserului");
 });
 
 test("pe telefon bannerul nu lățește pagina, iar după alegere butoanele copertei se pot apăsa", async ({ page }, info) => {
@@ -86,6 +93,17 @@ test("pe telefon bannerul nu lățește pagina, iar după alegere butoanele cope
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await buton(page, "Refuz").click();
   await page.getByRole("link", { name: "Analiză gratuită" }).first().click({ trial: true });
+});
+
+test("cu localStorage blocat, Refuz după Accept oprește tot Clarity", async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error("privat"); }; });
+  await page.goto("/");
+  await buton(page, "Accept").click();
+  await expect.poll(() => cereri.some((u) => u.includes(TAG))).toBe(true);
+  await page.locator("footer").getByRole("button", { name: "Setări cookie-uri" }).click();
+  cereri = [];
+  await Promise.all([page.waitForEvent("load"), buton(page, "Refuz").click()]);
+  await linisteClarity(page);
 });
 
 test("cu localStorage blocat, bannerul se închide la click", async ({ page }) => {
