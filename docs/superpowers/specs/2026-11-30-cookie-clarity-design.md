@@ -8,7 +8,7 @@ Andrei vrea să vadă ce fac vizitatorii pe buildwithac.ro (hărți de click, de
 ## Ce e (deciziile lui Andrei)
 - **O singură categorie acum: statistici** (= Clarity). „Marketing” (Meta Pixel) **nu** apare până nu există Pixelul pe site; codul e pregătit pentru a doua categorie (varianta A din discuție).
 - **Aspectul: A · Bandă**: jos, întunecat, linia gradientului logo-ului deasupra; pe telefon pe toată lățimea (12px margine), pe calculator centrat, ~760px, text în stânga, butoane în dreapta. Pe telefon acoperă butoanele copertei până alegi (acceptat).
-- **Textul (cuvintele lui Andrei):** titlu „Cookie-uri”; „Folosesc cookie-uri pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți. *Detalii*” (link spre `/confidentialitate#cookie-uri`).
+- **Textul (cuvintele lui Andrei):** titlu „Cookie-uri”; „Folosesc cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți. *Detalii*” (Andrei a ales varianta B pe 2026-11-30, după ce am aflat din termenii Clarity că Microsoft e operator independent) (link spre `/confidentialitate#cookie-uri`).
 - **Butoanele „Refuz” și „Accept”, identice ca aspect** (contur crem), „Refuz” primul.
 
 ## Abordări luate în calcul

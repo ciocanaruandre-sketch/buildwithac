@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Aurora } from "./Aurora";
 import { SITE } from "@/lib/config";
+import { EVENIMENT_SETARI } from "@/lib/acord";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -25,7 +26,7 @@ export function Footer() {
       <div className="row">
         <span>AI pe înțelesul tău, în română.</span>
         <span>
-          <a href={SITE.tiktok.url} target="_blank" rel="noopener">TikTok</a> · <a href={SITE.instagram.url} target="_blank" rel="noopener">Instagram</a> · <a href={`mailto:${SITE.emailContact}`}>e-mail</a> · <Link href="/confidentialitate">Confidențialitate</Link>
+          <a href={SITE.tiktok.url} target="_blank" rel="noopener">TikTok</a> · <a href={SITE.instagram.url} target="_blank" rel="noopener">Instagram</a> · <a href={`mailto:${SITE.emailContact}`}>e-mail</a> · <Link href="/confidentialitate">Confidențialitate</Link> · <button type="button" className="setari-cookie" onClick={() => window.dispatchEvent(new Event(EVENIMENT_SETARI))}>Setări cookie-uri</button>
         </span>
         <span>© 2026 Build with AC</span>
       </div>

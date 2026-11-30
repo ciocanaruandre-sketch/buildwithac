@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // textul se actualizează când operatorul devine PFA (datele stau în lib/config.ts)
-const ACTUALIZAT = "15 noiembrie 2026";
+const ACTUALIZAT = "30 noiembrie 2026";
 
 export default function Confidentialitate() {
   const op = SITE.operatorDate;
@@ -21,7 +21,7 @@ export default function Confidentialitate() {
         <h1>Ce date strâng și <span className="serif gtxt">ce faci cu ele.</span></h1>
         <p className="upd">Actualizat la {ACTUALIZAT}</p>
 
-        <p>Pe scurt: site-ul nu are conturi și nici plăți. Pe site strâng date personale doar în două cazuri: adresa ta de e-mail, dacă te abonezi la newsletter, și numele și telefonul tău, dacă îmi lași o cerere în formularul de contact. Dacă lucrăm împreună, îți trimit separat un formular despre afacerea ta. Mai jos scrie și ce fac cu răspunsurile de acolo.</p>
+        <p>Pe scurt: site-ul nu are conturi și nici plăți. Pe site strâng date personale doar în trei cazuri: adresa ta de e-mail, dacă te abonezi la newsletter, numele și telefonul tău, dacă îmi lași o cerere în formularul de contact, și date despre cum folosești site-ul, doar dacă accepți cookie-urile. Dacă lucrăm împreună, îți trimit separat un formular despre afacerea ta. Mai jos scrie și ce fac cu răspunsurile de acolo.</p>
 
         <h2>Cine strânge datele</h2>
         <p>Operatorul datelor este {op.nume}, {op.tip}. Pentru orice întrebare despre datele tale îmi scrii la <a href={`mailto:${op.email}`}>{op.email}</a>.</p>
@@ -34,10 +34,11 @@ export default function Confidentialitate() {
           <li><b>Fișa proiectului</b>, dacă lucrăm împreună. În CRM țin evidența proiectului: ce am stabilit, ce e de făcut, ce ți-am livrat, link-urile și fișierele pe care mi le trimiți (logo, poze, texte) și ce conturi folosește proiectul. La conturi notez doar serviciul și numele contului, niciodată parole.</li>
           <li><b>Date tehnice de vizită</b>: firma care găzduiește site-ul (Vercel) păstrează pentru scurt timp jurnalele tehnice ale serverului, de exemplu adresa IP, ca să livreze paginile și să le protejeze de abuzuri.</li>
           <li><b>Statistici de trafic</b>: folosesc Vercel Web Analytics, care numără vizitele fără cookie-uri și fără să te identifice.</li>
+          <li><b>Cum folosești site-ul</b>, doar dacă apeși „Accept” la cookie-uri: unde apeși, cât derulezi și pe ce pagini ajungi, prin Microsoft Clarity. Detaliile sunt mai jos, la <a href="#cookie-uri">Cookie-uri</a>.</li>
         </ul>
 
         <h2>Pe ce temei</h2>
-        <p>Pentru newsletter, temeiul este consimțământul tău (art. 6 alin. (1) lit. a din GDPR). Îl dai când te abonezi și confirmi abonarea din e-mailul pe care îl primești. Îl poți retrage oricând, din link-ul de dezabonare din orice e-mail sau scriindu-mi. Pentru formularul de contact și formularele de clienți, temeiul este contractul dintre noi și pașii pe care îi facem la cererea ta înainte de el (art. 6 alin. (1) lit. b): fără numărul tău nu te pot suna, iar fără răspunsuri nu pot face proiectul. Pentru datele tehnice, temeiul este interesul legitim de a ține site-ul funcțional și sigur (art. 6 alin. (1) lit. f).</p>
+        <p>Pentru newsletter, temeiul este consimțământul tău (art. 6 alin. (1) lit. a din GDPR). Îl dai când te abonezi și confirmi abonarea din e-mailul pe care îl primești. Îl poți retrage oricând, din link-ul de dezabonare din orice e-mail sau scriindu-mi. Pentru formularul de contact și formularele de clienți, temeiul este contractul dintre noi și pașii pe care îi facem la cererea ta înainte de el (art. 6 alin. (1) lit. b): fără numărul tău nu te pot suna, iar fără răspunsuri nu pot face proiectul. Pentru datele tehnice, temeiul este interesul legitim de a ține site-ul funcțional și sigur (art. 6 alin. (1) lit. f). Pentru Clarity, temeiul este consimțământul tău (art. 6 alin. (1) lit. a din GDPR și art. 4 alin. (5) din Legea 506/2004): îl dai cu „Accept” și îl retragi oricând din „Setări cookie-uri”.</p>
 
         <h2>Cine mai vede datele</h2>
         <ul>
@@ -49,8 +50,9 @@ export default function Confidentialitate() {
           <li><b>Google</b> (Gmail), unde primesc e-mailurile de la Tally, deci și copia răspunsurilor.</li>
           <li><b>Resend</b> (SUA), prin care site-ul și CRM-ul îmi trimit pe e-mail cererile din formularul de contact și copia de siguranță a CRM-ului. Păstrează o copie a e-mailului 30 de zile, apoi o șterge.</li>
           <li><b>Apple</b> (iCloud Mail), unde e căsuța {op.email}, în care primesc cererile din formularul de contact și copia de siguranță a CRM-ului.</li>
+          <li><b>Microsoft</b> (SUA), prin Clarity, doar dacă accepți cookie-urile.</li>
         </ul>
-        <p>Kit, Vercel, Supabase, Tally, SendGrid și Resend prelucrează datele doar la instrucțiunile mele. Pentru firmele din SUA, transferul se face pe baza mecanismelor permise de GDPR: cadrul UE-SUA privind protecția datelor sau clauze contractuale standard.</p>
+        <p>Kit, Vercel, Supabase, Tally, SendGrid și Resend prelucrează datele doar la instrucțiunile mele. Microsoft e altfel: pentru Clarity, el și cu mine suntem operatori independenți, iar Microsoft poate folosi datele și în scopurile lui, inclusiv pentru reclame (Microsoft Advertising). Ce face cu ele scrie în <a href="https://www.microsoft.com/ro-ro/privacy/privacystatement" target="_blank" rel="noopener">declarația de confidențialitate Microsoft</a>. Pentru firmele din SUA, transferul se face pe baza mecanismelor permise de GDPR: cadrul UE-SUA privind protecția datelor sau clauze contractuale standard.</p>
 
         <h2>Cât timp le păstrez</h2>
         <p>Adresa de e-mail rămâne în lista de abonați până te dezabonezi sau îmi ceri să o șterg. Dacă nu confirmi abonarea, adresa nu primește e-mailuri. Dacă nu confirmi abonarea în 30 de zile, îți șterg adresa: o dată pe lună scot din listă adresele neconfirmate mai vechi de 30 de zile.</p>
@@ -60,7 +62,12 @@ export default function Confidentialitate() {
         <p>În fiecare luni primesc pe e-mail o copie de siguranță a CRM-ului, ca să nu pierd datele dacă se strică ceva. Copiile vechi le șterg tot o dată pe lună, deci o cerere ștearsă din CRM mai poate rămâne într-o copie cel mult două luni.</p>
 
         <h2>Ce se salvează în browserul tău</h2>
-        <p>Când bifezi pașii unui ghid, bifele se salvează doar în browserul tău (localStorage), ca să le găsești data viitoare. Nu ajung la mine și nu sunt folosite pentru altceva. Le ștergi din setările browserului. Dacă ai venit pe site dintr-o reclamă sau dintr-o postare, browserul ține minte din care, până închizi fila (sessionStorage). Ajunge la mine doar dacă trimiți formularul de contact. Site-ul nu folosește cookie-uri de reclamă sau de urmărire.</p>
+        <p>Când bifezi pașii unui ghid, bifele se salvează doar în browserul tău (localStorage), ca să le găsești data viitoare. Nu ajung la mine și nu sunt folosite pentru altceva. Le ștergi din setările browserului. Dacă ai venit pe site dintr-o reclamă sau dintr-o postare, browserul ține minte din care, până închizi fila (sessionStorage). Ajunge la mine doar dacă trimiți formularul de contact. Tot în browser (localStorage) țin minte și ce ai ales la cookie-uri, ca să nu te întreb la fiecare pagină.</p>
+
+        <h2 id="cookie-uri">Cookie-uri</h2>
+        <p>Dacă apeși „Accept” în bannerul de jos, pe site se încarcă Microsoft Clarity. Clarity îmi arată cum e folosit site-ul: unde apeși, cât derulezi, pe ce pagini ajungi și de pe ce fel de dispozitiv. Face și înregistrări ale vizitei, în care văd cum se mișcă pagina pe ecranul tău. În înregistrări, textul de pe pagină și ce scrii în câmpuri apar ascunse. Le folosesc ca să văd ce nu merge și să fac site-ul mai ușor de folosit.</p>
+        <p>Clarity pune în browserul tău două cookie-uri: <code>_clck</code>, care te recunoaște la vizita următoare, și <code>_clsk</code>, care leagă paginile aceleiași vizite. Microsoft poate pune și cookie-uri proprii (<code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>MR</code>, <code>SM</code>). Dacă apeși „Refuz”, Clarity nu se încarcă deloc și nu se pune niciun cookie.</p>
+        <p>Alegerea ta o țin minte 6 luni, apoi te întreb din nou. O schimbi oricând din „Setări cookie-uri”, jos pe orice pagină. Dacă retragi acordul, șterg <code>_clck</code> și <code>_clsk</code>; pe cele ale Microsoft le ștergi din setările browserului.</p>
 
         <h2>Link-uri spre alte site-uri</h2>
         <p>Link-urile spre Instagram, TikTok sau alte unelte duc pe site-urile lor, care au propriile reguli de confidențialitate.</p>

@@ -43,3 +43,6 @@ next-env.d.ts
 /.next-prod/
 /.next-perf/
 /.next-pdf/
+
+# acordul de cookie-uri pentru teste (scris la fiecare rulare)
+/tests/.acord.json
