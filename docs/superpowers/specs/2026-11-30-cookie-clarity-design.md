@@ -20,6 +20,7 @@ Andrei vrea să vadă ce fac vizitatorii pe buildwithac.ro (hărți de click, de
 - **Fără acord, Clarity nu se încarcă deloc** (nici scriptul). După „Accept”: se injectează scriptul Clarity și se trimite semnalul de acord (Consent API v2: statistici „granted”, reclame „denied”). Forma exactă a apelului se verifică în documentația Clarity la implementare.
 - **Alegerea se ține în browser** (localStorage, cu versiune și dată), nu în cookie. Bannerul **reapare după 6 luni** sau dacă se schimbă lista de categorii (de ex. când vine Pixelul).
 - **Retragerea acordului:** link **„Setări cookie-uri”** în subsolul tuturor paginilor; redeschide bannerul. La „Refuz” după un „Accept”: se trimite semnalul „denied”, se șterg cookie-urile Clarity (`_clck`, `_clsk`) și se reîncarcă pagina.
+- **Clarity doar pe `buildwithac.ro`, `www.buildwithac.ro` și `localhost`**: nu pe previzualizările Vercel, ca vizitele lui Andrei de acolo să nu intre în statistici (adăugat la plan, 2026-11-30). Testele interceptează `clarity.ms`, deci nu trimit nimic real.
 - **Unde apare:** pe toate paginile aplicației (homepage, `/ghiduri`, ghiduri, confidențialitate, 404). **Nu** pe conceptele statice din `public/concepte/` (n-au Clarity).
 - **Pe pagina de confidențialitate**, bannerul nu acoperă textul (rămâne, dar pagina are spațiu dedesubt).
 - **Vercel Analytics rămâne** neschimbat (fără cookie-uri, fără acord).
