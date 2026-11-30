@@ -3,7 +3,7 @@ export const ROLURI = ["admin", "caller", "closer", "constructor"] as const;
 export const STARI = ["nou", "fara_raspuns", "a_raspuns", "callback", "programat", "oferta_trimisa", "client", "pierdut", "descalificat"] as const;
 export const SURSE = ["formular_site", "reclama_meta", "reclama_tiktok", "cold_calling", "recomandare", "dm_instagram", "dm_tiktok", "altceva"] as const;
 /** Aceleași chei ca SERVICII_CONTACT din site/lib/contact.ts. */
-export const SERVICII = ["site", "automatizari", "1la1", "altceva"] as const;
+export const SERVICII = ["crm", "site", "automatizari", "1la1", "altceva"] as const;
 
 /** Stadiile unui proiect, în ordine. */
 export const STADII = ["discutie", "schita", "constructie", "revizii", "livrat", "mentenanta"] as const;
@@ -54,6 +54,7 @@ export const ETICHETE: { stare: Record<Stare, string>; sursa: Record<Sursa, stri
     altceva: "Altceva",
   },
   serviciu: {
+    crm: "CRM",
     site: "Site",
     automatizari: "Automatizări",
     "1la1": "Sesiune 1 la 1 / ghid",

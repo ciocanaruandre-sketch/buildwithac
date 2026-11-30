@@ -82,8 +82,8 @@ const ORA = 60 * MIN;
 const ZI = 24 * ORA;
 /** Stadiile în care proiectul încă se lucrează (termenul de predare contează). */
 const IN_LUCRU: Stadiu[] = ["discutie", "schita", "constructie", "revizii"];
-const LIVRAT: Record<Serviciu, string> = { site: "Site livrat", automatizari: "Automatizare livrată", "1la1": "Sesiune ținută", altceva: "Proiect livrat" };
-const PROPUNERE: Record<Serviciu, string> = { site: "propune o automatizare", automatizari: "propune un site", "1la1": "propune ceva nou", altceva: "propune ceva nou" };
+const LIVRAT: Record<Serviciu, string> = { crm: "CRM livrat", site: "Site livrat", automatizari: "Automatizare livrată", "1la1": "Sesiune ținută", altceva: "Proiect livrat" };
+const PROPUNERE: Record<Serviciu, string> = { crm: "propune o automatizare", site: "propune o automatizare", automatizari: "propune un site", "1la1": "propune ceva nou", altceva: "propune ceva nou" };
 
 /** Zile întregi de la `a` la `b` (YYYY-MM-DD). */
 const zileIntre = (a: string, b: string) => (Date.UTC(...parti(b)) - Date.UTC(...parti(a))) / ZI;

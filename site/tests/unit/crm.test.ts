@@ -15,17 +15,11 @@ function fals() {
   return { f, trimise };
 }
 
-describe("trimiteLaCrm: puntea pentru CRM", () => {
-  it("o cerere crm intră în CRM ca altceva, cu [CRM] în față", async () => {
+describe("trimiteLaCrm", () => {
+  it("o cerere crm intră în CRM ca crm, neschimbată", async () => {
     const { f, trimise } = fals();
     expect(await trimiteLaCrm({ ...c, serviciu: "crm", descriere: "Am 3 calleri" }, mediu, f)).toEqual({ id: "lead-1" });
-    expect(trimise[0]).toMatchObject({ serviciu: "altceva", descriere: "[CRM] Am 3 calleri" });
-  });
-
-  it("fără descriere: doar [CRM]", async () => {
-    const { f, trimise } = fals();
-    await trimiteLaCrm({ ...c, serviciu: "crm", descriere: "" }, mediu, f);
-    expect(trimise[0]).toMatchObject({ serviciu: "altceva", descriere: "[CRM]" });
+    expect(trimise[0]).toMatchObject({ serviciu: "crm", descriere: "Am 3 calleri" });
   });
 
   it("celelalte servicii trec neschimbate", async () => {

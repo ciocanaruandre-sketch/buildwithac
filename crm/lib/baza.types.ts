@@ -1483,7 +1483,7 @@ export type Database = {
     Enums: {
       al_cui: "client" | "firma"
       rol: "admin" | "caller" | "closer" | "constructor"
-      serviciu: "site" | "automatizari" | "1la1" | "altceva"
+      serviciu: "crm" | "site" | "automatizari" | "1la1" | "altceva"
       stadiu:
         | "discutie"
         | "schita"
@@ -1652,7 +1652,7 @@ export const Constants = {
     Enums: {
       al_cui: ["client", "firma"],
       rol: ["admin", "caller", "closer", "constructor"],
-      serviciu: ["site", "automatizari", "1la1", "altceva"],
+      serviciu: ["crm", "site", "automatizari", "1la1", "altceva"],
       stadiu: [
         "discutie",
         "schita",
