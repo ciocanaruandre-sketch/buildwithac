@@ -15,7 +15,7 @@
 - Ramura `cookie-clarity`, pornită din `main`. În `main` ajunge doar după „da”-ul lui Andrei, cu `npx vitest run`, `npm run verifica`, `npm run lint`, `npx tsc --noEmit -p .` trecute.
 - Totul în română, cu ș/ț cu virgulă. Mesajele de commit în română, terminate cu `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - `git add` cu fișierele pe nume (nu `git add site`: ar lua `site/perete.png`).
-- Textul bannerului, exact: titlul `Cookie-uri`; paragraful `Folosesc cookie-uri pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.` urmat de linkul `Detalii` spre `/confidentialitate#cookie-uri`; butoanele `Refuz` (primul) și `Accept`, **identice ca aspect**.
+- Textul bannerului, exact: titlul `Cookie-uri`; paragraful `Folosesc cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.` urmat de linkul `Detalii` spre `/confidentialitate#cookie-uri`; butoanele `Refuz` (primul) și `Accept`, **identice ca aspect**.
 - ID-ul Clarity stă doar în `site/lib/config.ts` (`SITE.clarityId = "zlur3pmapw"`).
 - Fără acord, **niciun** request spre `clarity.ms`. Testele nu trimit nimic real la Clarity: orice request spre `**/clarity.ms/**` e interceptat cu `page.route` și primește un JS gol.
 - Clarity se încarcă doar pe gazdele `buildwithac.ro`, `www.buildwithac.ro` și `localhost` (nu pe previzualizările `*.vercel.app`, ca vizitele lui Andrei de acolo să nu intre în statistici).

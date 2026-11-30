@@ -30,7 +30,7 @@ const linisteClarity = async (page: Page) => { await page.waitForTimeout(800); e
 test("la prima vizită apare bannerul și nu se cere nimic de la Clarity", async ({ page }) => {
   await page.goto("/");
   await expect(banner(page).getByRole("heading", { name: "Cookie-uri" })).toBeVisible();
-  await expect(banner(page)).toContainText("Folosesc cookie-uri pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.");
+  await expect(banner(page)).toContainText("Folosesc cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.");
   await expect(banner(page).getByRole("link", { name: "Detalii" })).toHaveAttribute("href", "/confidentialitate#cookie-uri");
   await expect(buton(page, "Refuz")).toBeVisible();
   await expect(buton(page, "Accept")).toBeVisible();
@@ -75,8 +75,8 @@ test("Detalii duce la secțiunea Cookie-uri din confidențialitate", async ({ pa
   await page.goto("/");
   await banner(page).getByRole("link", { name: "Detalii" }).click();
   await expect(page).toHaveURL(/\/confidentialitate#cookie-uri$/);
-  await expect(page.locator("main h2#cookie-uri")).toHaveText("Cookie-uri");
-  await expect(page.locator("main")).toContainText("Clarity");
+  await expect(page.locator("main.legal h2#cookie-uri")).toHaveText("Cookie-uri");
+  await expect(page.locator("main.legal")).toContainText("Clarity");
 });
 
 test("pe telefon bannerul nu lățește pagina, iar după alegere butoanele copertei se pot apăsa", async ({ page }, info) => {
