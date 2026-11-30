@@ -66,7 +66,7 @@ export default function Confidentialitate() {
 
         <h2 id="cookie-uri">Cookie-uri</h2>
         <p>Dacă apeși „Accept” în bannerul de jos, pe site se încarcă Microsoft Clarity. Clarity îmi arată cum e folosit site-ul: unde apeși, cât derulezi, pe ce pagini ajungi și de pe ce fel de dispozitiv. Face și înregistrări ale vizitei, în care văd cum se mișcă pagina pe ecranul tău. În înregistrări, textul de pe pagină și ce scrii în câmpuri apar ascunse. Le folosesc ca să văd ce nu merge și să fac site-ul mai ușor de folosit.</p>
-        <p>Clarity pune în browserul tău două cookie-uri: <code>_clck</code>, care te recunoaște la vizita următoare, și <code>_clsk</code>, care leagă paginile aceleiași vizite. Microsoft poate pune și cookie-uri proprii (<code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>MR</code>, <code>SM</code>). Dacă apeși „Refuz”, Clarity nu se încarcă deloc și nu se pune niciun cookie.</p>
+        <p>Clarity pune în browserul tău două cookie-uri: <code>_clck</code>, care te recunoaște la vizita următoare (un an), și <code>_clsk</code>, care leagă paginile aceleiași vizite (o zi). Microsoft poate pune și cookie-uri proprii (<code>MUID</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>MR</code>, <code>SM</code>). Dacă apeși „Refuz”, Clarity nu se încarcă deloc și nu se pune niciun cookie.</p>
         <p>Alegerea ta o țin minte 6 luni, apoi te întreb din nou. O schimbi oricând din „Setări cookie-uri”, jos pe orice pagină. Dacă retragi acordul, șterg <code>_clck</code> și <code>_clsk</code>; pe cele ale Microsoft le ștergi din setările browserului.</p>
 
         <h2>Link-uri spre alte site-uri</h2>
