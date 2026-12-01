@@ -13,28 +13,19 @@ Cald: „ce v-a atras la formular/postare”  ─┴► situația → problema �
                                                                      → oferta + prețul                   → client-nou + Tally
 ```
 
-| Apelul | Scriptul | Se termină cu |
+**Scripturile sunt în documentul Google [Scripturi de apel · buildwithac](https://docs.google.com/document/d/1c4DEiBqjKwuy-WJ34MDNO2cOSAdb1iBSR-kHzJ6OYQo/edit).** E textul principal: Andrei îl modifică direct acolo, de pe laptop sau de pe telefon. Claude îl citește și îl editează prin conectorii Google Drive și Google Docs. Prima variantă (2026-12-01) a fost scrisă în fișiere markdown, cu o pagină de citit; sunt în istoricul git (commit `b5cf08f`).
+
+| Apelul | Secțiunea din document | Se termină cu |
 |---|---|---|
-| La rece, firme de pe Google Maps (5–7 min) | `scripturi/apel-rece.md`, cu `scripturi/fisa-pregatire.md` înainte | analiza programată |
-| Cald, din formular sau reclamă (5–10 min) | `scripturi/apel-cald.md` | analiza programată |
-| Analiza + auditul (20–30 min site, ~45 min automatizări, Meet) | `scripturi/apel-analiza.md` | prețul spus, propunerea promisă, închiderea programată |
-| Închiderea (10 min) | `scripturi/apel-inchidere.md` | „da” (Tally, `client-nou`) sau „nu” (motivul în CRM) |
-| Obiecțiile, la toate | `scripturi/obiectii.md` | |
+| La rece, firme de pe Google Maps (5–7 min) | „Apelul la rece”, cu „Fișa de pregătire” înainte | analiza programată |
+| Cald, din formular sau reclamă (5–10 min) | „Apelul cald” | analiza programată |
+| Analiza + auditul (20–30 min site, ~45 min automatizări, Meet) | „Analiza și auditul” | prețul spus, propunerea promisă, închiderea programată |
+| Închiderea (10 min) | „Apelul de închidere” | „da” (Tally, `client-nou`) sau „nu” (motivul în CRM) |
+| Obiecțiile, la toate | „Obiecțiile” | |
 
 Primul apel nu vinde nimic: doar programează analiza. Analiza e gratuită și omul pleacă cu ceva util chiar dacă nu lucrați împreună.
 
-## Pagina de apel
-
-Scripturile se citesc pe o pagină, pe etape, cât vorbești. Textul stă doar în `scripturi/*.md`: ce schimbi acolo apare pe pagină la reîncărcare.
-
-```
-cd "C:\Portofoliu AC\servicii\vanzari"
-python -m http.server 8765
-```
-
-Apoi deschizi http://localhost:8765/apel.html. Săgețile ← → trec de la o etapă la alta, `O` deschide obiecțiile.
-
-Cum se scrie un script, ca pagina să-l împartă: `## 01 Titlu` pentru fiecare etapă, primul rând `*Scop: …*`, replicile ca citat (`> „…”`), ramurile ca listă cu `→`, ce notezi în `**Notezi:**`, locurile de completat între `[ ]`. Testele: `node --test "servicii/vanzari/*.test.mjs"`.
+**Regulile scripturilor** (când Claude scrie sau schimbă ceva în document): fără clienți, cifre sau recenzii inventate (la „Ce clienți ați mai avut?”: „Sunteți printre primii”); singular, fără „colegul meu” sau „closer”; fără manipulare și fără înregistrarea apelului; „dumneavoastră” în replici; prețurile de mai jos; ș, ț cu virgulă; tonul din `.claude/skills/ghid-nou/standard.md`.
 
 ## Prețurile spuse pe apel
 
@@ -49,8 +40,8 @@ Notița la lead, în CRM, în ordinea etapelor, cu scorul la început („Scor 4
 ## Ce e încă deschis
 
 - Suma mentenanței.
-- Schița de site oferită la apelul la rece (în `apel-rece.md`, ramura „de încercat”): o păstrăm dacă merge.
 - Pagina „Apel” în CRM, cu notițe pe etape: după 1–2 săptămâni de apeluri reale, într-un design separat.
+- Schița de site oferită la apelul la rece e în „Apelul la rece”, etapa 04, marcată „de încercat”.
 
 ## Ce spune legea
 

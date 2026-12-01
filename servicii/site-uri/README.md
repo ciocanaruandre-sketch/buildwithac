@@ -7,7 +7,7 @@ Cum lucrezi la un site de client, de la primul telefon până la predare. Pașii
 | Pas | Ce se întâmplă | Cine / ce skill |
 |---|---|---|
 | 1 | Lead-ul vine din formularul de pe site și intră în CRM. | singur |
-| 2 | Telefoanele (scripturile și pagina de apel: `servicii/vanzari/`). Omul zice „da” și devine client în CRM. | Andrei |
+| 2 | Telefoanele (scripturile de apel: `servicii/vanzari/README.md`). Omul zice „da” și devine client în CRM. | Andrei |
 | 3 | Îi trimiți formularul Tally „Site” (`tally.so/r/Qo1xzg`). Tally **nu** intră în CRM: e doar ca să înțelegi ce vrea. | Andrei |
 | 4 | Fișa clientului, din răspunsurile Tally și notițele de la telefon. | `client-nou` |
 | 5 | 2–3 variante de aspect, cu comutator, arătate local. Alegi ce îi arăți clientului. | `site-client` |

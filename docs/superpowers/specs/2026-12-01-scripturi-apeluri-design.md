@@ -118,3 +118,6 @@ Fișa de pregătire și observația de pe Maps; intervalul de preț spus la fina
 
 ## Gata când
 Andrei a ales aspectul paginii, a citit cele patru scripturi pe pagină și le-a aprobat; verificarea legală e făcută și trecută în script.
+
+## Schimbare după construire (2026-12-01, decizia lui Andrei)
+Andrei vrea să **modifice singur textul scripturilor**, ca într-un document, nu să le citească pe o pagină. Scripturile s-au mutat în documentul Google „Scripturi de apel · buildwithac” (linkul în `servicii/vanzari/README.md`), care e acum textul principal. Pagina `apel.html`, fișierele markdown și testele lor au ieșit din proiect (rămân în istoricul git, `b5cf08f`). Regulile scripturilor sunt scrise în README, pentru când Claude editează documentul. Notițele din timpul apelului rămân în CRM.

@@ -75,6 +75,7 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 - Codul fiecărui site e un depozit separat (`site-<slug>`, privat), pornit din `servicii/site-uri/sablon/` cu `porneste.mjs`. Clientul nu vede niciodată codul buildwithac.
 - Datele personale ale clienților (persoana de contact, e-mailul ei) stau doar în CRM și în `materiale/`; în fișă intră doar ce se publică.
 - Automatizările rulează în contul n8n Cloud al clientului; Andrei intră ca Member. `node servicii/automatizari/client-activ.mjs <slug>` leagă `n8n-mcp` de **un singur** client (`.mcp.json`); înainte de orice scriere în n8n, verifică că serverul încărcat e `n8n-<slug>`. `.mcp.json`, `.chei.env`, `fluxuri/` și PDF-urile clienților **nu** intră în git.
+- Apelurile de vânzare (la rece și cele venite din formular) urmează scripturile din `servicii/vanzari/README.md`; textul lor e într-un document Google pe care Andrei îl modifică singur.
 - Skill-urile: `client-nou` (mereu primul) → `site-client` (la „doar site-ul”, `predare-site`) sau `automatizare-client` (la „doar automatizarea”, `predare-automatizare`).
 
 ## Codul
@@ -116,3 +117,4 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 | Șablonul site-urilor pentru clienți | `servicii/site-uri/sablon/` |
 | Automatizările: regulile, modelele de fluxuri, generatorul de PDF-uri, `client-activ.mjs` | `servicii/automatizari/` |
 | Clienții (fișa, jurnalul; codul site-ului e git separat) | `clienti/` |
+| Scripturile de apel (la rece, cald, analiza, închiderea, obiecțiile): documentul Google, cu linkul și regulile în | `servicii/vanzari/README.md` |
