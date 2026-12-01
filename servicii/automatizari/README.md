@@ -9,7 +9,7 @@ Pe scurt: automatizarea rulează în **contul n8n Cloud al clientului**, plătit
 | Pas | Ce se întâmplă | Cine / ce skill |
 |---|---|---|
 | 1 | Lead-ul din formularul de pe site intră în CRM. | singur |
-| 2 | Telefonul; omul zice „da”. | Andrei |
+| 2 | Telefoanele (scripturile și pagina de apel: `servicii/vanzari/`); omul zice „da”. | Andrei |
 | 3 | Formularul Tally „Automatizări” (`tally.so/r/M1X8qg`, întrebările 10–19 în `continut/formulare/tally.md`). | Andrei |
 | 4 | Fișa clientului, cu „mentenanță sau doar automatizarea”. | `client-nou` |
 | 5 | La modelele de vânzare, întâi brief-ul cu patronul, pe apel (`brief-vanzari.md`). Apoi propunerea → PDF → Andrei o confirmă → clientul o aprobă. | `automatizare-client` |

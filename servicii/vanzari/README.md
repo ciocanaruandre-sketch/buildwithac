@@ -1,5 +1,57 @@
 # Vânzările: scripturile de apel
 
+Cum ajungi de la primul telefon la „da”, pentru site-uri și automatizări. Designul: `docs/superpowers/specs/2026-12-01-scripturi-apeluri-design.md`.
+
+## Drumul
+
+```
+SCURT (5–10 min, telefon)                     LUNG (20–45 min, Google Meet)       ÎNCHIDERE (10 min)
+Rece: observația de pe Maps + permisiunea ─┐
+Cald: „ce v-a atras la formular/postare”  ─┴► situația → problema → ce a încercat
+                                               → viitorul → intervalul de preț
+                                               → programarea ──────► analiza + auditul ──► propunerea ──► „da”
+                                                                     → oferta + prețul                   → client-nou + Tally
+```
+
+| Apelul | Scriptul | Se termină cu |
+|---|---|---|
+| La rece, firme de pe Google Maps (5–7 min) | `scripturi/apel-rece.md`, cu `scripturi/fisa-pregatire.md` înainte | analiza programată |
+| Cald, din formular sau reclamă (5–10 min) | `scripturi/apel-cald.md` | analiza programată |
+| Analiza + auditul (20–30 min site, ~45 min automatizări, Meet) | `scripturi/apel-analiza.md` | prețul spus, propunerea promisă, închiderea programată |
+| Închiderea (10 min) | `scripturi/apel-inchidere.md` | „da” (Tally, `client-nou`) sau „nu” (motivul în CRM) |
+| Obiecțiile, la toate | `scripturi/obiectii.md` | |
+
+Primul apel nu vinde nimic: doar programează analiza. Analiza e gratuită și omul pleacă cu ceva util chiar dacă nu lucrați împreună.
+
+## Pagina de apel
+
+Scripturile se citesc pe o pagină, pe etape, cât vorbești. Textul stă doar în `scripturi/*.md`: ce schimbi acolo apare pe pagină la reîncărcare.
+
+```
+cd "C:\Portofoliu AC\servicii\vanzari"
+python -m http.server 8765
+```
+
+Apoi deschizi http://localhost:8765/apel.html. Săgețile ← → trec de la o etapă la alta, `O` deschide obiecțiile.
+
+Cum se scrie un script, ca pagina să-l împartă: `## 01 Titlu` pentru fiecare etapă, primul rând `*Scop: …*`, replicile ca citat (`> „…”`), ramurile ca listă cu `→`, ce notezi în `**Notezi:**`, locurile de completat între `[ ]`. Testele: `node --test "servicii/vanzari/*.test.mjs"`.
+
+## Prețurile spuse pe apel
+
+- Site: de la 200 € (landing page). Automatizări: de la 400 €. Plătite o dată.
+- Mentenanța lunară, opțională, recomandată: **suma nu e hotărâtă** (în script: `[mentenanța: suma de hotărât]`).
+- Ce plătește clientul separat: domeniul (~14,52 € pe an), n8n Cloud (20 € pe lună la plata anuală, 24 € la plata lunară), AI-ul pe folosire, prin API. Prețurile se reverifică la fiecare propunere, în `servicii/site-uri/README.md` și `servicii/automatizari/README.md`.
+
+## După fiecare apel
+
+Notița la lead, în CRM, în ordinea etapelor, cu scorul la început („Scor 4 · …”). Scorul, de la 1 la 5: interesul, cât de repede vrea, cum a primit prețul. Sursa: `cold_calling` la apelurile la rece.
+
+## Ce e încă deschis
+
+- Suma mentenanței.
+- Schița de site oferită la apelul la rece (în `apel-rece.md`, ramura „de încercat”): o păstrăm dacă merge.
+- Pagina „Apel” în CRM, cu notițe pe etape: după 1–2 săptămâni de apeluri reale, într-un design separat.
+
 ## Ce spune legea
 
 Verificat la 2026-12-01, cu skill-ul `legal-advisor-ro` și o căutare pe web. Informativ, nu consultanță juridică: dacă ajungi să suni mult (sute de firme pe lună) sau să angajezi pe cineva care sună, întreabă un avocat de protecția datelor.
