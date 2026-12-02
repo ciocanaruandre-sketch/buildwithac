@@ -5,27 +5,30 @@ Cum ajungi de la primul telefon la „da”, pentru site-uri și automatizări. 
 ## Drumul
 
 ```
-SCURT (5–10 min, telefon)                     LUNG (20–45 min, Google Meet)       ÎNCHIDERE (10 min)
-Rece: observația de pe Maps + permisiunea ─┐
-Cald: „ce v-a atras la formular/postare”  ─┴► situația → problema → ce a încercat
-                                               → viitorul → intervalul de preț
-                                               → programarea ──────► analiza + auditul ──► propunerea ──► „da”
-                                                                     → oferta + prețul                   → client-nou + Tally
+SCURT (5–10 min, telefon)                         LUNG (20–45 min, Google Meet)      ÎNCHIDERE (10 min)
+Rece: observația de pe Maps → întrebări
+      → formularul Tally pe WhatsApp
+      → apelul 2, după formular ─────────┐
+Cald: „ce v-a atras la formular/postare” ┴► situația → problema → ce a încercat
+                                            → viitorul → programarea ──► analiza + auditul ──► propunerea ──► „da”
+                                                                         → oferta + prețul                   → client-nou + Tally
 ```
 
 **Scripturile sunt în documentul Google [Scripturi de apel · buildwithac](https://docs.google.com/document/d/1c4DEiBqjKwuy-WJ34MDNO2cOSAdb1iBSR-kHzJ6OYQo/edit).** E textul principal: Andrei îl modifică direct acolo, de pe laptop sau de pe telefon. Claude îl citește și îl editează prin conectorii Google Drive și Google Docs. Prima variantă (2026-12-01) a fost scrisă în fișiere markdown, cu o pagină de citit; sunt în istoricul git (commit `b5cf08f`).
 
 | Apelul | Secțiunea din document | Se termină cu |
 |---|---|---|
-| La rece, firme de pe Google Maps (5–7 min) | „Apelul la rece”, cu „Fișa de pregătire” înainte | analiza programată |
+| La rece, firme de pe Google Maps (5–7 min) | „Apelul la rece”, cu „Fișa de pregătire” înainte | formularul Tally al serviciului trimis pe WhatsApp (site `tally.so/r/Qo1xzg`, automatizări `tally.so/r/M1X8qg`, aceleași ca după „da”), de completat în 24–48 de ore; analiza se programează la apelul 2, după ce îl completează (decizia lui Andrei, 2026-12-02: mai multe informații și vezi că e serios) |
 | Cald, din formular sau reclamă (5–10 min) | „Apelul cald” | analiza programată |
 | Analiza + auditul (20–30 min site, ~45 min automatizări, Meet) | „Analiza și auditul” | prețul spus, propunerea promisă, închiderea programată |
 | Închiderea (10 min) | „Apelul de închidere” | „da” (Tally, `client-nou`) sau „nu” (motivul în CRM) |
 | Obiecțiile, la toate | „Obiecțiile” | |
 
-Primul apel nu vinde nimic: doar programează analiza. Analiza e gratuită și omul pleacă cu ceva util chiar dacă nu lucrați împreună.
+Primul apel nu vinde nimic și nu spune prețul: la rece duce la formular, la cald programează analiza. Prețul se spune abia pe Meet. Analiza e gratuită și omul pleacă cu ceva util chiar dacă nu lucrați împreună.
 
 **Regulile scripturilor** (când Claude scrie sau schimbă ceva în document): fără clienți, cifre sau recenzii inventate (la „Ce clienți ați mai avut?”: „Sunteți printre primii”); singular, fără „colegul meu” sau „closer”; fără manipulare și fără înregistrarea apelului; „dumneavoastră” în replici; prețurile de mai jos; ș, ț cu virgulă; tonul din `.claude/skills/ghid-nou/standard.md`.
+
+**Din NEPQ** (scriptul de model, 2026-12-02) s-au luat: cadrul de la început, „cele două adevăruri”, clarificarea și impactul înainte de cifre, „ce v-a oprit?”, criteriile lui, viitorul cu cuvintele lui, tranziția cu permisiune și întrebarea de după prezentare, recomandările la predare. **Nu se iau:** întrebările despre familie și viața personală, presiunea („ești dispus să te mulțumești cu asta?”), țintele de venit personal. La programare, Andrei a păstrat varianta lui cu „prioritate”.
 
 ## Prețurile spuse pe apel
 
