@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 import { adaugaLead, type LeadDeMana } from "@/app/(app)/lead-uri/nou/actiuni";
 import { ETICHETE, SERVICII, SURSE_MANUALE } from "@/lib/tipuri";
 
-/** Formularul „Lead de mână”. Câmpurile rămân completate dacă ceva nu merge. */
+/** Formularul „Lead nou”. Câmpurile rămân completate dacă ceva nu merge. */
 export function FormularLead({ admin }: { admin: boolean }) {
   const router = useRouter();
   const [d, setD] = useState<LeadDeMana>({ nume: "", telefon: "", email: "", serviciu: "", sursa: "", sursaNumar: "", nota: "", liber: false });
@@ -78,7 +78,7 @@ export function FormularLead({ admin }: { admin: boolean }) {
       {admin && (
         <label className="flex items-center gap-2.5 text-[13.5px] text-ink-2">
           <input type="checkbox" checked={d.liber} onChange={(e) => schimba("liber", e.target.checked)} className="comutator" />
-          Las-l liber (îl ia un caller din listă)
+          Lasă-l liber (îl ia un caller din listă)
         </label>
       )}
       {eroare && (

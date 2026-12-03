@@ -7,7 +7,7 @@ export default async function LeadNou() {
   return (
     <>
       <BaraSus cale={[{ eticheta: "Lead-uri", href: "/lead-uri" }, { eticheta: "Lead nou" }]} />
-      <h1 className="mb-1 text-[26px] leading-tight sm:text-[30px]">Lead de mână</h1>
+      <h1 className="mb-1 text-[26px] leading-tight sm:text-[30px]">Lead nou</h1>
       <p className="mb-4 text-[13px] text-ink-2">
         {om.rol === "admin" ? "Pentru oamenii care n-au trecut prin formulare." : "Pentru oamenii care n-au trecut prin formulare. Lead-ul devine al tău."}
       </p>

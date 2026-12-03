@@ -51,7 +51,7 @@ export default async function LeadUri({ searchParams }: PageProps<"/lead-uri">) 
     <>
       <BaraSus cale={[{ eticheta: "Lead-uri" }]}>
         <Link href="/lead-uri/nou" className="btn pri">
-          + Lead de mână
+          + Lead nou
         </Link>
       </BaraSus>
       <h1 className="mb-4 text-[30px] leading-tight">Lead-uri</h1>

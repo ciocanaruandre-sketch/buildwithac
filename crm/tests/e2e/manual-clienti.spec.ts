@@ -17,7 +17,7 @@ test("callerul adaugă un lead „Cold calling” și ajunge pe fișa lui", asyn
   const tel = telefonUnic();
   await intraCa(page, "caller");
   await page.goto("/lead-uri");
-  await page.getByRole("link", { name: "+ Lead de mână" }).click();
+  await page.getByRole("link", { name: "+ Lead nou" }).click();
   await page.getByLabel("Nume").fill("E2E Manual · Cafeneaua Mică");
   await page.getByLabel("Telefon").fill(tel.scris);
   await page.getByLabel("Serviciu").selectOption({ label: "Site" });
@@ -73,7 +73,7 @@ test("adminul poate lăsa lead-ul liber", async ({ page }) => {
   await page.getByLabel("Telefon").fill(tel.scris);
   await page.getByLabel("Serviciu").selectOption({ label: "Automatizări" });
   await page.getByLabel("Sursă").selectOption({ label: "Reclamă Meta" });
-  await page.getByLabel("Las-l liber").check();
+  await page.getByLabel("Lasă-l liber").check();
   await page.getByRole("button", { name: "Adaugă lead-ul" }).click();
   await expect(page).toHaveURL(/\/lead-uri\/[0-9a-f-]{36}$/);
   const id = page.url().split("/").pop()!;
