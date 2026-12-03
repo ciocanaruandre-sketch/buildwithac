@@ -34,6 +34,10 @@ clienti/*/automatizari/*
 !clienti/*/automatizari/pornire.md
 !clienti/*/automatizari/folosire.md
 !clienti/*/automatizari/claude/
+# WordPress: cheile și copiile de siguranță (au datele clienților firmei) nu intră în git
+clienti/*/wordpress/*
+!clienti/*/wordpress/masuratori.md
+!clienti/*/wordpress/plan.md
 /.mcp.json
 servicii/automatizari/pdf/node_modules/
 servicii/automatizari/pdf/exemple/*.pdf

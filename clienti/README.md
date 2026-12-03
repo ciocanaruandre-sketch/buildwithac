@@ -13,12 +13,16 @@ clienti/<slug>/
     fluxuri/     ← exporturile JSON ale fluxurilor
     pdf/         ← PDF-urile generate
     .chei.env    ← cheia API și tokenul MCP ale lui Andrei pentru n8n-ul clientului
+  wordpress/
+    masuratori.md, plan.md  ← cifrele înainte / după și etapele alese
+    copii/       ← copiile de siguranță ale site-ului (au datele clienților firmei)
+    .chei.env    ← parola de aplicație WordPress a lui Andrei
 ```
 
 ## Ce intră în git
 
 - **Intră:** `fisa.md` și `jurnal.md`. Depozitul buildwithac e privat.
-- **Nu intră:** `materiale/`, `site/cod/`, iar la automatizări `fluxuri/`, `pdf/` și `.chei.env` (regulile sunt în `.gitignore`). Un export de flux poate avea adresele sau ID-urile de tabele ale clientului; copia lui de rezervă e chiar n8n-ul clientului, plus Drive. Codul site-ului are depozitul lui separat pe GitHub, `site-<slug>`, ca clientul să nu vadă niciodată codul buildwithac sau al altui client.
+- **Nu intră:** `materiale/`, `site/cod/`, la WordPress `copii/` și `.chei.env`, iar la automatizări `fluxuri/`, `pdf/` și `.chei.env` (regulile sunt în `.gitignore`). Un export de flux poate avea adresele sau ID-urile de tabele ale clientului; copia lui de rezervă e chiar n8n-ul clientului, plus Drive. Codul site-ului are depozitul lui separat pe GitHub, `site-<slug>`, ca clientul să nu vadă niciodată codul buildwithac sau al altui client.
 
 ## Unde e linia la datele personale
 

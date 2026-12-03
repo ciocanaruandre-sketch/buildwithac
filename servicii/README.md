@@ -6,6 +6,7 @@ Tot ce fac pentru clienți se lucrează din acest proiect. Fiecare serviciu are 
 |---|---|---|
 | Site-uri | gata | `site-uri/` |
 | Automatizări | gata | `automatizari/` |
+| WordPress (site-uri pe care clientul le are deja) | regulile și pașii; skill-ul vine după primul client | `wordpress/` |
 | Sesiuni 1 la 1 și ghiduri personalizate | urmează (proiectul 3, cu brainstormingul lui) | — |
 
 ## Scheletul comun
@@ -17,4 +18,4 @@ Regulile dosarului de clienți (ce intră în git, ce nu, datele personale) sunt
 
 ## De unde pornești
 
-Un client nou începe **mereu** cu skill-ul `client-nou`. El face dosarul și fișa, apoi te trimite mai departe la skill-ul serviciului (la site-uri: `site-client`; la predarea unui site: `predare-site`; la automatizări: `automatizare-client`; la predarea unei automatizări: `predare-automatizare`).
+Un client nou începe **mereu** cu skill-ul `client-nou`. El face dosarul și fișa, apoi te trimite mai departe la skill-ul serviciului (la site-uri: `site-client`; la predarea unui site: `predare-site`; la automatizări: `automatizare-client`; la predarea unei automatizări: `predare-automatizare`; la un site WordPress existent: deocamdată `wordpress/pasi.md`, fără skill).
