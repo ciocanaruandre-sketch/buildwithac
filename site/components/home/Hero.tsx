@@ -56,7 +56,7 @@ export function Hero() {
             <a className="plin" href="#formular">Analiză gratuită</a>
             <Link href="/ghiduri">Ghiduri gratuite</Link>
           </div>
-          <div className="cop-prom">Îți răspund în 1–2 zile <i>·</i> Vorbești direct cu mine</div>
+          <div className="cop-prom">Răspund în 24–48h</div>
         </div>
       </div>
       <div className="px__spacer" />

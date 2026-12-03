@@ -33,7 +33,7 @@ test.describe("hero", () => {
       await expect(ghiduri).toHaveAttribute("href", "/ghiduri");
       await expect(analiza).toBeInViewport({ ratio: 0.99 });
       await expect(ghiduri).toBeInViewport({ ratio: 0.99 });
-      await expect(page.locator("#hero")).toContainText("Îți răspund în 1–2 zile");
+      await expect(page.locator("#hero")).toContainText("Răspund în 24–48h");
       await expect(page.locator(".scrollcue")).toHaveCount(0);
     });
   }

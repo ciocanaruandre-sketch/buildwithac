@@ -11,7 +11,7 @@ export const INTREBARI: { q: string; r: string }[] = [
   { q: "Ce primesc la analiza gratuită?", r: "Îmi povestești cum lucrezi, iar eu îți spun ce s-ar putea automatiza și ce aș îmbunătăți la site. Dacă n-ai încă site, îmi spui cum ți-l imaginezi." },
   { q: "Cum arată o sesiune 1 la 1?", r: "Îți arăt live, pe ecran, cum folosești AI-ul în munca ta. Dacă preferi să citești în ritmul tău, îți scriu un ghid doar pentru tine, cu pașii tăi." },
   { q: "Ghidurile chiar sunt gratuite?", r: "Da, toate cele de acum. Le citești pe site, fără cont și fără card. Mai încolo apar și ghiduri premium, plătite, și o să vezi clar care sunt." },
-  { q: "În cât timp îmi răspunzi?", r: "Îți scriu în 1–2 zile de când primesc formularul." },
+  { q: "În cât timp îmi răspunzi?", r: "Îți scriu în 24–48h de când primesc formularul." },
 ];
 /** Întrebarea deschisă de la început, ca omul să vadă cum merge. */
 const DESCHISA = 1;

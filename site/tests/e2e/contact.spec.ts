@@ -61,7 +61,7 @@ test.describe("formularul de contact", () => {
   test("analiza gratuită și promisiunile stau lângă formular", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".colab")).toContainText("Începem cu o analiză gratuită.");
-    await expect(page.locator(".colab .promisiuni li")).toHaveText(["Știi prețul înainte să încep", "Vorbești direct cu mine", "Îți răspund în 1–2 zile"]);
+    await expect(page.locator(".colab .promisiuni li")).toHaveText(["Știi prețul înainte să încep", "Vorbești direct cu mine", "Răspund în 24–48h"]);
   });
 
   test("fără nota veche despre termen", async ({ page }) => {
@@ -108,7 +108,7 @@ test.describe("formularul de contact", () => {
     await completeaza(page);
     await trimite(page).click();
     await expect(card(page)).toContainText("Am primit. Mersi!");
-    await expect(card(page)).toContainText("te contactez în 1–2 zile");
+    await expect(card(page)).toContainText("te contactez în 24–48h");
     expect(corpuri[0]).toMatchObject({ nume: "Maria Popescu", telefon: "0721 123 456", serviciu: "site" });
   });
 

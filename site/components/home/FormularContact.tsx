@@ -109,7 +109,7 @@ export function FormularContact() {
       {stare === "ok" ? (
         <div className="ok" role="status" tabIndex={-1} ref={mesajOk}>
           <div className="big">Am primit.{" "}<span className="serif gtxt">Mersi!</span></div>
-          <div className="hand">te contactez în 1–2 zile</div>
+          <div className="hand">te contactez în 24–48h</div>
         </div>
       ) : (
         <>

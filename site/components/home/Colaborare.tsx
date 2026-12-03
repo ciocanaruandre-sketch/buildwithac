@@ -1,7 +1,7 @@
 import { Aurora } from "@/components/layout/Aurora";
 import { FormularContact } from "./FormularContact";
 
-const PROMISIUNI = ["Știi prețul înainte să încep", "Vorbești direct cu mine", "Îți răspund în 1–2 zile"];
+const PROMISIUNI = ["Știi prețul înainte să încep", "Vorbești direct cu mine", "Răspund în 24–48h"];
 
 export function Colaborare() {
   return (
