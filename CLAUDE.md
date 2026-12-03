@@ -70,7 +70,7 @@ Subiectul și ideea, da. Textul și designul, cuvânt cu cuvânt, nu.
 Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 
 ## Lucrul pentru clienți
-- Toate serviciile pentru clienți se lucrează de aici. Regulile fiecărui serviciu stau în `servicii/<serviciu>/` (gata: `site-uri/`, `automatizari/`; urmează sesiunile).
+- Toate serviciile pentru clienți se lucrează de aici. Regulile fiecărui serviciu stau în `servicii/<serviciu>/` (gata: `site-uri/`, `automatizari/`, `wordpress/` pentru site-urile WordPress pe care clientul le are deja; urmează sesiunile).
 - Fiecare client are `clienti/<slug>/`: `fisa.md` și `jurnal.md` intră în git; `materiale/` și `site/cod/` **nu** (`.gitignore`).
 - Codul fiecărui site e un depozit separat (`site-<slug>`, privat), pornit din `servicii/site-uri/sablon/` cu `porneste.mjs`. Clientul nu vede niciodată codul buildwithac.
 - Datele personale ale clienților (persoana de contact, e-mailul ei) stau doar în CRM și în `materiale/`; în fișă intră doar ce se publică.
@@ -115,4 +115,5 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 | Serviciile pentru clienți (regulile, pașii) | `servicii/` |
 | Șablonul site-urilor pentru clienți | `servicii/site-uri/sablon/` |
 | Automatizările: regulile, modelele de fluxuri, generatorul de PDF-uri, `client-activ.mjs` | `servicii/automatizari/` |
+| Site-urile WordPress existente: regulile și pașii | `servicii/wordpress/` |
 | Clienții (fișa, jurnalul; codul site-ului e git separat) | `clienti/` |
