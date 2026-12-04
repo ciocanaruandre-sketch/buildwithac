@@ -26,7 +26,7 @@ Codul din cele trei noduri Code e identic cu fișierele din `cod/`, testate în 
 ## Instrucțiunile pentru Claude
 
 Le face *Pregătește conversația* (`cod/pregateste-conversatia.js`) la fiecare mesaj, din setările firmei:
-- **data de azi, ziua săptămânii și ora, în ora României** (`Europe/Bucharest`), plus următoarele 14 zile cu data `YYYY-MM-DD` și programul fiecăreia. Modelul nu calculează singur ce zi e „sâmbăta asta”: o citește din listă.
+- **data de azi și ziua săptămânii, în ora României** (`Europe/Bucharest`), **fără oră**, plus următoarele 14 zile cu data `YYYY-MM-DD` și programul fiecăreia. Modelul nu calculează singur ce zi e „sâmbăta asta”: o citește din listă.
 - la primul mesaj spune că e asistentul virtual al firmei (un program, nu un om);
 - tonul din `ton`: `elegant` = „dumneavoastră”, `prietenos` = „tu”;
 - programarea pas cu pas: serviciul și omul („La cine?”, „oricine” e bun), ziua → `ore_libere`, cel mult patru ore propuse, numele și un telefon sau e-mail, totul repetat într-o frază, apoi `programeaza` doar după „da”;
@@ -85,7 +85,7 @@ Pachetul `@n8n/chat`, din CDN, pus înainte de `</body>`:
 
 - Ce scrie omul în chat ajunge la Anthropic (SUA). **La clinici, nu pune asistentul** fără să vorbești cu patronul: oamenii scriu simptome. Vezi `servicii/automatizari/gdpr.md`, „Nota pentru datele sensibile”.
 - Numele, telefonul și e-mailul intră în calendarul firmei (ca la orice programare) și, la o întrebare transmisă, în e-mailul către patron.
-- Conversația stă în memoria n8n (ultimele 20 de mesaje, cât e deschisă), nu într-un tabel.
+- Conversația stă în memoria n8n (ultimele 20 de mesaje, cât e deschisă), nu într-un tabel. Cheia memoriei e conversația + amprenta instrucțiunilor (`cheie_memorie`): Anthropic respinge „gândirea” păstrată în memorie dacă instrucțiunile s-au schimbat între timp (eroare 400 „Invalid `signature` in `thinking` block”, pățită la filmare pe 2026-12-04, când instrucțiunile aveau ora). De aceea instrucțiunile n-au ora, iar la miezul nopții sau după o schimbare în setări conversația continuă cu memorie nouă, nu cu o eroare. Orele trecute le sare oricum `ore_libere`.
 - **Politica de confidențialitate a site-ului clientului trebuie să pomenească chatul:** ce date se iau, că trec prin Anthropic și n8n, cât se păstrează. Verifică textul cu `legal-advisor-ro` la primul client.
 - Contul Anthropic al firmei: verifică setarea care oprește folosirea datelor la antrenare.
 

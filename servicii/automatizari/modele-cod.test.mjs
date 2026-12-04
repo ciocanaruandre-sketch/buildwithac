@@ -670,14 +670,32 @@ const conversatie = (chatInput, { setari = {}, sessionId = "s1", dateStatice = {
   "Mesaj în chat": [{ json: { sessionId, action: "sendMessage", chatInput } }],
 }, acum, dateStatice)[0].json;
 
-test("asistent: instrucțiunile au data, ziua și ora României, plus zilele următoare cu data lor", () => {
+test("asistent: instrucțiunile au data și ziua României, plus zilele următoare cu data lor", () => {
   const { system } = conversatie("Bună");
   assert.match(system, /Europe\/Bucharest/);
-  assert.match(system, /joi, 26 noiembrie 2026, ora 18:00/);
+  assert.match(system, /Azi e joi, 26 noiembrie 2026 /);
   assert.match(system, /mâine[^\n]*vineri, 27 noiembrie[^\n]*2026-11-27/);
   assert.match(system, /duminică, 29 noiembrie[^\n]*2026-11-29[^\n]*închis/);
-  const iarna = conversatie("Bună", { acum: "2027-01-04T09:05:00Z" }).system;
-  assert.match(iarna, /luni, 4 ianuarie 2027, ora 11:05/, "ora României, nu UTC");
+  const noaptea = conversatie("Bună", { acum: "2027-01-04T23:30:00Z" }).system;
+  assert.match(noaptea, /Azi e marți, 5 ianuarie 2027 /, "ziua României, nu UTC");
+});
+
+// Anthropic leagă „gândirea” păstrată în memorie de instrucțiunile cu care a fost scrisă: instrucțiuni schimbate
+// în aceeași conversație = eroare 400 (pățit la filmare, 2026-12-04, cu ora din instrucțiuni).
+test("asistent: în aceeași zi instrucțiunile nu se schimbă de la un mesaj la altul (fără ora în ele)", () => {
+  const a = conversatie("Bună", { acum: "2026-11-26T16:00:00Z" });
+  const b = conversatie("Și sâmbătă?", { acum: "2026-11-26T16:37:00Z" });
+  assert.equal(a.system, b.system);
+  assert.doesNotMatch(a.system, /ora \d{1,2}:\d{2}/);
+});
+
+test("asistent: memoria e pe conversație și pe instrucțiuni (alte instrucțiuni = memorie nouă, nu eroare)", () => {
+  const a = conversatie("Bună", { acum: "2026-11-26T16:00:00Z" });
+  assert.match(a.cheie_memorie, /^s1-/);
+  assert.equal(conversatie("x", { acum: "2026-11-26T16:37:00Z" }).cheie_memorie, a.cheie_memorie, "același om, aceeași zi");
+  assert.notEqual(conversatie("x", { sessionId: "s2" }).cheie_memorie, a.cheie_memorie, "alt vizitator");
+  assert.notEqual(conversatie("x", { acum: "2026-11-27T08:00:00Z" }).cheie_memorie, a.cheie_memorie, "a doua zi");
+  assert.notEqual(conversatie("x", { acum: "2026-11-26T16:00:00Z", setari: { ton: "elegant" } }).cheie_memorie, a.cheie_memorie, "setări schimbate");
 });
 
 test("asistent: instrucțiunile au datele firmei, oamenii cu serviciile lor și uneltele", () => {

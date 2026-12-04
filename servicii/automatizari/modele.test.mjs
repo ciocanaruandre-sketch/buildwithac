@@ -212,7 +212,7 @@ test("asistent-site: instrucțiunile au ora României, iar după 30 de mesaje r�
   assert.ok(claude[0].parameters.options?.maxTokensToSample >= 4000, "maxTokensToSample ≥ 4000 (gândirea intră în el)");
   const memoria = chat.nodes.find((n) => /memoryBufferWindow/.test(n.type));
   assert.equal(memoria.parameters.sessionIdType, "customKey");
-  assert.match(memoria.parameters.sessionKey, /sessionId/, "fiecare vizitator cu conversația lui");
+  assert.match(memoria.parameters.sessionKey, /Pregătește conversația.*cheie_memorie/, "fiecare vizitator cu conversația lui, legată de instrucțiuni");
 });
 test("asistent-site: trei unelte, sub-fluxurile și setările sunt de completat la client", { skip: !chat && "neexportat" }, () => {
   const unelte = Object.entries(chat.connections).filter(([, c]) => c.ai_tool).map(([n]) => n).sort();
