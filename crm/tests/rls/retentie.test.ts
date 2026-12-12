@@ -55,7 +55,7 @@ describe("copieSaptamanala", () => {
     const json = JSON.parse(Buffer.from(corp!.attachments[0].content, "base64").toString("utf8"));
     expect(Object.keys(json.tabele).sort()).toEqual([
       "abonament_oameni", "abonamente", "cereri", "clienti", "comisioane", "conturi", "discutii", "evenimente", "evenimente_proiect",
-      "lead_uri", "livrari", "materiale", "notite", "notite_proiect", "procente_baza", "profiluri", "program_closer", "proiect_oameni",
+      "lead_uri", "livrari", "materiale", "notite", "notite_proiect", "nu_mai_sunati", "procente_baza", "profiluri", "program_closer", "proiect_oameni",
       "proiect_vanzari", "proiecte", "reclame", "reclame_lead_uri", "taskuri", "transe",
     ]);
     expect(json.tabele.lead_uri.map((x: { id: string }) => x.id)).toContain(l.id);

@@ -58,6 +58,11 @@ export async function primesteCerere(c: CerereNoua, db: Db): Promise<Rezultat> {
     const cer = await db.from("cereri").insert({ lead_id: id, sursa: c.sursa, id_extern: c.idExtern, raspunsuri: c.raspunsuri, utm: c.utm });
     if (cer.error?.code === UNIC) return { id, decizie: "duplicat" };
     if (cer.error) throw cer.error;
+    // omul ne-a scris singur: numărul lui iese de pe lista „Nu mai sunați”
+    if (telefonNorm) {
+      const { error } = await db.from("nu_mai_sunati").delete().eq("telefon_norm", telefonNorm);
+      if (error) throw error;
+    }
 
     if (decizie === "redeschide") {
       const { error } = await db.from("lead_uri").update({ stare: "nou", intrat_la: new Date().toISOString(), motiv: null, motiv_categorie: null, callback_la: null }).eq("id", id);

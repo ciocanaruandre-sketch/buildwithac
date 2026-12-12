@@ -116,6 +116,11 @@ export function ButoaneActiuni({ id, actiuni, faraPanou = false, laSucces }: { i
               </button>
             ))}
           </div>
+          {categorie === "nu_mai_sunati" && (
+            <p role="note" className="alerta mt-2 px-3 py-2 text-[13px] text-amber">
+              Numărul intră pe lista „Nu mai sunați” și nu mai poate fi adăugat de mână. Iese de pe listă doar dacă omul îți scrie singur, din formularul site-ului.
+            </p>
+          )}
           <div className="mt-2 flex flex-wrap items-end gap-2">
             {categorie === "altceva" && (
               <label className="flex min-w-60 flex-1 flex-col gap-1">

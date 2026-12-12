@@ -7,12 +7,13 @@ export type MotivCategorie =
   | "nu_are_firma"
   | "numar_gresit"
   | "nu_e_interesat"
+  | "nu_mai_sunati"
   | "cauta_altceva"
   | "altceva";
 
 export const MOTIVE: Record<"pierdut" | "descalificat", MotivCategorie[]> = {
   pierdut: ["prea_scump", "alt_furnizor", "nu_mai_are_nevoie", "nu_mai_raspunde", "altceva"],
-  descalificat: ["nu_are_firma", "numar_gresit", "nu_e_interesat", "cauta_altceva", "altceva"],
+  descalificat: ["nu_are_firma", "numar_gresit", "nu_e_interesat", "nu_mai_sunati", "cauta_altceva", "altceva"],
 };
 
 export const ETICHETA_MOTIV: Record<MotivCategorie, string> = {
@@ -23,6 +24,8 @@ export const ETICHETA_MOTIV: Record<MotivCategorie, string> = {
   nu_are_firma: "Nu are firmă",
   numar_gresit: "Număr greșit",
   nu_e_interesat: "Nu e interesat",
+  // omul a cerut să nu mai fie sunat: numărul intră pe lista din tabelul nu_mai_sunati
+  nu_mai_sunati: "Nu mai sunați",
   cauta_altceva: "Caută altceva",
   altceva: "Altceva",
 };

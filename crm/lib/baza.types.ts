@@ -811,6 +811,32 @@ export type Database = {
           },
         ]
       }
+      nu_mai_sunati: {
+        Row: {
+          adaugat_de: string | null
+          adaugat_la: string
+          telefon_norm: string
+        }
+        Insert: {
+          adaugat_de?: string | null
+          adaugat_la?: string
+          telefon_norm: string
+        }
+        Update: {
+          adaugat_de?: string | null
+          adaugat_la?: string
+          telefon_norm?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nu_mai_sunati_adaugat_de_fkey"
+            columns: ["adaugat_de"]
+            isOneToOne: false
+            referencedRelation: "profiluri"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       procente_baza: {
         Row: {
           categorie: string
@@ -1419,6 +1445,7 @@ export type Database = {
       }
       muta_lead_uri: { Args: { de: string; la: string }; Returns: Json }
       muta_taskuri: { Args: { de: string; la: string }; Returns: number }
+      nu_mai_sunati: { Args: { p_lead: string }; Returns: undefined }
       oameni_proiect: {
         Args: { p: string }
         Returns: {

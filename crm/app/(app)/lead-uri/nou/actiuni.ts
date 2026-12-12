@@ -12,6 +12,7 @@ export type LeadDeMana = { nume: string; telefon?: string; email?: string; servi
 export type RezultatLead = { ok: true; id: string } | { ok: false; mesaj: string; idExistent?: string };
 
 const UNIC = "23505";
+const NU_MAI_SUNATI = "Numărul e pe lista „Nu mai sunați”: omul a cerut să nu mai fie sunat.";
 
 /**
  * Un lead adăugat de mână (după un cold call, o recomandare, un DM). Merge cu sesiunea omului,
@@ -39,6 +40,11 @@ export async function adaugaLead(d: LeadDeMana): Promise<RezultatLead> {
   if (sursa.data === "cold_calling" && !sursaNumar) return { ok: false, mesaj: "Scrie de unde ai numărul." };
 
   const db = await supabase();
+  // omul a cerut să nu mai fie sunat: baza de date refuză oricum, aici doar spunem de ce
+  if (telefonNorm) {
+    const { data: peLista } = await db.from("nu_mai_sunati").select("telefon_norm").eq("telefon_norm", telefonNorm).maybeSingle();
+    if (peLista) return { ok: false, mesaj: NU_MAI_SUNATI };
+  }
   const { data, error } = await db
     .from("lead_uri")
     .insert({
@@ -63,6 +69,7 @@ export async function adaugaLead(d: LeadDeMana): Promise<RezultatLead> {
     }
     return { ok: false, mesaj: "Omul ăsta e deja în CRM, la alt caller." };
   }
+  if (error?.message.includes("Nu mai sunați")) return { ok: false, mesaj: NU_MAI_SUNATI };
   if (error || !data) return { ok: false, mesaj: "Lead-ul n-a putut fi salvat. Încearcă din nou." };
 
   const notite = [sursa.data === "cold_calling" ? `Numărul e de pe: ${sursaNumar.slice(0, 300)}` : "", d.nota?.trim().slice(0, 5000) ?? ""].filter(Boolean);

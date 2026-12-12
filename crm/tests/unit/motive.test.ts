@@ -5,7 +5,13 @@ import { descrieEveniment } from "@/lib/parcurs";
 describe("motivele fixe", () => {
   it("listele, în ordinea din fișă", () => {
     expect(MOTIVE.pierdut.map((m) => ETICHETA_MOTIV[m])).toEqual(["Prea scump", "A ales pe altcineva", "Nu mai are nevoie", "Nu mai răspunde", "Altceva"]);
-    expect(MOTIVE.descalificat.map((m) => ETICHETA_MOTIV[m])).toEqual(["Nu are firmă", "Număr greșit", "Nu e interesat", "Caută altceva", "Altceva"]);
+    expect(MOTIVE.descalificat.map((m) => ETICHETA_MOTIV[m])).toEqual(["Nu are firmă", "Număr greșit", "Nu e interesat", "Nu mai sunați", "Caută altceva", "Altceva"]);
+  });
+
+  it("„Nu mai sunați” ține doar de Descalificat și nu cere text", () => {
+    expect(motivValid("descalificat", "nu_mai_sunati", "")).toBeNull();
+    expect(motivValid("pierdut", "nu_mai_sunati", "")).toBe("Alege motivul.");
+    expect(textMotiv("nu_mai_sunati", null)).toBe("Nu mai sunați");
   });
 
   it("motivValid", () => {

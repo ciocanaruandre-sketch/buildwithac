@@ -13,6 +13,16 @@ test("confidențialitate: operatorul, e-mailul de contact și ANSPDCP", async ({
   await expect(main).toContainText("încă un an după ultimul proiect");
 });
 
+test("confidențialitate: apelurile la rece, temeiul și lista „Nu mai sunați”", async ({ page }) => {
+  await page.goto("/confidentialitate");
+  const main = page.locator("main");
+  await expect(main).toContainText("Firmele pe care le sun eu");
+  await expect(main).toContainText("Google Maps");
+  await expect(main).toContainText("art. 6 alin. (1) lit. f");
+  await expect(main).toContainText("art. 21 din GDPR");
+  await expect(main).toContainText("Pe listă păstrez doar numărul");
+});
+
 test("confidențialitate: spune cât rămân abonările neconfirmate", async ({ page }) => {
   await page.goto("/confidentialitate");
   await expect(page.locator("main")).toContainText("Dacă nu confirmi abonarea în 30 de zile, îți șterg adresa");

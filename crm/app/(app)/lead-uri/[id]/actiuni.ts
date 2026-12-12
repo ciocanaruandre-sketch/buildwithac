@@ -41,6 +41,15 @@ export async function aplicaActiune(
     schimbare.motiv = extra.categorie === "altceva" ? motiv.slice(0, 500) : null;
   }
 
+  // „Nu mai sunați”: lista și „Descalificat” într-o singură tranzacție (funcția din baza de date)
+  if (a === "descalificat" && extra.categorie === "nu_mai_sunati") {
+    const { error } = await db.rpc("nu_mai_sunati", { p_lead: id });
+    if (error) return { ok: false, mesaj: error.code === "22023" ? error.message : NEPERMIS };
+    sincronizeazaDupa();
+    revalidatePath(`/lead-uri/${id}`);
+    return { ok: true };
+  }
+
   const { error } = await db.from("lead_uri").update(schimbare).eq("id", id);
   if (error) return { ok: false, mesaj: NEPERMIS };
   // lead-ul ieșit din „programat” își pierde discuția viitoare: pleacă și din Google Calendar

@@ -50,6 +50,30 @@ test("callerul nu vede „Client”; „Descalificat” cere motivul", async ({ 
   await expect(page.getByTestId("parcurs").getByText("Stare: A răspuns → Descalificat · Altceva: Vinde, nu cumpără")).toBeVisible();
 });
 
+test("„Nu mai sunați”: lead-ul e descalificat, iar numărul nu mai intră ca lead de mână", async ({ page }) => {
+  const l = await lead({ caller_id: await idDe("caller"), stare: "a_raspuns" });
+  try {
+    await intraCa(page, "caller");
+    await page.goto(`/lead-uri/${l.id}`);
+    await page.getByRole("button", { name: "Descalificat" }).click();
+    await page.getByRole("button", { name: "Nu mai sunați" }).click();
+    await expect(page.getByRole("note")).toContainText("nu mai poate fi adăugat de mână");
+    await page.getByRole("button", { name: "Confirmă" }).click();
+    await expect(page.getByTestId("stare")).toHaveText("Descalificat");
+    await expect(page.getByTestId("parcurs").getByText("Stare: A răspuns → Descalificat · Nu mai sunați")).toBeVisible();
+
+    await page.goto("/lead-uri/nou");
+    await page.getByLabel("Nume").fill("E2E Din nou");
+    await page.getByLabel("Telefon").fill(l.telefon!);
+    await page.getByLabel("Serviciu").selectOption("site");
+    await page.getByLabel("Sursă").selectOption("recomandare");
+    await page.getByRole("button", { name: "Adaugă lead-ul" }).click();
+    await expect(page.getByText("Numărul e pe lista „Nu mai sunați”")).toBeVisible();
+  } finally {
+    await db().from("nu_mai_sunati").delete().eq("telefon_norm", l.telefon_norm!);
+  }
+});
+
 test("closerul marchează „Pierdut” cu motivul fix „Prea scump”", async ({ page }) => {
   const l = await lead({ nume: "E2E Motiv", caller_id: await idDe("caller"), closer_id: await idDe("closer"), stare: "programat" });
   await intraCa(page, "closer");
