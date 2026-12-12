@@ -4,6 +4,11 @@ export const STARI = ["nou", "fara_raspuns", "a_raspuns", "callback", "programat
 export const SURSE = ["formular_site", "reclama_meta", "reclama_tiktok", "cold_calling", "recomandare", "dm_instagram", "dm_tiktok", "altceva"] as const;
 /** Aceleași chei ca SERVICII_CONTACT din site/lib/contact.ts. */
 export const SERVICII = ["crm", "site", "automatizari", "1la1", "altceva"] as const;
+/**
+ * Ce se mai poate alege într-un formular sau filtru. „1la1” (sesiunile) a fost scos din oferte pe 2026-12-12:
+ * rămâne în baza de date și în etichete doar pentru lead-urile și proiectele vechi.
+ */
+export const SERVICII_ACTIVE = ["crm", "site", "automatizari", "altceva"] as const satisfies readonly (typeof SERVICII)[number][];
 
 /** Stadiile unui proiect, în ordine. */
 export const STADII = ["discutie", "schita", "constructie", "revizii", "livrat", "mentenanta"] as const;

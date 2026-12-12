@@ -7,7 +7,7 @@ import { cerRol } from "@/lib/eu";
 import { ETICHETE_PERIOADA, ETICHETE_SCURTATURA, PERIOADE, SCURTATURI, dinParametri, filtruCautare, intervalPerioada, spreParametri } from "@/lib/filtre";
 import { supabase } from "@/lib/supabase/server";
 import { laOraRomaniei, ziuaPeste, ziuaRomaniei } from "@/lib/timp";
-import { ETICHETE, SERVICII, STARI, SURSE, type Stare } from "@/lib/tipuri";
+import { ETICHETE, SERVICII_ACTIVE, STARI, SURSE, type Stare } from "@/lib/tipuri";
 
 const PE_PAGINA = 25;
 const NUMARATE: Stare[] = ["nou", "fara_raspuns", "callback", "programat", "oferta_trimisa"];
@@ -91,7 +91,7 @@ export default async function LeadUri({ searchParams }: PageProps<"/lead-uri">) 
         </select>
         <select className="camp !w-auto" name="serviciu" defaultValue={f.serviciu ?? ""} aria-label="Serviciul">
           <option value="">Orice serviciu</option>
-          {SERVICII.map((s) => (
+          {SERVICII_ACTIVE.map((s) => (
             <option key={s} value={s}>{ETICHETE.serviciu[s]}</option>
           ))}
         </select>

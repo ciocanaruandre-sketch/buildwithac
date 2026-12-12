@@ -322,15 +322,15 @@ test.describe("abonare", () => {
 });
 
 test.describe("servicii și contact", () => {
-  test("serviciile au patru carduri, CRM primul, și titlul nou", async ({ page }) => {
+  test("serviciile au trei carduri, CRM primul, fără sesiunea 1 la 1", async ({ page }) => {
     await page.goto("/");
     const carduri = page.locator("#servicii .scard");
-    await expect(carduri).toHaveCount(4);
+    await expect(carduri).toHaveCount(3);
     await expect(carduri.nth(0)).toContainText("CRM pentru echipe de vânzări");
     await expect(carduri.nth(0)).toContainText("ai integrare Meta pentru a urmări corect lead-urile provenite din reclame");
     await expect(carduri.nth(1)).toContainText("Optimizat pentru a funcționa eficient pe telefon.");
     await expect(carduri.nth(2)).toContainText("Le integrez astfel încât să funcționeze automat, fără intervenția ta.");
-    await expect(carduri.nth(3)).toContainText("Sesiune 1 la 1");
+    await expect(page.locator("#servicii")).not.toContainText("1 la 1");
     await expect(page.locator("#servicii h2")).toHaveText("Cu ce îți pot fi de ajutor.");
     await expect(page.locator("#servicii")).toContainText("în funcție de nevoile tale");
   });

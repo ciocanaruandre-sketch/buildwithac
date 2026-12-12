@@ -22,12 +22,6 @@ const SERVICII: { cheie: CheieServiciu; eticheta: string; titlu: ReactNode; text
     titlu: <>Automatizări <span className="serif gtxt">pentru firma ta</span></>,
     text: "Răspunsurile pentru clienți, programările, mesajele de follow-up și orice muncă repetitivă de zi cu zi. Le integrez astfel încât să funcționeze automat, fără intervenția ta.",
   },
-  {
-    cheie: "1la1",
-    eticheta: "Sesiune 1 la 1 sau ghid personalizat",
-    titlu: <>Sesiune 1 la 1<span className="kick gtxt">sau ghid personalizat</span></>,
-    text: "Vrei să înveți să le faci singur? Îți arăt live, pe ecran, cum folosești AI-ul în munca ta, sau îți scriu un ghid doar pentru tine.",
-  },
 ];
 
 export function Servicii() {

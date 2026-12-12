@@ -7,7 +7,6 @@ Tot ce fac pentru clienți se lucrează din acest proiect. Fiecare serviciu are 
 | Site-uri | gata | `site-uri/` |
 | Automatizări | gata | `automatizari/` |
 | WordPress (site-uri pe care clientul le are deja) | regulile și pașii; skill-ul vine după primul client | `wordpress/` |
-| Sesiuni 1 la 1 și ghiduri personalizate | urmează (proiectul 3, cu brainstormingul lui) | — |
 
 ## Scheletul comun
 

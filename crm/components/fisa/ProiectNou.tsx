@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { adaugaProiect } from "@/app/(app)/clienti/[id]/actiuni";
-import { ETICHETE, SERVICII, type Serviciu } from "@/lib/tipuri";
+import { ETICHETE, SERVICII_ACTIVE, type Serviciu } from "@/lib/tipuri";
 
 /** Doar pentru Admin: „+ Proiect nou” pentru același client. Fișa se deschide apoi pe proiectul nou. */
 export function ProiectNou({ clientId }: { clientId: string }) {
@@ -25,7 +25,7 @@ export function ProiectNou({ clientId }: { clientId: string }) {
     <span className="flex flex-wrap items-center gap-2">
       <input className="camp !w-[220px] !py-1 text-[13px]" aria-label="Titlul proiectului nou" placeholder="Titlul proiectului" value={titlu} onChange={(e) => setTitlu(e.target.value)} />
       <select className="camp !w-auto !py-1 text-[13px]" aria-label="Serviciul proiectului nou" value={serviciu} onChange={(e) => setServiciu(e.target.value as Serviciu)}>
-        {SERVICII.map((s) => (
+        {SERVICII_ACTIVE.map((s) => (
           <option key={s} value={s}>{ETICHETE.serviciu[s]}</option>
         ))}
       </select>

@@ -5,7 +5,6 @@ export const SERVICII_CONTACT = [
   { cheie: "crm", eticheta: "CRM" },
   { cheie: "site", eticheta: "Site" },
   { cheie: "automatizari", eticheta: "Automatizări" },
-  { cheie: "1la1", eticheta: "Sesiune 1 la 1 sau ghid personalizat" },
   { cheie: "altceva", eticheta: "Altceva" },
 ] as const;
 

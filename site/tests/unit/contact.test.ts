@@ -73,7 +73,6 @@ describe("construiesteEmail", () => {
 
   it("subiectul are serviciul și numele", () => {
     expect(construiesteEmail(c, acum).subiect).toBe("Cerere nouă: Site · Maria Popescu");
-    expect(construiesteEmail({ ...c, serviciu: "1la1" }, acum).subiect).toBe("Cerere nouă: Sesiune 1 la 1 sau ghid personalizat · Maria Popescu");
     expect(construiesteEmail({ ...c, serviciu: "crm" }, acum).subiect).toBe("Cerere nouă: CRM · Maria Popescu");
   });
 
@@ -162,7 +161,8 @@ describe("trimiteCerere", () => {
 describe("serviciuDinLink", () => {
   it("alege doar serviciile din formular", () => {
     expect(serviciuDinLink("?serviciu=site")).toBe("site");
-    expect(serviciuDinLink("?serviciu=1la1")).toBe("1la1");
+    // serviciul scos (2026-12-12): linkurile vechi nu mai aleg nimic
+    expect(serviciuDinLink("?serviciu=1la1")).toBeNull();
     expect(serviciuDinLink("?serviciu=crm")).toBe("crm");
     expect(serviciuDinLink("?utm_source=ig&serviciu=automatizari")).toBe("automatizari");
     expect(serviciuDinLink("?serviciu=hack")).toBeNull();

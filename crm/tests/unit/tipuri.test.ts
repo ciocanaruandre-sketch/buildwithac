@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { Constants } from "@/lib/baza.types";
-import { AL_CUI, ETICHETE, ROLURI, SERVICII, STADII, STARI, STARI_LIVRARE, SURSE, SURSE_MANUALE, TIPURI_TRANSA, UNDE_PAROLA } from "@/lib/tipuri";
+import { AL_CUI, ETICHETE, ROLURI, SERVICII, SERVICII_ACTIVE, STADII, STARI, STARI_LIVRARE, SURSE, SURSE_MANUALE, TIPURI_TRANSA, UNDE_PAROLA } from "@/lib/tipuri";
 
 describe("tipuri", () => {
   it("tipurile de tranșă sunt cele din baza de date", () => {
@@ -34,7 +34,12 @@ describe("tipuri", () => {
     const bloc = sursa.slice(sursa.indexOf("SERVICII_CONTACT"), sursa.indexOf("] as const"));
     const chei = [...bloc.matchAll(/cheie: "([^"]+)"/g)].map((m) => m[1]);
     expect(chei.length).toBeGreaterThan(0);
-    expect([...SERVICII]).toEqual(chei);
+    expect([...SERVICII_ACTIVE]).toEqual(chei);
+  });
+
+  it("serviciile active sunt toate în baza de date, fără 1la1", () => {
+    for (const s of SERVICII_ACTIVE) expect(SERVICII).toContain(s);
+    expect(SERVICII_ACTIVE).not.toContain("1la1");
   });
 
   it("stadiile au exact etichetele din listă, în ordinea din design", () => {

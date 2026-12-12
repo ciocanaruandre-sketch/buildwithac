@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // varianta C3 din prototip/banda-chat.html (aleasă de Andrei, 2026-11-08): fâșie kraft sub fâșie crem, scris de mână
-const MARE = ["site-uri de la zero", "automatizări", "sesiuni 1 la 1", "ghiduri gratuite", "AI pe înțeles"];
+const MARE = ["CRM pentru vânzări", "site-uri de la zero", "automatizări", "ghiduri gratuite", "AI pe înțeles"];
 const TURE = 10000;
 const MIC = ["vorbești direct cu mine", "analiză gratuită", "știi prețul dinainte", "construit pe nevoile tale"];
 

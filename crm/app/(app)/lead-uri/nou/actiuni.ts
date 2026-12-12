@@ -6,7 +6,7 @@ import { eu } from "@/lib/eu";
 import { trimiteNotificare } from "@/lib/notificare";
 import { supabase } from "@/lib/supabase/server";
 import { normalizeazaEmail, normalizeazaTelefon } from "@/lib/telefon";
-import { SERVICII, SURSE_MANUALE, type Serviciu, type Sursa } from "@/lib/tipuri";
+import { SERVICII_ACTIVE, SURSE_MANUALE, type Serviciu, type Sursa } from "@/lib/tipuri";
 
 export type LeadDeMana = { nume: string; telefon?: string; email?: string; serviciu: Serviciu | ""; sursa: Sursa | ""; sursaNumar?: string; nota?: string; liber?: boolean };
 export type RezultatLead = { ok: true; id: string } | { ok: false; mesaj: string; idExistent?: string };
@@ -30,7 +30,7 @@ export async function adaugaLead(d: LeadDeMana): Promise<RezultatLead> {
   if (!telefon && !email) return { ok: false, mesaj: "Scrie măcar telefonul sau e-mailul." };
   if (telefon && !telefonNorm) return { ok: false, mesaj: "Telefonul nu pare corect." };
   if (email && !emailNorm) return { ok: false, mesaj: "E-mailul nu pare corect." };
-  const serviciu = z.enum(SERVICII).safeParse(d.serviciu);
+  const serviciu = z.enum(SERVICII_ACTIVE).safeParse(d.serviciu);
   if (!serviciu.success) return { ok: false, mesaj: "Alege serviciul." };
   const sursa = z.enum(SURSE_MANUALE as [Sursa, ...Sursa[]]).safeParse(d.sursa);
   if (!sursa.success) return { ok: false, mesaj: "Alege sursa." };

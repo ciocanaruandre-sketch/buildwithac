@@ -52,7 +52,7 @@ test.describe("formularul de contact", () => {
   test("are titlul, cele 5 pastile și link spre confidențialitate", async ({ page }) => {
     await deschide(page);
     await expect(page.locator(".colab").getByRole("heading", { name: "Vrei să colaborăm?" })).toBeVisible();
-    for (const p of ["CRM", "Site", "Automatizări", "Sesiune 1 la 1 sau ghid personalizat", "Altceva"]) {
+    for (const p of ["CRM", "Site", "Automatizări", "Altceva"]) {
       await expect(card(page).getByRole("button", { name: p, exact: true })).toHaveAttribute("aria-pressed", "false");
     }
     await expect(card(page).getByRole("link", { name: "politica de confidențialitate" })).toHaveAttribute("href", "/confidentialitate");
@@ -172,10 +172,10 @@ test.describe("linkurile de pe cardurile de servicii", () => {
     await link(2).click();
     await expect(card(page).getByRole("button", { name: "Automatizări" })).toHaveAttribute("aria-pressed", "true");
     await expect(card(page).getByRole("button", { name: "CRM", exact: true })).toHaveAttribute("aria-pressed", "false");
-    await link(3).scrollIntoViewIfNeeded();
+    await link(1).scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
-    await link(3).click();
-    await expect(card(page).getByRole("button", { name: "Sesiune 1 la 1 sau ghid personalizat" })).toHaveAttribute("aria-pressed", "true");
+    await link(1).click();
+    await expect(card(page).getByRole("button", { name: "Site", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(card(page).getByRole("button", { name: "Automatizări" })).toHaveAttribute("aria-pressed", "false");
   });
 });

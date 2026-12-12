@@ -10,7 +10,6 @@ const RANDURI: { categorie: string; eticheta: string; nota?: string }[] = [
   { categorie: "crm", eticheta: "CRM" },
   { categorie: "site", eticheta: "Site" },
   { categorie: "automatizari", eticheta: "Automatizări" },
-  { categorie: "1la1", eticheta: "1 la 1" },
   { categorie: "altceva", eticheta: "Altceva" },
   { categorie: "mentenanta", eticheta: "Mentenanță", nota: "(lunar)" },
 ];

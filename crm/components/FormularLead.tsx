@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { adaugaLead, type LeadDeMana } from "@/app/(app)/lead-uri/nou/actiuni";
-import { ETICHETE, SERVICII, SURSE_MANUALE } from "@/lib/tipuri";
+import { ETICHETE, SERVICII_ACTIVE, SURSE_MANUALE } from "@/lib/tipuri";
 
 /** Formularul „Lead nou”. Câmpurile rămân completate dacă ceva nu merge. */
 export function FormularLead({ admin }: { admin: boolean }) {
@@ -45,7 +45,7 @@ export function FormularLead({ admin }: { admin: boolean }) {
           <span className="lbl">Serviciu</span>
           <select className="camp" value={d.serviciu} onChange={(e) => schimba("serviciu", e.target.value as LeadDeMana["serviciu"])}>
             <option value="">Alege…</option>
-            {SERVICII.map((s) => (
+            {SERVICII_ACTIVE.map((s) => (
               <option key={s} value={s}>{ETICHETE.serviciu[s]}</option>
             ))}
           </select>

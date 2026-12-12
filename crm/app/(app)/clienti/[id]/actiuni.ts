@@ -6,7 +6,7 @@ import { mesajDinBaza } from "@/lib/erori";
 import { stergeFisiereleProiectului } from "@/lib/fisiere-bucket";
 import { citesteLei, citesteProcent } from "@/lib/proiecte";
 import { supabase } from "@/lib/supabase/server";
-import { SERVICII, STADII, type Serviciu, type Stadiu } from "@/lib/tipuri";
+import { SERVICII_ACTIVE, STADII, type Serviciu, type Stadiu } from "@/lib/tipuri";
 
 export type Rezultat = { ok: true } | { ok: false; mesaj: string };
 
@@ -112,7 +112,7 @@ export async function adaugaProiect(clientId: string, d: { titlu: string; servic
   if (om.rol !== "admin" || !UUID.test(clientId)) return { ok: false, mesaj: NEPERMIS };
   const titlu = d.titlu.trim();
   if (!titlu || titlu.length > 120) return { ok: false, mesaj: "Scrie titlul proiectului (cel mult 120 de caractere)." };
-  if (!SERVICII.includes(d.serviciu)) return { ok: false, mesaj: "Alege serviciul." };
+  if (!(SERVICII_ACTIVE as readonly Serviciu[]).includes(d.serviciu)) return { ok: false, mesaj: "Alege serviciul." };
   const db = await supabase();
   const { data, error } = await db.from("proiecte").insert({ client_id: clientId, titlu, serviciu: d.serviciu, creat_de: om.id }).select("id").single();
   if (error) return { ok: false, mesaj: mesajDinBaza(error, NESALVAT) };
