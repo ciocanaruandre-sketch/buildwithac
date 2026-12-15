@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useFormularContact } from "@/components/home/useFormularContact";
+import { SITE } from "@/lib/config";
 import { SERVICII_CONTACT, verificaCerere, type CampContact } from "@/lib/contact";
 import { DE_COMPLETAT } from "./date";
 import { useVarianta } from "./Variante";
@@ -48,19 +49,27 @@ export function Formular() {
   const greseala = (c: CampContact) =>
     greseli.includes(c) ? <p className="fo-greseala" id={`nou-greseala-${c}`}>{GRESELI[c]}</p> : null;
   const aria = (c: CampContact) => campAria(c, "nou");
-  const trimite = (e: FormEvent<HTMLFormElement>) => trimiteCerere(e, CAMPURI);
+  const pePasi = v === "c";
+  /** Varianta C: Enter/„Go” de pe tastatura telefonului trece la pasul următor, ca butonul „Continuă”. */
+  const trimite = (e: FormEvent<HTMLFormElement>) => {
+    if (!pePasi || pas === 2) return trimiteCerere(e, CAMPURI);
+    e.preventDefault();
+    continua(e.currentTarget);
+  };
+  // la un pas nou, cursorul trece în primul câmp al lui (altfel focusul cade pe pagină, odată cu butonul „Continuă”)
+  useEffect(() => {
+    if (pePasi && pas > 0) document.getElementById(pas === 1 ? "nou-nume" : "nou-descriere")?.focus();
+  }, [pePasi, pas]);
 
   /** Varianta C: „Continuă” trece mai departe doar dacă pasul e completat. */
-  const continua = (form: HTMLFormElement | null) => {
-    if (!form) return;
+  function continua(form: HTMLFormElement) {
     const d = new FormData(form);
     const verificat = verificaCerere({ nume: d.get("nume"), telefon: d.get("telefon"), serviciu, descriere: "" });
     const aici = "greseli" in verificat ? verificat.greseli.filter((c) => PAS[c] === pas) : [];
     if (aici.length) return arata(aici);
     setPas(pas + 1);
-  };
+  }
 
-  const pePasi = v === "c";
   const vizibil = (n: number) => !pePasi || pas === n;
 
   const campServiciu = (
@@ -118,7 +127,7 @@ export function Formular() {
             {PASI.map((p, i) => <span key={p} className={i <= pas ? "gata" : undefined}><i />{p}</span>)}
           </div>
         )}
-        {pePasi && <p className="fo-pas-nr">Pasul {pas + 1} din 3 · {PASI[pas]}</p>}
+        {pePasi && <p className="fo-pas-nr" aria-live="polite">Pasul {pas + 1} din 3 · {PASI[pas]}</p>}
         {campServiciu}
         {campuriContact}
         {campDescriere}
@@ -127,7 +136,7 @@ export function Formular() {
         <div className="fo-jos">
           {pePasi && pas > 0 && <button type="button" className="fo-inapoi" onClick={() => setPas(pas - 1)}>Înapoi</button>}
           {pePasi && pas < 2 ? (
-            <button key="continua" type="button" className="n-btn fo-trimite" onClick={(e) => continua(e.currentTarget.form)}>Continuă <Sageata /></button>
+            <button key="continua" type="submit" className="n-btn fo-trimite">Continuă <Sageata /></button>
           ) : (
             // cheie proprie: altfel React refolosește butonul „Continuă”, care devine submit în timpul clicului și trimite formularul
             <button key="trimite" type="submit" className="n-btn fo-trimite" disabled={!hidratat || stare === "trimite"}>
@@ -139,7 +148,7 @@ export function Formular() {
           Folosim numele și telefonul doar ca să te contactăm despre cererea ta. Detalii în <Link href="/confidentialitate">politica de confidențialitate</Link>.
         </p>
         <p className="fo-mesaj" role="status" aria-live="polite">
-          {stare === "esec" && <>Acum nu merge trimiterea. Încearcă puțin mai târziu sau <a href={DE_COMPLETAT.whatsapp}>scrie-ne pe WhatsApp</a>.</>}
+          {stare === "esec" && <>Acum nu merge trimiterea. Încearcă puțin mai târziu sau <a href={SITE.instagram.url} target="_blank" rel="noopener">scrie-ne pe Instagram</a>.</>}
         </p>
       </form>
     );

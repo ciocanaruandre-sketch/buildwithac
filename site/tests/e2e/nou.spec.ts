@@ -51,13 +51,16 @@ test.describe("/nou: formularul analizei gratuite", () => {
       expect(corpuri[0]).toMatchObject({ nume: "Maria Popescu", telefon: "0721 123 456", serviciu: "site" });
     });
 
-    test(`varianta ${v}: dacă trimiterea pică, arată WhatsApp`, async ({ page }) => {
+    test(`varianta ${v}: dacă trimiterea pică, dă un link care merge`, async ({ page }) => {
       await intercepteaza(page, { status: 500, json: { stare: "eroare" } });
       await deschide(page, `/nou?form=${v}`);
       await completeaza(page, v);
       await expect(trimite(page)).toBeEnabled();
       await trimite(page).click();
-      await expect(card(page).getByRole("status").filter({ hasText: "WhatsApp" })).toBeVisible();
+      // mesajul trebuie să ducă undeva unde chiar ne poți scrie, nu înapoi la același card
+      const link = card(page).getByRole("status").getByRole("link");
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", /^https:\/\//);
     });
   }
 
@@ -70,6 +73,17 @@ test.describe("/nou: formularul analizei gratuite", () => {
     await trimite(page).click();
     await expect(card(page).getByText("Scrie-ne cum te cheamă.")).toBeVisible();
     expect(corpuri).toHaveLength(0);
+  });
+
+  test("varianta c: pe telefon, Enter trece la pasul următor", async ({ page }) => {
+    await deschide(page, "/nou?form=c");
+    await card(page).getByRole("button", { name: "Site", exact: true }).click();
+    await continua(page, "c");
+    await card(page).getByLabel("Numele tău").fill("Maria Popescu");
+    await card(page).getByLabel("Telefon").fill("0721 123 456");
+    await card(page).getByLabel("Telefon").press("Enter");
+    await expect(card(page).getByLabel("Descriere")).toBeVisible();
+    await expect(card(page).getByLabel("Descriere")).toBeFocused();
   });
 
   test("comutatorul schimbă varianta și o scrie în adresă", async ({ page }) => {
@@ -95,6 +109,12 @@ test.describe("/nou: calculatorul", () => {
       await expect(calc(page).locator("output")).toContainText("510");
       await calc(page).getByLabel("Cereri pe săptămână la care răspunzi târziu sau deloc").fill("5");
       await expect(calc(page).locator("output")).toContainText("640");
+    });
+
+    test(`varianta ${v}: arată presupunerile, nu doar suma`, async ({ page }) => {
+      await deschide(page, `/nou?calc=${v}`);
+      await expect(calc(page)).toContainText("1 din 10 cereri");
+      await expect(calc(page)).toContainText("1 din 4");
     });
 
     test(`varianta ${v}: butonul duce cifrele în formular și alege Automatizări`, async ({ page }) => {

@@ -105,9 +105,9 @@ export function Calcul() {
           {nimic ? <span>Mută un cursor ca să vezi cât poți câștiga.</span> : <><small>Poți câștiga până la</small><strong>{total(lin)}</strong><span>{subtitlu}</span></>}
         </output>
         <ul className="cl-bare">
-          <li><span>Cereri la care răspundem în primul minut</span><b>+{mii(dinCereri)} lei</b><i style={{ "--l": `${(dinCereri / max) * 100}%` } as CSSProperties} /></li>
-          <li><span>Absențe evitate cu reamintiri</span><b>+{mii(dinProgramari)} lei</b><i style={{ "--l": `${(dinProgramari / max) * 100}%` } as CSSProperties} /></li>
-          <li><span>Timp câștigat pentru tine</span><b>{zileText} / an</b></li>
+          <li><span>1 din 10 cereri recuperată</span><b>+{mii(dinCereri)} lei</b><i style={{ "--l": `${(dinCereri / max) * 100}%` } as CSSProperties} /></li>
+          <li><span>1 din 4 absențe evitată</span><b>+{mii(dinProgramari)} lei</b><i style={{ "--l": `${(dinProgramari / max) * 100}%` } as CSSProperties} /></li>
+          <li><span>Jumătate din munca repetată</span><b>{zileText} / an</b></li>
         </ul>
         <p className="cl-nota">{NOTA}</p>
         {buton}
@@ -115,10 +115,10 @@ export function Calcul() {
     );
   } else {
     const castig: Partial<Record<Camp, React.ReactNode>> = {
-      cereri: <span className="cl-castig"><small>recuperezi</small>+{mii(dinCereri)} lei / lună</span>,
-      programari: <span className="cl-castig"><small>recuperezi</small>+{mii(dinProgramari)} lei / lună</span>,
+      cereri: <span className="cl-castig"><small>1 din 10 cereri recuperată</small>+{mii(dinCereri)} lei / lună</span>,
+      programari: <span className="cl-castig"><small>1 din 4 absențe evitată</small>+{mii(dinProgramari)} lei / lună</span>,
       leiPeClient: <span className="cl-castig cl-castig-gol"><small>folosit în calcul</small>{mii(v.leiPeClient)} lei</span>,
-      minute: <span className="cl-castig"><small>câștigi</small>{zileText} / an</span>,
+      minute: <span className="cl-castig"><small>jumătate din timp</small>{zileText} / an</span>,
     };
     rezultat = (
       <div className="cl-foaie">
