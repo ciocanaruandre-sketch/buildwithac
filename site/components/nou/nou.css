@@ -715,7 +715,8 @@
 .fo-a .fo-intro { color: rgba(246,239,227,.75); }
 .fo-a .fo-prom { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 13.5px; color: rgba(246,239,227,.85); }
 .fo-a .fo-prom svg { color: var(--acc-des); }
-.fo-a .fo-wa { display: none; }
+.fo-a .fo-wa { color: var(--cream); }
+.fo-a .fo-wa i { box-shadow: 0 0 0 3px rgba(47,191,107,.3); }
 .fo-a .fo-card { max-width: 620px; margin: 34px auto 0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 20px 16px; backdrop-filter: blur(8px); }
 .fo-a .fo-et { color: #fff; }
 .fo-a input, .fo-a textarea { background: #fff; border-color: transparent; }
@@ -726,7 +727,6 @@
 .fo-a .fo-greseala { color: #ffc2c8; }
 .fo-a .fo-legal, .fo-a .fo-mesaj { color: rgba(246,239,227,.85); }
 .fo-a .fo-jos + .fo-legal { text-align: center; }
-.fo-a-wa { text-align: center; }
 
 /* B: cardul împărțit, textul pe vișiniu, formularul pe alb */
 .fo-b { display: grid; background: #fff; border: 1px solid var(--lin); box-shadow: 0 30px 80px rgba(42,5,16,.08); }
@@ -754,6 +754,8 @@
 .fo-pasi .gata i { background: var(--acc); }
 .fo-pas-nr { font: 650 20px/1.2 var(--nf-inter); letter-spacing: -.03em; margin-top: -4px; }
 .fo-c .fo-camp:not([hidden]), .fo-c .fo-doua:not([hidden]) { animation: n-apare .45s var(--usor) both; }
+/* titlul pasului spune deja „Ce te interesează”: eticheta rămâne doar pentru cititoarele de ecran */
+.fo-c #nou-serviciu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .fo-c .fo-pastile { display: grid; grid-template-columns: 1fr 1fr; }
 .fo-c .fo-pastila { text-align: center; padding: 16px 12px; border-radius: 14px; }
 @media (min-width: 900px) {
@@ -803,7 +805,7 @@
 .cl-bon-randuri p span:last-child { font-weight: 700; white-space: nowrap; }
 .cl-bon .cl-total { padding-top: 14px; border-top: 1px dashed rgba(11,9,8,.25); font-family: var(--nf-inter); }
 .cl-bon .cl-total strong { color: var(--acc); }
-.cl-bon .cl-nota { font-family: var(--nf-inter); }
+.cl-bon .cl-nota, .cl-bon .cl-buton { font-family: var(--nf-inter); }
 
 /* B: panoul vișiniu cu suma mare și barele */
 .cl-panou { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 22px; border-radius: 22px; background: var(--panou); color: var(--cream); padding: 30px 20px 22px; }
