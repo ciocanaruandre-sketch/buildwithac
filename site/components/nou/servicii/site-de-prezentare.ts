@@ -37,16 +37,16 @@ export const SITE_PREZENTARE: PaginaServiciu = {
   pasi: PASI,
   maiSimplu: {
     titlu: "Ai o singură ofertă de promovat?",
-    text: "Pentru o campanie sau o reclamă îți ajunge un landing page: o singură pagină, gata în 1–2 săptămâni, de la 300 €. Îți spunem sincer la apel ce ți se potrivește.",
+    text: "Pentru o campanie sau o reclamă îți ajunge un landing page: o singură pagină, gata în 1–2 săptămâni, de la 300\u00a0€. Îți spunem sincer la apel ce ți se potrivește.",
     link: "#formular",
   },
   intrebari: [
-    { q: "Cât costă?", a: "De la 450 €. Prețul exact îl afli în oferta scrisă, după apel, și nu mai crește." },
+    { q: "Cât costă?", a: "De la 450\u00a0€. Prețul exact îl afli în oferta scrisă, după apel, și nu mai crește." },
     { q: "Cât durează?", a: "2–3 săptămâni de la primirea materialelor de la tine. Ce ne trebuie îți spunem la apel." },
     { q: "Cine scrie textele?", a: "Noi. Tu ne spui ce faci și cui vinzi, apoi aprobi ce am scris." },
     { q: "Al cui e domeniul?", a: "Al tău. Îl înregistrăm pe numele tău de la început." },
     { q: "Pot vedea site-ul înainte să plătesc?", a: "Da. Facem întâi prima pagină, cu textele tale. Dacă nu e ce ți-ai dorit, ne oprim acolo." },
     { q: "Ce modificări intră?", a: "Două runde de modificări. Ce vine după aprobare, ca pagini sau funcții noi, se ofertează separat." },
-    { q: "Ce se întâmplă după lansare?", a: "30 de zile reparăm gratuit orice eroare. Apoi mentenanța e opțională, de la 40 € pe lună. Fără ea, site-ul stă pe contul tău gratuit." },
+    { q: "Ce se întâmplă după lansare?", a: "30 de zile reparăm gratuit orice eroare. Apoi mentenanța e opțională, de la 40\u00a0€ pe lună. Fără ea, site-ul stă pe contul tău gratuit." },
   ],
 };

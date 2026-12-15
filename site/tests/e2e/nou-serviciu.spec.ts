@@ -23,4 +23,43 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(auto).toHaveAttribute("aria-pressed", "true");
     await expect(site).toHaveAttribute("aria-pressed", "false");
   });
+
+  test("varianta A: titlul, prețul, ce nu intră și conceptele", async ({ page }) => {
+    await deschide(page);
+    await expect(page.locator("[data-varianta=a]")).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Site de prezentare");
+    await expect(page.getByText("de la 450 €").first()).toBeVisible();
+    await expect(page.locator(".sv-nu").getByText("Ședințe foto")).toBeAttached();
+    const concepte = page.locator(".sv-lucrare");
+    await expect(concepte).toHaveCount(3);
+    for (const c of await concepte.all()) await expect(c.getByText("Concept", { exact: true })).toBeAttached();
+  });
+
+  test("o variantă necunoscută (?v=x) arată varianta A", async ({ page }) => {
+    await deschide(page, `${URL}?v=x`);
+    await expect(page.locator("[data-varianta=a]")).toBeVisible();
+  });
+
+  test("întrebarea „Cât durează?” se deschide la clic", async ({ page }) => {
+    await deschide(page);
+    const q = page.locator("details", { hasText: "Cât durează?" });
+    await q.locator("summary").click();
+    await expect(q.getByText("2–3 săptămâni de la primirea materialelor")).toBeVisible();
+  });
+
+  test("bara cu prețul se ascunde când formularul e pe ecran", async ({ page }) => {
+    await deschide(page);
+    const bara = page.locator(".sv-bara");
+    await expect(bara).toBeVisible();
+    await card(page).scrollIntoViewIfNeeded();
+    await expect(bara).toBeHidden();
+  });
+
+  for (const v of ["a", "b", "c"]) {
+    test(`varianta ${v} nu lățește pagina pe telefon`, async ({ page }) => {
+      await deschide(page, `${URL}?v=${v}`);
+      await expect(page.locator(`[data-varianta=${v}]`)).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    });
+  }
 });

@@ -749,3 +749,117 @@
 .cl-bare i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--l); border-radius: 4px; background: var(--acc-des); transition: width .5s var(--usor); }
 .cl-panou .cl-buton { background: #fff; color: var(--ink); }
 
+
+/* =========================================================================
+   Pagina de serviciu (/nou/servicii/<serviciu>), ciornă cu 3 variante (?v=a|b|c)
+   ========================================================================= */
+.sv { padding: 104px 0 24px; }
+.sv-cap { max-width: 760px; }
+.sv-cap .n-eticheta a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--lin); }
+.sv-cap h1 { margin-top: 14px; font: 650 clamp(38px, 10vw, 68px)/1.02 var(--nf-inter); letter-spacing: -.05em; }
+.sv-cap > * { animation: n-apare .8s var(--usor) both; }
+.sv-cap > :nth-child(2) { animation-delay: .06s; }
+.sv-cap > :nth-child(3) { animation-delay: .12s; }
+.sv-cap > :nth-child(4) { animation-delay: .18s; }
+.sv-h2 { font: 650 clamp(26px, 6.4vw, 38px)/1.1 var(--nf-inter); letter-spacing: -.04em; max-width: 680px; margin-bottom: 26px; }
+.sv-bucata { margin-top: 80px; }
+.sv-bucata h3 { font-size: 16.5px; font-weight: 600; letter-spacing: -.015em; }
+.sv-bucata p { color: var(--mut); }
+
+/* cifrele „pe scurt” */
+.sv-cifre { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--lin); border: 1px solid var(--lin); border-radius: 18px; overflow: hidden; }
+.sv-cifre > div { background: #fbfaf7; padding: 16px 16px 18px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.sv-cifre dt { font-size: 12.5px; color: var(--mut); line-height: 1.35; }
+.sv-cifre dd { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -.03em; white-space: nowrap; }
+
+/* ce primești / ce nu intră */
+.sv-da { display: grid; gap: 12px; }
+.sv-da li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 18px; background: #fbfaf7; border: 1px solid var(--lin); border-radius: 16px; }
+.sv-da p { font-size: 14.5px; margin-top: 3px; }
+.sv-semn { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--panou); color: #fff; }
+.sv-semn svg { width: 15px; height: 15px; }
+.sv-nu { display: grid; gap: 2px; }
+.sv-nu li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px dashed rgba(11, 9, 8, .14); color: var(--mut); }
+.sv-nu .sv-semn { background: transparent; color: var(--gri); border: 1px solid var(--lin); }
+@media (min-width: 700px) { .sv-da { grid-template-columns: 1fr 1fr; } }
+
+/* pașii */
+.sv-pasi { display: grid; gap: 0; }
+.sv-pasi li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid var(--lin); }
+.sv-pas-nr { font-size: 13px; color: var(--acc); font-weight: 600; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.sv-termen { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: rgba(138, 20, 38, .08); color: var(--acc); font-size: 12.5px; font-weight: 600; letter-spacing: 0; vertical-align: 2px; }
+.sv-pasi p { font-size: 14.5px; margin-top: 4px; }
+
+/* recomandarea onestă */
+.sv-simplu { padding: 26px 22px; border-radius: 20px; background: var(--panou); color: var(--cream); }
+.sv-simplu p { color: rgba(246, 239, 227, .78); margin-top: 8px; max-width: 54ch; }
+.sv-simplu h3 { margin-top: 10px; font-size: 22px; letter-spacing: -.03em; }
+.sv-simplu .sv-simplu-et { margin-top: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--acc-des); }
+.sv-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; }
+.sv-link:hover .n-sag { transform: translateX(3px); }
+
+/* lucrările: conceptele */
+.sv-lucrari { display: grid; gap: 14px; }
+.sv-lucrare a { display: block; border-radius: 18px; overflow: hidden; background: #fbfaf7; border: 1px solid var(--lin); }
+.sv-poza { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.sv-poza img { object-fit: cover; object-position: top; transition: transform .6s var(--usor); }
+.sv-lucrare a:hover img { transform: scale(1.035); }
+.sv-lucrare-text { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-weight: 600; }
+.sv-concept { padding: 3px 9px; border-radius: 99px; border: 1px solid var(--lin); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+@media (min-width: 760px) { .sv-lucrari { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sv-lucrare a { height: 100%; } }
+
+/* întrebările */
+.sv-intrebari { border-top: 1px solid var(--lin); }
+.sv-intrebari details { border-bottom: 1px solid var(--lin); }
+.sv-intrebari summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 2px; font-weight: 600; letter-spacing: -.015em; }
+.sv-intrebari summary::-webkit-details-marker { display: none; }
+.sv-plus { position: relative; flex: 0 0 14px; height: 14px; }
+.sv-plus::before, .sv-plus::after { content: ""; position: absolute; inset: 6px 0 auto; height: 2px; border-radius: 2px; background: var(--acc); transition: transform .25s var(--usor); }
+.sv-plus::after { transform: rotate(90deg); }
+details[open] .sv-plus::after { transform: rotate(0); }
+.sv-intrebari details p { padding: 0 2px 20px; max-width: 62ch; }
+
+/* alte servicii */
+.sv-alte li + li { border-top: 1px solid var(--lin); }
+@media (min-width: 760px) { .sv-alte .n-rand { grid-template-columns: minmax(180px, 1fr) minmax(0, 1.6fr) 150px 24px; } }
+
+/* ---------- A „Documentul” ---------- */
+.sv-a-grila { display: grid; gap: 40px; }
+.sv-a-scurt { margin-top: 40px; }
+.sv-a-card { display: none; }
+@media (min-width: 1024px) {
+  .sv-a-grila { grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; }
+  .sv-a-scurt { display: none; }
+  .sv-a-card {
+    display: block; position: sticky; top: 92px; padding: 22px; border-radius: 22px;
+    background: #fbfaf7; border: 1px solid var(--lin); box-shadow: 0 20px 50px rgba(11, 9, 8, .06);
+  }
+  .sv-a-card .sv-cifre { margin: 16px 0 18px; grid-template-columns: 1fr 1fr; }
+  .sv-a-card .sv-cifre dd { font-size: 17px; }
+  .sv-a-card .n-btn { width: 100%; }
+}
+.sv-a-card-et { font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--mut); }
+.sv-a-card-pret { margin-top: 4px; font-size: 32px; font-weight: 650; letter-spacing: -.04em; }
+.sv-a-card-nota { margin-top: 12px; font-size: 13px; color: var(--mut); text-align: center; }
+
+/* bara de jos, pe telefon */
+.sv-bara {
+  position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 18px;
+  background: rgba(250, 249, 246, .82); border: 1px solid rgba(11, 9, 8, .08); box-shadow: 0 12px 34px rgba(11, 9, 8, .12);
+  backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  transition: transform .35s var(--usor), opacity .35s;
+}
+.sv-bara span { display: flex; flex-direction: column; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+.sv-bara small { font-size: 11.5px; font-weight: 500; color: var(--mut); letter-spacing: 0; }
+.sv-bara.ascuns { transform: translateY(140%); opacity: 0; visibility: hidden; transition: transform .35s var(--usor), opacity .35s, visibility 0s .35s; }
+@media (min-width: 1024px) { .sv-bara { display: none; } }
+
+/* comutatorul variantelor (ciornă) */
+.sv-comutator {
+  position: fixed; left: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 45; display: flex; gap: 4px; padding: 4px;
+  border-radius: 99px; background: var(--ink); box-shadow: 0 10px 30px rgba(11, 9, 8, .25); font-size: 12px; font-weight: 600;
+}
+.sv-comutator a { padding: 7px 11px; border-radius: 99px; color: rgba(255, 255, 255, .7); white-space: nowrap; }
+.sv-comutator a[aria-current] { background: #fff; color: var(--ink); }
+@media (min-width: 1024px) { .sv-comutator { bottom: 16px; } }
