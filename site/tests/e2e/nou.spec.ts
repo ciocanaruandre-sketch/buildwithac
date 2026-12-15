@@ -37,6 +37,7 @@ test.describe("/nou: formularul analizei gratuite", () => {
     await completeaza(page);
     await trimite(page).click();
     await expect(card(page).getByText("Am primit.")).toBeVisible();
+    await expect(card(page).getByText("Te sunăm într-o zi lucrătoare, la numărul lăsat.")).toBeVisible();
     expect(corpuri[0]).toMatchObject({ nume: "Maria Popescu", telefon: "0721 123 456", serviciu: "site", website: "" });
   });
 
@@ -59,6 +60,12 @@ test.describe("/nou: formularul analizei gratuite", () => {
     await trimite(page).click();
     await expect(card(page).getByText("Scrie-ne cum te cheamă.")).toBeVisible();
     expect(corpuri).toHaveLength(0);
+  });
+
+  test("are cele 3 promisiuni alese de Andrei (2026-12-16)", async ({ page }) => {
+    await deschide(page);
+    const prom = card(page).locator(".fo-prom li");
+    await expect(prom).toHaveText(["Știi prețul înainte să începem", "Demo gratuit, înainte să plătești ceva", "Te sunăm într-o zi lucrătoare"]);
   });
 
   test("câmpul-capcană pentru roboți nu se vede", async ({ page }) => {

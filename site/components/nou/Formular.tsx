@@ -18,7 +18,8 @@ const GRESELI: Record<CampContact, string> = {
   descriere: "Descrierea e prea lungă.",
 };
 const CAMPURI = Object.keys(GRESELI) as CampContact[];
-const PROMISIUNI = ["Știi prețul înainte să începem", "Vorbești direct cu cine lucrează", "Te sunăm în 24–48 de ore"];
+// alese de Andrei pe 2026-12-16; „demo” ca la SimplifyWeb (ideea, nu textul), „o zi lucrătoare” ca la promisiunile de sus
+const PROMISIUNI = ["Știi prețul înainte să începem", "Demo gratuit, înainte să plătești ceva", "Te sunăm într-o zi lucrătoare"];
 
 function Sageata() {
   return (
@@ -57,7 +58,7 @@ export function Formular() {
         {stare === "ok" ? (
           <div className="fo-ok" role="status" tabIndex={-1} ref={mesajOk}>
             <p className="fo-ok-mare">Am primit. <em>Mersi!</em></p>
-            <p>Te sunăm în 24–48 de ore, la numărul lăsat.</p>
+            <p>Te sunăm într-o zi lucrătoare, la numărul lăsat.</p>
           </div>
         ) : (
           <form className="fo-form" onSubmit={trimite} noValidate>
