@@ -79,6 +79,13 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(page).toHaveURL(/\/nou\/servicii\/site-de-prezentare$/);
   });
 
+  test("„Alte servicii”: clicul pe CRM alege CRM în formular, nu Site", async ({ page }) => {
+    await deschide(page);
+    await page.locator(".sv-alte .n-rand", { hasText: "CRM" }).click();
+    await expect(card(page).getByRole("button", { name: "CRM", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(card(page).getByRole("button", { name: "Site", exact: true })).toHaveAttribute("aria-pressed", "false");
+  });
+
   for (const v of ["a", "b", "c"]) {
     test(`varianta ${v} nu lățește pagina pe telefon`, async ({ page }) => {
       await deschide(page, `${URL}?v=${v}`);

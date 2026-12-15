@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CONCEPTE, GRUPE } from "../date";
+import type { CheieServiciu } from "@/lib/contact";
+import { RandServiciu } from "./RandServiciu";
 import type { PaginaServiciu } from "./tipuri";
 
 // Bucățile comune ale unei pagini de serviciu. Fiecare variantă (A, B, C) le așază altfel.
@@ -136,7 +138,17 @@ export function Intrebari({ p }: { p: PaginaServiciu }) {
   );
 }
 
-/** Celelalte servicii. Cât nu au pagina lor, duc la formular. */
+/** Pastila din formular pentru fiecare serviciu (formularul are doar CRM, Site, Automatizări, Altceva). */
+const PASTILA: Record<string, CheieServiciu> = {
+  "site-de-prezentare": "site",
+  "landing-page": "site",
+  mentenanta: "site",
+  automatizari: "automatizari",
+  "asistent-ai": "automatizari",
+  crm: "crm",
+};
+
+/** Celelalte servicii. Cât nu au pagina lor, duc la formular, cu serviciul lor ales. */
 export function AlteServicii({ p }: { p: PaginaServiciu }) {
   const alte = GRUPE.flatMap((g) => g.servicii).filter((s) => s.slug !== p.slug);
   return (
@@ -145,12 +157,12 @@ export function AlteServicii({ p }: { p: PaginaServiciu }) {
       <ul className="n-lista sv-alte">
         {alte.map((s) => (
           <li key={s.slug}>
-            <a className="n-rand" href="#formular">
+            <RandServiciu cheie={PASTILA[s.slug] ?? "altceva"}>
               <h4>{s.nume}</h4>
               <p>{s.ce}</p>
               <span className="n-pret">{s.pret}</span>
               <Sageata />
-            </a>
+            </RandServiciu>
           </li>
         ))}
       </ul>
