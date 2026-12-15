@@ -8,6 +8,7 @@ import { Automatizari } from "@/components/nou/Automatizari";
 import { Siteuri } from "@/components/nou/Siteuri";
 import { Portofoliu } from "@/components/nou/Portofoliu";
 import { CumLucram } from "@/components/nou/CumLucram";
+import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
 import { Comutator } from "@/components/nou/Variante";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
@@ -88,6 +89,7 @@ export default function PaginaNoua() {
 
         <CePrimesti />
         <Automatizari />
+        <Calcul />
         <Portofoliu />
         <CumLucram />
 

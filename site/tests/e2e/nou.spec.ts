@@ -79,3 +79,36 @@ test.describe("/nou: formularul analizei gratuite", () => {
     await expect(card(page)).toHaveAttribute("data-varianta", "b");
   });
 });
+
+test.describe("/nou: calculatorul", () => {
+  const calc = (page: Page) => page.locator("#calculator");
+  const buton = (page: Page) => calc(page).getByRole("link", { name: "Cere analiza gratuită" });
+
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
+  for (const v of VARIANTE) {
+    test(`varianta ${v}: suma se schimbă când muți un cursor`, async ({ page }) => {
+      await deschide(page, `/nou?calc=${v}`);
+      // la start (3 cereri, 2 programări, 150 lei): 190 + 320 = 510 lei; cu 5 cereri: 320 + 320 = 640 lei
+      await expect(calc(page).locator("output")).toContainText("510");
+      await calc(page).getByLabel("Cereri pe săptămână la care răspunzi târziu sau deloc").fill("5");
+      await expect(calc(page).locator("output")).toContainText("640");
+    });
+
+    test(`varianta ${v}: butonul duce cifrele în formular și alege Automatizări`, async ({ page }) => {
+      await deschide(page, `/nou?calc=${v}`);
+      await buton(page).click();
+      await expect(card(page).getByRole("button", { name: "Automatizări", exact: true })).toHaveAttribute("aria-pressed", "true");
+      await expect(card(page).getByLabel("Descriere")).toHaveValue(/^Din calculator: /);
+    });
+  }
+
+  test("textul scris de om în Descriere nu se suprascrie", async ({ page }) => {
+    await deschide(page, "/nou?calc=a");
+    await card(page).getByLabel("Descriere").fill("Am o clinică.");
+    await buton(page).click();
+    await expect(card(page).getByLabel("Descriere")).toHaveValue("Am o clinică.");
+  });
+});
