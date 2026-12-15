@@ -73,6 +73,12 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(pasi.nth(4).locator(".sv-da")).toHaveCount(1);
   });
 
+  test("pe /nou, rândul „Site de prezentare” duce la pagina lui", async ({ page }) => {
+    await deschide(page, "/nou");
+    await page.locator("#servicii .n-rand", { hasText: "Site de prezentare" }).click();
+    await expect(page).toHaveURL(/\/nou\/servicii\/site-de-prezentare$/);
+  });
+
   for (const v of ["a", "b", "c"]) {
     test(`varianta ${v} nu lățește pagina pe telefon`, async ({ page }) => {
       await deschide(page, `${URL}?v=${v}`);

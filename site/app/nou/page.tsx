@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/** Paginile de serviciu deja făcute (ciornă). Restul rândurilor duc la formular. */
+const PAGINI_GATA = new Set(["site-de-prezentare"]);
+
 const ICONITE: Record<string, ReactNode> = {
   proba: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
   pret: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
@@ -102,7 +105,8 @@ export default function PaginaNoua() {
                   <ul>
                     {g.servicii.map((s) => (
                       <li key={s.slug}>
-                        <a className="n-rand" href="#final">
+                        {/* doar serviciile care au deja pagina lor duc acolo; restul, la formular */}
+                        <a className="n-rand" href={PAGINI_GATA.has(s.slug) ? `/nou/servicii/${s.slug}` : "#final"}>
                           <span className="n-nr">{String(s.nr).padStart(2, "0")}</span>
                           <h4>{s.nume}</h4>
                           <p>{s.ce}</p>
