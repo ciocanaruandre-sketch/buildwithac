@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-// Pagina de serviciu „Site de prezentare” (/nou/servicii/site-de-prezentare, ciornă, 3 variante cu ?v=).
+// Pagina de serviciu „Site de prezentare” (/nou/servicii/site-de-prezentare, ciornă). Andrei a ales varianta A „Documentul” (2026-12-16).
 const URL = "/nou/servicii/site-de-prezentare";
 const card = (page: Page) => page.locator("#formular");
 
@@ -24,20 +24,14 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(site).toHaveAttribute("aria-pressed", "false");
   });
 
-  test("varianta A: titlul, prețul, ce nu intră și conceptele", async ({ page }) => {
+  test("titlul, prețul, ce nu intră și conceptele", async ({ page }) => {
     await deschide(page);
-    await expect(page.locator("[data-varianta=a]")).toBeVisible();
     await expect(page.locator("h1")).toContainText("Site de prezentare");
     await expect(page.getByText("de la 450 €").first()).toBeVisible();
     await expect(page.locator(".sv-nu").getByText("Ședințe foto")).toBeAttached();
     const concepte = page.locator(".sv-lucrare");
     await expect(concepte).toHaveCount(3);
     for (const c of await concepte.all()) await expect(c.getByText("Concept", { exact: true })).toBeAttached();
-  });
-
-  test("o variantă necunoscută (?v=x) arată varianta A", async ({ page }) => {
-    await deschide(page, `${URL}?v=x`);
-    await expect(page.locator("[data-varianta=a]")).toBeVisible();
   });
 
   test("întrebarea „Cât durează?” se deschide la clic", async ({ page }) => {
@@ -55,24 +49,6 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(bara).toBeHidden();
   });
 
-  test("varianta B: cele 4 cifre sus, ce primești și ce nu intră față în față", async ({ page }) => {
-    await deschide(page, `${URL}?v=b`);
-    const cifre = page.locator("[data-varianta=b] .sv-cifre").first();
-    for (const c of ["450 €", "2–3 săptămâni", "5 pagini", "30 de zile"]) await expect(cifre.getByText(c, { exact: true })).toBeVisible();
-    const fata = page.locator(".sv-fata");
-    await expect(fata.locator(".sv-da")).toHaveCount(1);
-    await expect(fata.locator(".sv-nu")).toHaveCount(1);
-  });
-
-  test("varianta C: cei 5 pași în ordine, iar „Ce primești” stă la „Predăm”", async ({ page }) => {
-    await deschide(page, `${URL}?v=c`);
-    const pasi = page.locator("ol.sv-linie > li");
-    await expect(pasi).toHaveCount(5);
-    const nume = await pasi.locator("h2").allTextContents();
-    expect(nume.map((n) => n.trim())).toEqual(["Apelul", "Prima pagină", "O încerci", "Ajustăm", "Predăm"]);
-    await expect(pasi.nth(4).locator(".sv-da")).toHaveCount(1);
-  });
-
   test("pe /nou, rândul „Site de prezentare” duce la pagina lui", async ({ page }) => {
     await deschide(page, "/nou");
     await page.locator("#servicii .n-rand", { hasText: "Site de prezentare" }).click();
@@ -86,15 +62,19 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(card(page).getByRole("button", { name: "Site", exact: true })).toHaveAttribute("aria-pressed", "false");
   });
 
-  for (const v of ["a", "b", "c"]) {
-    test(`varianta ${v} nu lățește pagina pe telefon`, async ({ page }) => {
-      await deschide(page, `${URL}?v=${v}`);
-      await expect(page.locator(`[data-varianta=${v}]`)).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-      // pagina taie ce iese (overflow-x: clip), deci verificăm și textele: niciunul nu trece de marginea ecranului
-      const iese = await page.evaluate(() =>
-        [...document.querySelectorAll(".sv p, .sv h1, .sv h2, .sv h3")].filter((e) => e.getBoundingClientRect().right > 391).length);
-      expect(iese).toBe(0);
-    });
-  }
+  test("nu lățește pagina pe telefon", async ({ page }) => {
+    await deschide(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    // pagina taie ce iese (overflow-x: clip), deci verificăm și textele: niciunul nu trece de marginea ecranului
+    const iese = await page.evaluate(() =>
+      [...document.querySelectorAll(".sv p, .sv h1, .sv h2, .sv h3")].filter((e) => e.getBoundingClientRect().right > 391).length);
+    expect(iese).toBe(0);
+  });
+
+  test("nu mai există comutatorul de variante, iar ?v=b nu schimbă nimic", async ({ page }) => {
+    await deschide(page, `${URL}?v=b`);
+    await expect(page.getByRole("navigation", { name: "Variante" })).toHaveCount(0);
+    await expect(page.locator(".sv-cifre").first()).toBeVisible();
+    await expect(page.locator(".sv-b-foaie, .sv-linie")).toHaveCount(0);
+  });
 });

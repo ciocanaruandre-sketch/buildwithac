@@ -2,10 +2,13 @@ import { AlteServicii, Cap, Cere, Cifre, Intrebari, Lucrari, MaiSimplu, NuIntra,
 import { BaraPret } from "./BaraPret";
 import type { PaginaServiciu } from "./tipuri";
 
-/** A „Documentul”: o coloană care se citește de sus în jos; pe ecran lat, cardul cu prețul stă lipit în dreapta. */
-export function VariantaA({ p }: { p: PaginaServiciu }) {
+/**
+ * Pagina unui serviciu (varianta A „Documentul”, aleasă de Andrei pe 2026-12-16): o coloană care se citește de sus în jos;
+ * pe ecran lat, cardul cu prețul stă lipit în dreapta; pe telefon, bara de jos cu prețul.
+ */
+export function PaginaDeServiciu({ p }: { p: PaginaServiciu }) {
   return (
-    <div className="sv sv-a" data-varianta="a">
+    <div className="sv sv-a">
       <div className="n-w sv-a-grila">
         <div className="sv-a-text">
           <Cap p={p}><div className="n-ctas"><Cere /></div></Cap>

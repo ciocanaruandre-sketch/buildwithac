@@ -6,7 +6,7 @@ import type { CheieServiciu } from "@/lib/contact";
 import { RandServiciu } from "./RandServiciu";
 import type { PaginaServiciu } from "./tipuri";
 
-// Bucățile comune ale unei pagini de serviciu. Fiecare variantă (A, B, C) le așază altfel.
+// Bucățile unei pagini de serviciu (le așază PaginaDeServiciu).
 
 export function Sageata() {
   return (
@@ -104,10 +104,10 @@ export function MaiSimplu({ p }: { p: PaginaServiciu }) {
   );
 }
 
-export function Lucrari({ titlu = true }: { titlu?: boolean }) {
+export function Lucrari() {
   return (
     <div className="sv-bucata">
-      {titlu && <Titlu a="Cum arată." b={<>Site-uri-concept făcute de noi, <em>nu clienți inventați.</em></>} />}
+      <Titlu a="Cum arată." b={<>Site-uri-concept făcute de noi, <em>nu clienți inventați.</em></>} />
       <ul className="sv-lucrari">
         {CONCEPTE.map((c) => (
           <li className="sv-lucrare" key={c.nume}>
