@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/config";
 import { PastreazaUtm } from "@/components/PastreazaUtm";
 import { BannerCookie } from "@/components/layout/BannerCookie";
+import { AscundePeNou } from "@/components/layout/AscundePeNou";
 
 // titlurile și textul se văd din primul ecran: le cerem devreme (un fișier acoperă toate grosimile)
 const PRIMELE = ["/fonts/unbounded-latin.woff2", "/fonts/inter-latin.woff2"];
@@ -28,9 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* data-clarity-mask: în înregistrările Clarity tot textul e ascuns, orice ar fi setat în cont (promis în confidențialitate) */}
       <body className="font-inter bg-ink text-cream min-h-full" data-clarity-mask="True">
         <LenisProvider>
-          <Nav />
+          <AscundePeNou><Nav /></AscundePeNou>
           {children}
-          <Footer />
+          <AscundePeNou><Footer /></AscundePeNou>
         </LenisProvider>
         <PastreazaUtm />
         <Analytics />
