@@ -100,5 +100,5 @@ export function useFormularContact() {
     "aria-describedby": greseli.includes(c) ? `${prefix}-greseala-${c}` : undefined,
   });
 
-  return { serviciu, alege, greseli, arata, curata, stare, hidratat, leaga, mesajOk, trimite, campAria };
+  return { serviciu, alege, greseli, curata, stare, hidratat, leaga, mesajOk, trimite, campAria };
 }

@@ -10,7 +10,6 @@ import { Portofoliu } from "@/components/nou/Portofoliu";
 import { CumLucram } from "@/components/nou/CumLucram";
 import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
-import { Comutator } from "@/components/nou/Variante";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
 // Homepage-ul nou, în lucru (stilul B3). Ascuns: fără indexare, fără link din site.
@@ -125,7 +124,6 @@ export default function PaginaNoua() {
           </div>
         </section>
       </main>
-      <Comutator />
       <footer className="n-subsol"><div className="n-w"><span>© 2026 buildwithac</span><span>Ciornă: site-ul nou</span></div></footer>
     </div>
   );
