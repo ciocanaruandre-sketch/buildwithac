@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { FormEvent } from "react";
 import { useFormularContact } from "@/components/home/useFormularContact";
 import { SITE } from "@/lib/config";
-import { SERVICII_CONTACT, type CampContact } from "@/lib/contact";
+import { SERVICII_CONTACT, type CampContact, type CheieServiciu } from "@/lib/contact";
 import { DE_COMPLETAT } from "./date";
 
 // Formularul „analiză gratuită” de pe /nou (varianta B, aleasă de Andrei pe 2026-12-16): cardul împărțit,
@@ -37,8 +37,8 @@ function Bifa() {
   );
 }
 
-export function Formular() {
-  const { serviciu, alege, greseli, curata, stare, hidratat, leaga, mesajOk, trimite: trimiteCerere, campAria } = useFormularContact();
+export function Formular({ serviciu: implicit }: { serviciu?: CheieServiciu } = {}) {
+  const { serviciu, alege, greseli, curata, stare, hidratat, leaga, mesajOk, trimite: trimiteCerere, campAria } = useFormularContact(implicit);
   const trimite = (e: FormEvent<HTMLFormElement>) => trimiteCerere(e, CAMPURI);
   const aria = (c: CampContact) => campAria(c, "nou");
   const greseala = (c: CampContact) =>

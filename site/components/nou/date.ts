@@ -14,7 +14,7 @@ export const EROU = {
   titlu1: "Site-ul firmei tale, gata în 2–3 săptămâni.",
   titlu2: "Prima pagină o vezi",
   cheie: "înainte să plătești.",
-  text: "Facem site-uri și automatizări pentru cafenele, saloane, clinici și agenții imobiliare. De la 400 €, cu prețul scris în ofertă.",
+  text: "Facem site-uri și automatizări pentru cafenele, saloane, clinici și agenții imobiliare. De la 450 €, cu prețul scris în ofertă.",
   bife: ["Fără obligații", "Răspuns într-o zi lucrătoare", "Domeniul pe numele tău"],
 } as const;
 
@@ -30,9 +30,9 @@ export const GRUPE: { nume: string; servicii: Serviciu[] }[] = [
   {
     nume: "Site-uri",
     servicii: [
-      { nr: 1, slug: "site-de-prezentare", nume: "Site de prezentare", ce: "Până la 5 pagini, cu textele scrise de noi. Gata în 2–3 săptămâni.", pret: "de la 400 €" },
+      { nr: 1, slug: "site-de-prezentare", nume: "Site de prezentare", ce: "Până la 5 pagini, cu textele scrise de noi. Gata în 2–3 săptămâni.", pret: "de la 450 €" },
       { nr: 2, slug: "landing-page", nume: "Landing page", ce: "O singură pagină pentru o ofertă sau o campanie. Gata în 1–2 săptămâni.", pret: "de la 300 €" },
-      { nr: 3, slug: "mentenanta", nume: "Mentenanță", ce: "Găzduirea, actualizările și o oră de modificări pe lună. Se oprește oricând.", pret: "de la 30 € / lună" },
+      { nr: 3, slug: "mentenanta", nume: "Mentenanță", ce: "Găzduirea, actualizările și o oră de modificări pe lună. Se oprește oricând.", pret: "de la 40 € / lună" },
     ],
   },
   {
@@ -164,7 +164,7 @@ export const SITEURI = {
   titlu: "Un site făcut întâi pentru telefon,",
   cheie: "de acolo te caută clienții.",
   text: "Scriem noi textele, facem designul și îl punem pe domeniul tău. Prima pagină o vezi înainte să plătești.",
-  fapte: ["De la 400 €", "Gata în 2–3 săptămâni", "Textele scrise de noi"],
+  fapte: ["De la 450 €", "Gata în 2–3 săptămâni", "Textele scrise de noi"],
 } as const;
 
 /** Site-ul clinicii din simulări (date fictive). */

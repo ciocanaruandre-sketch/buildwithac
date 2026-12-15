@@ -19,13 +19,15 @@ const nimic = () => () => {};
 
 /**
  * Tot ce face formularul „analiză gratuită”, fără aspect: îl folosesc și homepage-ul (`FormularContact`), și `/nou`.
+ * `implicit`: serviciul ales din oficiu pe pagina lui (de ex. „site” pe /nou/servicii/site-de-prezentare).
  * Ascultă „contact:serviciu” (alege pastila) și „contact:calcul” (scrie cifrele calculatorului în „Descriere”).
  */
-export function useFormularContact() {
+export function useFormularContact(implicit?: CheieServiciu) {
   const [ales, setServiciu] = useState<CheieServiciu | null>(null);
   // linkul unei reclame poate aduce serviciul deja ales (`?serviciu=`); un clic pe altă pastilă câștigă
   const dinLink = useSyncExternalStore(nimic, () => serviciuDinLink(location.search), () => null);
-  const serviciu = ales ?? dinLink;
+  // pagina unui serviciu îl aduce deja ales (`implicit`); linkul reclamei și clicul omului câștigă
+  const serviciu = ales ?? dinLink ?? implicit ?? null;
   const [greseli, setGreseli] = useState<CampContact[]>([]);
   const [stare, setStare] = useState<"trimite" | "ok" | "esec" | null>(null);
   const hidratat = useHidratat();
