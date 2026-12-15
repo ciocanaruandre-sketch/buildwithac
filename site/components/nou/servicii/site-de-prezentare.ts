@@ -29,7 +29,7 @@ export const SITE_PREZENTARE: PaginaServiciu = {
   ],
   nuIntra: [
     "Pagini peste cele 5",
-    "Funcții noi după ce ai aprobat site-ul",
+    "Funcții noi după ce ai aprobat site\u2011ul",
     "Schimbarea designului aprobat",
     "Ședințe foto",
     "Reclame plătite",

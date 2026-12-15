@@ -6,6 +6,7 @@ import { Formular } from "@/components/nou/Formular";
 import { SITE_PREZENTARE as P } from "@/components/nou/servicii/site-de-prezentare";
 import { alegeVarianta, Comutator } from "@/components/nou/servicii/Comutator";
 import { VariantaA } from "@/components/nou/servicii/VariantaA";
+import { VariantaB } from "@/components/nou/servicii/VariantaB";
 
 // Pagina de serviciu „Site de prezentare”, în lucru (stilul B3). Ascunsă: fără indexare.
 // Trei variante de aspect cu ?v=a|b|c, până alege Andrei.
@@ -23,6 +24,7 @@ async function Varianta({ cautare }: { cautare: Cautare }) {
   return (
     <>
       {v === "a" && <VariantaA p={P} />}
+      {v === "b" && <VariantaB p={P} />}
       <Comutator activ={v} cale={CALE} />
     </>
   );

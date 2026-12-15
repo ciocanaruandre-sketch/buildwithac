@@ -55,6 +55,15 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(bara).toBeHidden();
   });
 
+  test("varianta B: cele 4 cifre sus, ce primești și ce nu intră față în față", async ({ page }) => {
+    await deschide(page, `${URL}?v=b`);
+    const cifre = page.locator("[data-varianta=b] .sv-cifre").first();
+    for (const c of ["450 €", "2–3 săptămâni", "5 pagini", "30 de zile"]) await expect(cifre.getByText(c, { exact: true })).toBeVisible();
+    const fata = page.locator(".sv-fata");
+    await expect(fata.locator(".sv-da")).toHaveCount(1);
+    await expect(fata.locator(".sv-nu")).toHaveCount(1);
+  });
+
   for (const v of ["a", "b", "c"]) {
     test(`varianta ${v} nu lățește pagina pe telefon`, async ({ page }) => {
       await deschide(page, `${URL}?v=${v}`);
