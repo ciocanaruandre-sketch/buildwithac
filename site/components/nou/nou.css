@@ -14,6 +14,8 @@
   --panou: radial-gradient(120% 90% at 85% 0%, #a8283d 0%, #6a0f1e 45%, #2a0510 100%);
   --usor: cubic-bezier(.2, .7, .2, 1);
   min-height: 100vh;
+  /* plasă de siguranță: nimic nu lățește pagina pe telefon (altfel alunecă în lateral) */
+  overflow-x: clip;
   background: var(--fb);
   color: var(--ink);
   font: 400 16px/1.55 var(--nf-inter);
@@ -463,6 +465,8 @@
 .s-subsol span { font-size: 10px; color: #a8999c; }
 
 /* ---- telefonul cu notițele ---- */
+/* lumina din spatele telefonului e mai lată decât coloana: o tăiem la marginea ecranului */
+.s-sectiune { overflow-x: clip; }
 .s-b { position: relative; display: grid; gap: 18px; justify-items: center; padding: 10px 0; }
 .s-b::before { content: ""; position: absolute; z-index: 0; left: 50%; top: 50%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(closest-side, rgba(178,38,60,.22), rgba(178,38,60,.06) 60%, transparent); pointer-events: none; }
