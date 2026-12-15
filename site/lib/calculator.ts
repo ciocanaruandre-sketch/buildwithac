@@ -6,7 +6,7 @@ export type Intrari = { cereri: number; programari: number; leiPeClient: number;
 export const LIMITE: Record<keyof Intrari, { min: number; max: number; pas: number; start: number }> = {
   cereri: { min: 0, max: 10, pas: 1, start: 3 },
   programari: { min: 0, max: 10, pas: 1, start: 2 },
-  leiPeClient: { min: 50, max: 500, pas: 10, start: 150 },
+  leiPeClient: { min: 50, max: 700, pas: 10, start: 150 },
   minute: { min: 0, max: 120, pas: 5, start: 30 },
 };
 

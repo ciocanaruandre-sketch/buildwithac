@@ -12,12 +12,14 @@ describe("calculatorul (prudent: 1 din 10 cereri, 1 din 4 programări, jumătate
   });
   it("la capăt rămâne o sumă care se poate crede", () => {
     const max = Object.fromEntries(Object.entries(LIMITE).map(([k, l]) => [k, l.max])) as typeof start;
-    expect(calcul(max)).toEqual({ dinCereri: 2160, dinProgramari: 5410, leiPeLuna: 7570, zile: 31 });
+    // 2026-12-16, Andrei: maximul în jur de 10.000 de lei; crește doar cât aduce un client (700 lei), presupunerile rămân
+    expect(LIMITE.leiPeClient.max).toBe(700);
+    expect(calcul(max)).toEqual({ dinCereri: 3030, dinProgramari: 7580, leiPeLuna: 10610, zile: 31 });
   });
   it("totalul e suma rândurilor de pe bon și nu trece niciodată peste socoteala exactă", () => {
     for (let cereri = 0; cereri <= 10; cereri++)
       for (let programari = 0; programari <= 10; programari++)
-        for (const leiPeClient of [50, 70, 150, 500]) {
+        for (const leiPeClient of [50, 70, 150, 500, 700]) {
           const r = calcul({ cereri, programari, leiPeClient, minute: 0 });
           expect(r.leiPeLuna).toBe(r.dinCereri + r.dinProgramari);
           expect(r.leiPeLuna).toBeLessThanOrEqual((leiPeClient * 52 * (cereri / 10 + programari / 4)) / 12);
