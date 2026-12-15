@@ -64,11 +64,24 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
     await expect(fata.locator(".sv-nu")).toHaveCount(1);
   });
 
+  test("varianta C: cei 5 pași în ordine, iar „Ce primești” stă la „Predăm”", async ({ page }) => {
+    await deschide(page, `${URL}?v=c`);
+    const pasi = page.locator("ol.sv-linie > li");
+    await expect(pasi).toHaveCount(5);
+    const nume = await pasi.locator("h2").allTextContents();
+    expect(nume.map((n) => n.trim())).toEqual(["Apelul", "Prima pagină", "O încerci", "Ajustăm", "Predăm"]);
+    await expect(pasi.nth(4).locator(".sv-da")).toHaveCount(1);
+  });
+
   for (const v of ["a", "b", "c"]) {
     test(`varianta ${v} nu lățește pagina pe telefon`, async ({ page }) => {
       await deschide(page, `${URL}?v=${v}`);
       await expect(page.locator(`[data-varianta=${v}]`)).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      // pagina taie ce iese (overflow-x: clip), deci verificăm și textele: niciunul nu trece de marginea ecranului
+      const iese = await page.evaluate(() =>
+        [...document.querySelectorAll(".sv p, .sv h1, .sv h2, .sv h3")].filter((e) => e.getBoundingClientRect().right > 391).length);
+      expect(iese).toBe(0);
     });
   }
 });

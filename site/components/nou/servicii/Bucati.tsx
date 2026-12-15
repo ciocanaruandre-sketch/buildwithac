@@ -102,10 +102,10 @@ export function MaiSimplu({ p }: { p: PaginaServiciu }) {
   );
 }
 
-export function Lucrari() {
+export function Lucrari({ titlu = true }: { titlu?: boolean }) {
   return (
     <div className="sv-bucata">
-      <Titlu a="Cum arată." b={<>Site-uri-concept făcute de noi, <em>nu clienți inventați.</em></>} />
+      {titlu && <Titlu a="Cum arată." b={<>Site-uri-concept făcute de noi, <em>nu clienți inventați.</em></>} />}
       <ul className="sv-lucrari">
         {CONCEPTE.map((c) => (
           <li className="sv-lucrare" key={c.nume}>
