@@ -8,7 +8,9 @@ import { Automatizari } from "@/components/nou/Automatizari";
 import { Siteuri } from "@/components/nou/Siteuri";
 import { Portofoliu } from "@/components/nou/Portofoliu";
 import { CumLucram } from "@/components/nou/CumLucram";
-import { DE_COMPLETAT, EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
+import { Formular } from "@/components/nou/Formular";
+import { Comutator } from "@/components/nou/Variante";
+import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
 // Homepage-ul nou, în lucru (stilul B3). Ascuns: fără indexare, fără link din site.
 export const metadata: Metadata = {
@@ -117,17 +119,11 @@ export default function PaginaNoua() {
 
         <section className="n-sectiune n-final" id="final">
           <div className="n-w">
-            <div className="n-final-card">
-              <h2 className="n-cap"><span>Nu știi de unde să începi?</span> <em>Întreabă-ne.</em></h2>
-              <p>Ne spui ce faci și ce te încurcă. Îți spunem dacă un site sau o automatizare are sens pentru tine, sau dacă îți ajunge ceva mai simplu.</p>
-              <div className="n-ctas">
-                <a className="n-btn n-btn-alb" href="#final">Cere analiza gratuită <Sageata /></a>
-                <a className="n-btn n-btn-contur" href={DE_COMPLETAT.whatsapp}>Scrie-ne pe WhatsApp</a>
-              </div>
-            </div>
+            <Formular />
           </div>
         </section>
       </main>
+      <Comutator />
       <footer className="n-subsol"><div className="n-w"><span>© 2026 buildwithac</span><span>Ciornă: site-ul nou</span></div></footer>
     </div>
   );

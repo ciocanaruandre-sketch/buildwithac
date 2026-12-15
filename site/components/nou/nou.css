@@ -658,3 +658,113 @@
 /* exemplele din „Automatizări” se strâng pe lățimea panoului (altfel notificările ies pe dreapta pe telefon) */
 .a-ecran, .a-exemplu, .a-notif { min-width: 0; }
 .p-scena { width: 100%; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- formularul „analiză gratuită” (Formular.tsx): a vișiniu, b împărțit, c pe pași ---------- */
+.fo [hidden] { display: none !important; }
+.fo { border-radius: 26px; overflow: hidden; isolation: isolate; position: relative; scroll-margin-top: 80px; }
+.fo .n-cap { margin-bottom: 0; font-size: clamp(30px, 7vw, 46px); }
+.fo-intro { margin-top: 16px; max-width: 48ch; }
+.fo-prom { display: flex; flex-direction: column; gap: 9px; margin-top: 22px; font-size: 14.5px; font-weight: 550; }
+.fo-prom li { display: flex; align-items: center; gap: 9px; }
+.fo-prom svg { width: 15px; height: 15px; flex: none; }
+.fo-wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.fo-wa i { width: 7px; height: 7px; border-radius: 50%; background: #2fbf6b; box-shadow: 0 0 0 3px rgba(47,191,107,.2); }
+
+.fo-form { display: flex; flex-direction: column; gap: 18px; }
+.fo-doua { display: grid; gap: 18px; }
+@media (min-width: 560px) { .fo-doua { grid-template-columns: 1fr 1fr; } }
+.fo-camp { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fo-et { font-size: 13px; font-weight: 600; letter-spacing: -.005em; }
+.fo-et span { font-weight: 400; opacity: .6; }
+.fo input, .fo textarea {
+  width: 100%; box-sizing: border-box; font: 400 16px/1.4 var(--nf-inter); color: var(--ink);
+  background: #f6f4f0; border: 1px solid var(--lin); border-radius: 12px; padding: 14px 14px; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.fo textarea { resize: vertical; min-height: 96px; }
+.fo input::placeholder, .fo textarea::placeholder { color: #a39d95; }
+.fo input:focus, .fo textarea:focus { background: #fff; border-color: var(--acc); box-shadow: 0 0 0 4px rgba(138,20,38,.12); }
+.fo [aria-invalid="true"]:is(input, textarea) { border-color: #c0392b; }
+.fo-pastile { display: flex; flex-wrap: wrap; gap: 8px; }
+.fo-pastila {
+  all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 550;
+  background: #f6f4f0; border: 1px solid var(--lin); transition: background .2s, color .2s, border-color .2s, transform .15s;
+}
+.fo-pastila:hover { border-color: rgba(11,9,8,.25); }
+.fo-pastila:active { transform: scale(.97); }
+.fo-pastila[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.fo-greseala { font-size: 13px; font-weight: 550; color: #b3261e; }
+.fo-capcana { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fo-jos { display: flex; gap: 10px; align-items: center; }
+.fo-trimite { flex: 1; }
+.fo-trimite:disabled { opacity: .6; cursor: default; transform: none; }
+.fo-inapoi { all: unset; cursor: pointer; padding: 0 18px; min-height: 50px; display: inline-flex; align-items: center; border-radius: 999px; font-weight: 600; font-size: 15px; border: 1px solid var(--lin); }
+.fo-legal { font-size: 12.5px; line-height: 1.5; opacity: .7; }
+.fo-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.fo-mesaj:empty { display: none; }
+.fo-mesaj { font-size: 14px; font-weight: 550; }
+.fo-mesaj a { text-decoration: underline; text-underline-offset: 3px; }
+.fo-ok { padding: 30px 4px; text-align: center; outline: none; animation: n-apare .6s var(--usor) both; }
+.fo-ok-mare { font: 650 34px/1.1 var(--nf-inter); letter-spacing: -.04em; }
+.fo-ok p + p { margin-top: 10px; opacity: .75; }
+
+/* A: totul în cardul vișiniu, câmpurile albe */
+.fo-a { background: var(--panou); color: var(--cream); padding: 52px 20px 26px; }
+.fo-a .fo-text { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.fo-a em { background: none; color: var(--acc-des); -webkit-background-clip: border-box; background-clip: border-box; }
+.fo-a .fo-intro { color: rgba(246,239,227,.75); }
+.fo-a .fo-prom { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 13.5px; color: rgba(246,239,227,.85); }
+.fo-a .fo-prom svg { color: var(--acc-des); }
+.fo-a .fo-wa { display: none; }
+.fo-a .fo-card { max-width: 620px; margin: 34px auto 0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 20px 16px; backdrop-filter: blur(8px); }
+.fo-a .fo-et { color: #fff; }
+.fo-a input, .fo-a textarea { background: #fff; border-color: transparent; }
+.fo-a input:focus, .fo-a textarea:focus { box-shadow: 0 0 0 4px rgba(242,169,179,.35); border-color: transparent; }
+.fo-a .fo-pastila { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
+.fo-a .fo-pastila[aria-pressed="true"] { background: #fff; color: var(--acc); border-color: #fff; }
+.fo-a .fo-trimite { background: #fff; color: var(--ink); }
+.fo-a .fo-greseala { color: #ffc2c8; }
+.fo-a .fo-legal, .fo-a .fo-mesaj { color: rgba(246,239,227,.85); }
+.fo-a .fo-jos + .fo-legal { text-align: center; }
+.fo-a-wa { text-align: center; }
+
+/* B: cardul împărțit, textul pe vișiniu, formularul pe alb */
+.fo-b { display: grid; background: #fff; border: 1px solid var(--lin); box-shadow: 0 30px 80px rgba(42,5,16,.08); }
+.fo-b .fo-text { background: var(--panou); color: var(--cream); padding: 40px 22px 32px; }
+.fo-b em { background: none; color: var(--acc-des); -webkit-background-clip: border-box; background-clip: border-box; }
+.fo-b .fo-intro { color: rgba(246,239,227,.75); font-size: 15.5px; }
+.fo-b .fo-prom svg { color: var(--acc-des); }
+.fo-b .fo-card { padding: 28px 18px 24px; }
+@media (min-width: 900px) {
+  .fo-b { grid-template-columns: 5fr 6fr; }
+  .fo-b .fo-text { padding: 56px 44px; display: flex; flex-direction: column; justify-content: center; }
+  .fo-b .fo-card { padding: 48px 44px; }
+}
+
+/* C: pe pași, cu bara de progres */
+.fo-c { display: grid; gap: 26px; background: #fbfaf7; border: 1px solid var(--lin); padding: 40px 18px 22px; }
+.fo-c .fo-intro { color: var(--mut); font-size: 15.5px; }
+.fo-c .fo-prom svg { color: var(--acc); }
+.fo-c .fo-wa { color: var(--ink); }
+.fo-c .fo-card { background: #fff; border: 1px solid var(--lin); border-radius: 20px; padding: 22px 16px; box-shadow: 0 18px 50px rgba(11,9,8,.06); }
+.fo-pasi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fo-pasi span { display: flex; flex-direction: column; gap: 7px; font-size: 11px; font-weight: 600; color: var(--gri); letter-spacing: .01em; }
+.fo-pasi i { display: block; height: 3px; border-radius: 3px; background: var(--lin); transition: background .35s var(--usor); }
+.fo-pasi .gata { color: var(--ink); }
+.fo-pasi .gata i { background: var(--acc); }
+.fo-pas-nr { font: 650 20px/1.2 var(--nf-inter); letter-spacing: -.03em; margin-top: -4px; }
+.fo-c .fo-camp:not([hidden]), .fo-c .fo-doua:not([hidden]) { animation: n-apare .45s var(--usor) both; }
+.fo-c .fo-pastile { display: grid; grid-template-columns: 1fr 1fr; }
+.fo-c .fo-pastila { text-align: center; padding: 16px 12px; border-radius: 14px; }
+@media (min-width: 900px) {
+  .fo-c { grid-template-columns: 1fr 1.1fr; gap: 56px; padding: 56px; align-items: center; }
+  .fo-c .fo-card { padding: 32px; }
+}
+
+/* ---------- comutatorul variantelor (ciornă, se scoate după alegere) ---------- */
+.v-comutator { position: fixed; left: 10px; bottom: 10px; z-index: 60; display: flex; flex-direction: column; gap: 4px; padding: 7px 8px;
+  border-radius: 12px; background: rgba(11,9,8,.86); color: #fff; font-size: 11.5px; box-shadow: 0 10px 30px rgba(0,0,0,.25); backdrop-filter: blur(8px); }
+.v-rand { display: flex; align-items: center; gap: 4px; }
+.v-rand span { width: 66px; opacity: .7; }
+.v-rand button { all: unset; cursor: pointer; width: 26px; height: 24px; display: grid; place-items: center; border-radius: 7px; font-weight: 700; }
+.v-rand button[aria-pressed="true"] { background: #fff; color: var(--ink); }
