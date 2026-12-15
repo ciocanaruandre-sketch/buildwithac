@@ -1,5 +1,6 @@
-import { AlteServicii, Cap, Cere, Cifre, Intrebari, Lucrari, MaiSimplu, NuIntra, Pasi, Primesti } from "./Bucati";
+import { AlteServicii, Cap, Cere, Cifre, DeHotarat, Intrebari, Lucrari, MaiSimplu, NuIntra, Pasi, Primesti } from "./Bucati";
 import { BaraPret } from "./BaraPret";
+import { Calcul } from "../Calcul";
 import type { PaginaServiciu } from "./tipuri";
 
 /**
@@ -12,12 +13,13 @@ export function PaginaDeServiciu({ p }: { p: PaginaServiciu }) {
       <div className="n-w sv-a-grila">
         <div className="sv-a-text">
           <Cap p={p}><div className="n-ctas"><Cere /></div></Cap>
+          <DeHotarat p={p} />
           <Cifre p={p} className="sv-a-scurt" />
           <Primesti p={p} />
           <NuIntra p={p} />
           <Pasi p={p} />
           <MaiSimplu p={p} />
-          <Lucrari />
+          <Lucrari p={p} />
           <Intrebari p={p} />
           <AlteServicii p={p} />
         </div>
@@ -29,6 +31,7 @@ export function PaginaDeServiciu({ p }: { p: PaginaServiciu }) {
           <p className="sv-a-card-nota">Prețul exact e în oferta scrisă și nu mai crește.</p>
         </aside>
       </div>
+      {p.calculator && <Calcul />}
       <BaraPret nume={p.nume} pret={p.pret} />
     </div>
   );

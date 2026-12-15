@@ -1,0 +1,67 @@
+// Pagina „Automatizări”. Faptele vin din docs/2026-12-14-simplifyweb-oferta-si-demo.md („Hotărât”, pe ramura receptioner-vocal),
+// din servicii/automatizari/README.md și din răspunsurile lui Andrei pe 2026-12-16 (în cei 100 €/lună intră construirea și
+// mentenanța; dacă pleacă, automatizările rămân în contul lui). Textele se reiau la final.
+import type { PaginaServiciu } from "./tipuri";
+
+export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
+  slug: "automatizari",
+  cheie: "automatizari",
+  grupa: "Automatizări și AI",
+  nume: "Automatizări",
+  fraza: "Răspunsurile, programările și reamintirile pleacă singure, și seara, și în weekend. Le construim și le ținem în funcțiune.",
+  pret: "de la 100 € / lună",
+  cifre: [
+    { val: "100 €", et: "pe lună, de pornire" },
+    { val: "3 luni", et: "perioada minimă" },
+    { val: "~20 €", et: "pe lună, contul n8n, plătit direct de tine" },
+    { val: "ale tale", et: "automatizările, și dacă pleci" },
+  ],
+  primestiNota: "Construirea și mentenanța, în același preț lunar.",
+  primesti: [
+    { titlu: "Construite pentru firma ta", text: "Pornim de la fluxuri pe care le-am făcut și testat deja: răspunsuri, programări, reamintiri, recenzii." },
+    { titlu: "În contul tău", text: "Rulează în n8n, programul care leagă aplicațiile între ele. Contul e pe numele tău, noi intrăm invitați." },
+    { titlu: "Le reparăm când se strică", text: "Conectarea la Google expiră, Meta schimbă regulile la WhatsApp. Reparăm noi, cât merge abonamentul." },
+    { titlu: "Aflăm primii de erori", text: "Când un flux se oprește, ne vine nouă alerta, nu ție." },
+    { titlu: "Instrucțiunile de folosire", text: "Un document scurt: ce face fiecare automatizare și ce faci tu când apare ceva." },
+    { titlu: "Rămân ale tale", text: "Dacă pleci, automatizările rămân în contul tău și merg mai departe. Noi ieșim din cont." },
+    { titlu: "Datele clienților tăi, protejate", text: "Rămân în conturile tale. Semnăm contractul de prelucrare a datelor (GDPR)." },
+  ],
+  nuIntra: [
+    "Contul n8n: aprox. 20 € pe lună, plătit direct de tine",
+    "Costurile serviciilor din flux (SMS, WhatsApp Business, AI), pe conturile tale",
+    "Automatizări noi față de oferta semnată: cresc prețul lunar",
+  ],
+  pasi: [
+    { nume: "Apelul", termen: "gratuit", text: "Ne spui unde pierzi timp și unde pierzi clienți. Noi întrebăm, tu nu pregătești nimic." },
+    { nume: "Propunerea", termen: "în scris", text: "Ce face fiecare automatizare, cu ce aplicații se leagă și ce costuri externe are." },
+    { nume: "Contul n8n", termen: "pe apel, împreună", text: "Îl faci pe numele tău, iar noi te ghidăm. Apoi conectăm aplicațiile." },
+    { nume: "Construim și testăm", termen: "pe date de probă", text: "Nimic nu ajunge la clienții tăi până nu merge cap-coadă." },
+    { nume: "Pornim și rămânem", termen: "minimum 3 luni", text: "Primești instrucțiunile. Cât merge abonamentul, reparăm și ajustăm." },
+  ],
+  maiSimplu: {
+    titlu: "Vrei doar un mesaj automat pe WhatsApp?",
+    text: "Aplicația WhatsApp Business e gratuită și are mesaj de bun venit și mesaj în afara programului. Dacă îți ajunge atât, îți spunem la apel.",
+    link: "#formular",
+  },
+  calculator: true,
+  lucrari: {
+    titlu: { a: "Cum arată.", b: "Fluxuri n8n făcute de noi, capturi reale." },
+    lista: [
+      { nume: "Lead-uri pentru o agenție imobiliară", poza: "/portofoliu/imobiliare-leaduri.webp", eticheta: "n8n" },
+      { nume: "Pacienții care n-au venit", poza: "/portofoliu/clinica-noshow.webp", eticheta: "n8n" },
+      { nume: "Carusele de Instagram, din știri", poza: "/portofoliu/instagram-carusele.webp", eticheta: "n8n" },
+    ],
+  },
+  intrebari: [
+    { q: "Cât costă?", a: "De la 100 € pe lună, minimum 3 luni. Separat, contul n8n: aprox. 20 € pe lună, plătit direct de tine." },
+    { q: "De ce lunar, nu o singură dată?", a: "Automatizările se strică singure: o conectare expiră, o aplicație își schimbă regulile. În prețul lunar intră și construirea, și reparațiile." },
+    { q: "Ce e n8n?", a: "Programul în care rulează automatizările. Leagă aplicațiile tale (formularul, calendarul, WhatsApp, e-mailul) și face pașii în locul tău." },
+    { q: "Ce se întâmplă după cele 3 luni?", a: "Continui lună de lună sau te oprești. Dacă te oprești, automatizările rămân în contul tău, iar alertele de erori vin la tine." },
+    { q: "Ce se întâmplă cu datele clienților mei?", a: "Rămân în conturile tale. Noi lucrăm în ele doar cu contractul de prelucrare a datelor semnat." },
+  ],
+  deHotarat: [
+    "Demo-ul gratuit: ce vede clientul înainte de plată?",
+    "Termenul de construire (în câte zile pornesc automatizările).",
+    "Cât crește prețul lunar pentru fiecare automatizare în plus (sau pachete).",
+  ],
+};

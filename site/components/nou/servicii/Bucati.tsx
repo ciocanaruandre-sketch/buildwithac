@@ -1,9 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { CONCEPTE, GRUPE } from "../date";
-import type { CheieServiciu } from "@/lib/contact";
-import { RandServiciu } from "./RandServiciu";
+import { GRUPE } from "../date";
 import type { PaginaServiciu } from "./tipuri";
 
 // Bucățile unei pagini de serviciu (le așază PaginaDeServiciu).
@@ -56,7 +53,7 @@ export function Cifre({ p, className = "" }: { p: PaginaServiciu; className?: st
 export function Primesti({ p, titlu = true }: { p: PaginaServiciu; titlu?: boolean }) {
   return (
     <div className="sv-bucata sv-primesti">
-      {titlu && <Titlu a="Ce primești." b={<>Totul intră în <em>prețul de pornire.</em></>} />}
+      {titlu && <Titlu a="Ce primești." b={p.primestiNota ?? <>Totul intră în <em>prețul de pornire.</em></>} />}
       <ul className="sv-da">
         {p.primesti.map((x) => (
           <li key={x.titlu}><span className="sv-semn"><Bifa /></span><div><h3>{x.titlu}</h3><p>{x.text}</p></div></li>
@@ -69,7 +66,7 @@ export function Primesti({ p, titlu = true }: { p: PaginaServiciu; titlu?: boole
 export function NuIntra({ p, titlu = true }: { p: PaginaServiciu; titlu?: boolean }) {
   return (
     <div className="sv-bucata sv-nuintra">
-      {titlu && <Titlu a="Ce NU intră." b="Le ofertăm separat, dacă ai nevoie." />}
+      {titlu && <Titlu a={p.nuIntraTitlu?.a ?? "Ce NU intră."} b={p.nuIntraTitlu?.b ?? "Le ofertăm separat, dacă ai nevoie."} />}
       <ul className="sv-nu">
         {p.nuIntra.map((x) => <li key={x}><span className="sv-semn"><Minus /></span>{x}</li>)}
       </ul>
@@ -94,31 +91,51 @@ export function Pasi({ p }: { p: PaginaServiciu }) {
 }
 
 export function MaiSimplu({ p }: { p: PaginaServiciu }) {
+  const m = p.maiSimplu;
+  if (!m) return null;
   return (
     <aside className="sv-bucata sv-simplu">
-      <p className="sv-simplu-et">Când îți ajunge ceva mai simplu</p>
-      <h3>{p.maiSimplu.titlu}</h3>
-      <p>{p.maiSimplu.text}</p>
-      <a className="sv-link" href={p.maiSimplu.link}>Întreabă-ne <Sageata /></a>
+      <p className="sv-simplu-et">{m.eticheta ?? "Când îți ajunge ceva mai simplu"}</p>
+      <h3>{m.titlu}</h3>
+      <p>{m.text}</p>
+      <a className="sv-link" href={m.link}>{m.linkText ?? "Întreabă-ne"} <Sageata /></a>
     </aside>
   );
 }
 
-export function Lucrari() {
+export function Lucrari({ p }: { p: PaginaServiciu }) {
+  const l = p.lucrari;
+  if (!l) return null;
   return (
     <div className="sv-bucata">
-      <Titlu a="Cum arată." b={<>Site-uri-concept făcute de noi, <em>nu clienți inventați.</em></>} />
+      <Titlu a={l.titlu.a} b={l.titlu.b} />
       <ul className="sv-lucrari">
-        {CONCEPTE.map((c) => (
-          <li className="sv-lucrare" key={c.nume}>
-            <a href={c.link} target="_blank" rel="noopener">
+        {l.lista.map((c) => {
+          const continut = (
+            <>
               <span className="sv-poza"><Image src={c.poza} alt="" fill sizes="(min-width: 900px) 260px, 80vw" /></span>
-              <span className="sv-lucrare-text"><span className="sv-concept">Concept</span>{c.nume}</span>
-            </a>
-          </li>
-        ))}
+              <span className="sv-lucrare-text"><span className="sv-concept">{c.eticheta}</span>{c.nume}</span>
+            </>
+          );
+          return (
+            <li className="sv-lucrare" key={c.nume}>
+              {c.link ? <a href={c.link} target="_blank" rel="noopener">{continut}</a> : <div>{continut}</div>}
+            </li>
+          );
+        })}
       </ul>
     </div>
+  );
+}
+
+/** Ce n-a hotărât încă Andrei. Doar pe ciornă: se scoate înainte de lansare. */
+export function DeHotarat({ p }: { p: PaginaServiciu }) {
+  if (!p.deHotarat?.length) return null;
+  return (
+    <aside className="sv-dehotarat" aria-label="De hotărât">
+      <p className="sv-dehotarat-et">De hotărât · doar pe ciornă</p>
+      <ul>{p.deHotarat.map((x) => <li key={x}>{x}</li>)}</ul>
+    </aside>
   );
 }
 
@@ -138,17 +155,7 @@ export function Intrebari({ p }: { p: PaginaServiciu }) {
   );
 }
 
-/** Pastila din formular pentru fiecare serviciu (formularul are doar CRM, Site, Automatizări, Altceva). */
-const PASTILA: Record<string, CheieServiciu> = {
-  "site-de-prezentare": "site",
-  "landing-page": "site",
-  mentenanta: "site",
-  automatizari: "automatizari",
-  "asistent-ai": "automatizari",
-  crm: "crm",
-};
-
-/** Celelalte servicii. Cât nu au pagina lor, duc la formular, cu serviciul lor ales. */
+/** Celelalte servicii, fiecare spre pagina lui. */
 export function AlteServicii({ p }: { p: PaginaServiciu }) {
   const alte = GRUPE.flatMap((g) => g.servicii).filter((s) => s.slug !== p.slug);
   return (
@@ -157,12 +164,13 @@ export function AlteServicii({ p }: { p: PaginaServiciu }) {
       <ul className="n-lista sv-alte">
         {alte.map((s) => (
           <li key={s.slug}>
-            <RandServiciu cheie={PASTILA[s.slug] ?? "altceva"}>
+            {/* <a>, nu <Link>: cu Link, Next păstrează pagina veche ascunsă, iar #formular ar apărea de două ori */}
+            <a className="n-rand" href={`/nou/servicii/${s.slug}`}>
               <h4>{s.nume}</h4>
               <p>{s.ce}</p>
               <span className="n-pret">{s.pret}</span>
               <Sageata />
-            </RandServiciu>
+            </a>
           </li>
         ))}
       </ul>
@@ -174,7 +182,7 @@ export function AlteServicii({ p }: { p: PaginaServiciu }) {
 export function Cap({ p, children }: { p: PaginaServiciu; children?: ReactNode }) {
   return (
     <header className="sv-cap">
-      <p className="n-eticheta"><Link href="/nou#servicii">Servicii</Link> · Site-uri</p>
+      <p className="n-eticheta"><a href="/nou#servicii">Servicii</a> · {p.grupa}</p>
       <h1>{p.nume}<span className="n-gri">, <em>{p.pret}.</em></span></h1>
       <p className="n-lead">{p.fraza}</p>
       {children}
