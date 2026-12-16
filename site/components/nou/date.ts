@@ -10,7 +10,7 @@ export const DE_COMPLETAT = {
 
 export const EROU = {
   eticheta: "Site-uri și automatizări",
-  pentru: "pentru firme mici",
+  pentru: "pentru firme",
   titlu1: "Site-ul firmei tale, gata în 2–3 săptămâni.",
   titlu2: "Prima pagină o vezi",
   cheie: "înainte să plătești.",
@@ -233,7 +233,7 @@ export const PORTOFOLIU_NOU: {
   {
     id: "concepte",
     eticheta: "Concepte",
-    titlu: "Site-uri-concept pentru firme mici",
+    titlu: "Site-uri-concept pentru firme",
     text: "Cum ar putea arăta site-ul unei clinici, al unei frizerii sau al unui salon de tatuaje. Sunt concepte făcute de noi, nu site-uri de clienți.",
     bife: ["Clinică: prima vizită explicată pas cu pas", "Frizerie: prețuri la vedere și programare", "Tatuaje: lucrările expuse ca tablouri"],
   },

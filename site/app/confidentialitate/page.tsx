@@ -21,7 +21,7 @@ export default function Confidentialitate() {
         <h1>Ce date strâng și <span className="serif gtxt">ce faci cu ele.</span></h1>
         <p className="upd">Actualizat la {ACTUALIZAT}</p>
 
-        <p>Pe scurt: site-ul nu are conturi și nici plăți. Pe site strâng date personale doar în trei cazuri: adresa ta de e-mail, dacă te abonezi la newsletter, numele și telefonul tău, dacă îmi lași o cerere în formularul de contact, și date despre cum folosești site-ul, doar dacă accepți cookie-urile. Dacă lucrăm împreună, îți trimit separat un formular despre afacerea ta. Mai jos scrie și ce fac cu răspunsurile de acolo. În afara site-ului, sun firme mici la numărul pe care l-au publicat pe Google Maps. Tot mai jos scrie ce păstrez despre ele.</p>
+        <p>Pe scurt: site-ul nu are conturi și nici plăți. Pe site strâng date personale doar în trei cazuri: adresa ta de e-mail, dacă te abonezi la newsletter, numele și telefonul tău, dacă îmi lași o cerere în formularul de contact, și date despre cum folosești site-ul, doar dacă accepți cookie-urile. Dacă lucrăm împreună, îți trimit separat un formular despre afacerea ta. Mai jos scrie și ce fac cu răspunsurile de acolo. În afara site-ului, sun firme la numărul pe care l-au publicat pe Google Maps. Tot mai jos scrie ce păstrez despre ele.</p>
 
         <h2>Cine strânge datele</h2>
         <p>Operatorul datelor este {op.nume}, {op.tip}. Pentru orice întrebare despre datele tale îmi scrii la <a href={`mailto:${op.email}`}>{op.email}</a>.</p>

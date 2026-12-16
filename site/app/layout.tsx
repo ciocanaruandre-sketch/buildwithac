@@ -18,7 +18,7 @@ const PRIMELE = ["/fonts/unbounded-latin.woff2", "/fonts/inter-latin.woff2"];
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: "buildwithac · site-uri și automatizări cu AI",
-  description: "Site-uri de la zero și automatizări cu AI pentru firme mici, plus ghiduri gratuite în română.",
+  description: "Site-uri de la zero și automatizări cu AI pentru firme, plus ghiduri gratuite în română.",
   openGraph: { siteName: "buildwithac", locale: "ro_RO", type: "website", images: ["/hero/l2.webp"] },
 };
 

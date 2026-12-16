@@ -26,7 +26,7 @@ export const SITE_PREZENTARE: PaginaServiciu = {
     { titlu: "Până la 5 pagini", text: "Făcute pentru firma ta, nu un șablon cu logo-ul schimbat." },
     { titlu: "Prima pagină înainte de plată", text: "O vezi pe telefonul tău. Abia apoi hotărăști." },
     { titlu: "Textele scrise de noi", text: "Tu ne spui ce faci și cui vinzi. Noi scriem, tu aprobi." },
-    { titlu: "Gândit întâi pentru telefon", text: "De acolo vin cei mai mulți clienți ai unei firme mici." },
+    { titlu: "Gândit întâi pentru telefon", text: "De acolo vin cei mai mulți clienți." },
     { titlu: "Apel și WhatsApp pe fiecare pagină", text: "Omul te contactează dintr-o atingere, de oriunde din site." },
     { titlu: "Formular de contact", text: "Cererile ajung la tine, cu numele și telefonul omului." },
     { titlu: "Domeniul pe numele tău", text: "Adresa site-ului e a ta de la început. Pleci oricând cu ea." },

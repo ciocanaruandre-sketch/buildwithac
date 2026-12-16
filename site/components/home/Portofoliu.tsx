@@ -42,7 +42,7 @@ export function Portofoliu() {
       <Aurora />
       <div className="eb">Portofoliu</div>
       <h2>Ce am construit <span className="serif gtxt">până acum.</span></h2>
-      <p className="intro">Proiecte făcute de mine și concepte pentru firme mici, ca să vezi cum ar putea arăta și al tău. Conceptele sunt marcate.</p>
+      <p className="intro">Proiecte făcute de mine și concepte pentru firme, ca să vezi cum ar putea arăta și al tău. Conceptele sunt marcate.</p>
       <div className="pa">
         <div className="sus">{deTip("proiect").map((el, i) => <Foaie key={el.titlu} el={el} mare={i === 0} />)}</div>
         {([["Automatizări", "automatizare"], ["Site-uri-concept", "concept"]] as const).map(([titlu, tip]) => (
