@@ -26,7 +26,7 @@ export default async function PaginaServiciuRuta({ params }: { params: Promise<{
   if (!p) notFound();
   return (
     <div className="n-pagina">
-      <Antet />
+      <Antet activ={p.slug} />
       <main>
         <PaginaDeServiciu p={p} />
         <section className="n-sectiune n-final" id="final">
