@@ -1,6 +1,7 @@
 // Pagina „Automatizări”. Faptele vin din docs/2026-12-14-simplifyweb-oferta-si-demo.md („Hotărât”, pe ramura receptioner-vocal),
 // din servicii/automatizari/README.md și din răspunsurile lui Andrei pe 2026-12-16 (în cei 100 €/lună intră construirea și
-// mentenanța; dacă pleacă, automatizările rămân în contul lui). Textele se reiau la final.
+// mentenanța; dacă pleacă, automatizările rămân în contul lui). 2026-12-17: fără demo; în locul lui, clipuri editate cu
+// automatizările testate de noi (le face Andrei). Textele se reiau la final.
 import type { PaginaServiciu } from "./tipuri";
 
 export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
@@ -60,7 +61,8 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
     { q: "Ce se întâmplă cu datele clienților mei?", a: "Rămân în conturile tale. Noi lucrăm în ele doar cu contractul de prelucrare a datelor semnat." },
   ],
   deHotarat: [
-    "Demo-ul gratuit: ce vede clientul înainte de plată?",
+    "Clipurile editate cu automatizările testate (le face Andrei) vin la „Cum arată”, în locul capturilor.",
+    "Formularul promite „Demo gratuit, înainte să plătești ceva”, dar la automatizări nu avem demo: schimbăm promisiunea pe pagina asta?",
     "Termenul de construire (în câte zile pornesc automatizările).",
     "Cât crește prețul lunar pentru fiecare automatizare în plus (sau pachete).",
   ],

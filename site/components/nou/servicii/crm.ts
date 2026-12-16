@@ -1,6 +1,8 @@
-// Pagina „CRM”. Prețul e „ofertă fixă” (docs/2026-12-14-simplifyweb-oferta-si-demo.md, „Hotărât”).
+// Pagina „CRM”.
 // Ce face vine din CRM-ul nostru, live pe crm.buildwithac.ro (lead-uri, „Azi”, KPI, reclame Meta, Google Calendar, modul demo)
-// și din textul serviciului de pe homepage-ul live. Ce primește un client (conturi, găzduire, personalizare) nu e hotărât.
+// și din textul serviciului de pe homepage-ul live. 2026-12-17 (Andrei): pornim de la CRM-ul nostru, personalizat pentru fiecare
+// echipă, nu de la zero; CRM-ul rămâne al nostru, dar fiecare client are baza lui de date; 2–3 săptămâni; prețul propus:
+// 400–500 € la început + 15–20 € pe lună de utilizator (pe pagină: „de la”); un clip-tutorial cu CRM-ul vine la „Cum arată”.
 import type { PaginaServiciu } from "./tipuri";
 
 export const CRM_PAGINA: PaginaServiciu = {
@@ -8,33 +10,37 @@ export const CRM_PAGINA: PaginaServiciu = {
   cheie: "crm",
   grupa: "Vânzări",
   nume: "CRM",
-  fraza: "Cererile, apelurile și programările echipei tale, într-un singur loc. Fiecare cerere intră singură și știi mereu în ce stadiu e.",
-  pret: "ofertă fixă",
+  fraza: "CRM-ul echipei tale de vânzări: cererile, apelurile și programările, într-un singur loc. Pornim de la al nostru și îl potrivim pe felul în care vindeți voi.",
+  pret: "de la 400 €",
   cifre: [
-    { val: "ofertă fixă", et: "prețul, în scris, după apel" },
-    { val: "pe roluri", et: "cine sună, cine închide, cine analizează" },
-    { val: "Meta", et: "cererile din reclame, urmărite" },
-    { val: "Google Calendar", et: "programările intră singure" },
+    { val: "400 €", et: "la început, de pornire" },
+    { val: "15 €", et: "pe lună, de fiecare om din echipă" },
+    { val: "2–3 săptămâni", et: "până îl folosește echipa" },
+    { val: "doar a ta", et: "baza de date, separată de alți clienți" },
   ],
-  primestiNota: "Tot ce intră e scris în ofertă.",
+  primestiNota: "Personalizarea la început, apoi un preț lunar pe om.",
   primesti: [
+    { titlu: "Un CRM care merge deja", text: "Pornim de la CRM-ul nostru, folosit și testat, nu de la o foaie albă." },
+    { titlu: "Potrivit pe echipa ta", text: "Etapele vânzării, sursele cererilor și rolurile, cum lucrați voi." },
+    { titlu: "Baza de date doar a ta", text: "Datele firmei tale stau separat de ale altor clienți." },
     { titlu: "Cererile intră singure", text: "Din formularul de pe site și din reclame, fiecare cu sursa și stadiul ei." },
     { titlu: "Fiecare om, rolul lui", text: "Cine sună preia cererile, cine vinde închide, iar tu vezi tot." },
     { titlu: "Pagina „Azi”", text: "Fiecare om din echipă vede pe cine are de sunat și ce urmează." },
     { titlu: "Programările în Google Calendar", text: "Ce se programează în CRM apare în calendarul omului." },
     { titlu: "Cifrele echipei", text: "Câte cereri, câte programări, câte vânzări, pe fiecare om și pe fiecare lună." },
     { titlu: "Reclamele Meta, urmărite", text: "Afli din ce reclamă vine fiecare cerere și cât te costă una." },
-    { titlu: "Lista „Nu mai sunați”", text: "Cine a cerut să nu mai fie sunat nu mai apare la nimeni." },
   ],
   nuIntra: [
+    "Un CRM făcut de la zero: pornim mereu de la al nostru",
     "Reclamele în sine: bugetul și administrarea lor",
     "Oamenii care sună: CRM-ul îi organizează, nu îi înlocuiește",
   ],
   pasi: [
-    { nume: "Apelul", termen: "gratuit", text: "Ne spui cum vinzi azi: de unde vin cererile, cine sună, unde se pierd." },
-    { nume: "Demo-ul", termen: "pe date inventate", text: "Îți arătăm CRM-ul nostru pe date de probă, nu pe ale altor firme." },
-    { nume: "Oferta", termen: "în scris", text: "Ce intră, cât costă și când e gata. Prețul nu mai crește." },
-    { nume: "Îl pregătim pentru echipa ta", termen: "termenul în ofertă", text: "Conturile oamenilor, sursele cererilor, etapele vânzării." },
+    { nume: "Apelul", termen: "gratuit", text: "Ne spui cum vindeți azi: de unde vin cererile, cine sună, unde se pierd." },
+    { nume: "Îl vezi", termen: "înainte de plată", text: "Îți arătăm CRM-ul nostru pe date inventate și stabilim ce schimbăm pentru voi." },
+    { nume: "Oferta", termen: "în scris", text: "Ce personalizăm, câți oameni intră și cât costă. Prețul nu mai crește." },
+    { nume: "Îl potrivim", termen: "2–3 săptămâni", text: "Etapele, sursele cererilor, conturile oamenilor, baza de date a firmei." },
+    { nume: "Pornim", termen: "plătești pe om, lunar", text: "Echipa îl folosește. Un om nou în echipă înseamnă încă un cont." },
   ],
   maiSimplu: {
     titlu: "Lucrezi singur, fără echipă de vânzări?",
@@ -47,15 +53,16 @@ export const CRM_PAGINA: PaginaServiciu = {
     lista: [{ nume: "Pagina Lead-uri", poza: "/portofoliu/crm.webp", eticheta: "Date demo" }],
   },
   intrebari: [
-    { q: "Cât costă?", a: "Îți facem o ofertă fixă după apel, cu prețul scris. Nu mai crește." },
-    { q: "Pentru cine e?", a: "Pentru firmele cu oameni care sună și vând: agenții imobiliare, clinici, echipe de vânzări." },
-    { q: "Pot să-l văd înainte?", a: "Da. Îți arătăm CRM-ul nostru pe date inventate, pe apel." },
+    { q: "Cât costă?", a: "De la 400 € la început, pentru personalizare. Apoi de la 15 € pe lună pentru fiecare om din echipă care îl folosește." },
+    { q: "Cât durează?", a: "2–3 săptămâni de la apel până îl folosește echipa." },
+    { q: "Îl faceți de la zero?", a: "Nu. Pornim de la CRM-ul nostru, care merge deja, și îl potrivim pe felul în care vindeți voi. Așa e gata mai repede și costă mai puțin." },
+    { q: "Pot să-l văd înainte?", a: "Da. Îți arătăm CRM-ul nostru pe date inventate, pe apel, înainte să plătești ceva." },
+    { q: "Ce se întâmplă cu datele mele?", a: "Stau într-o bază de date doar a firmei tale, separată de alți clienți." },
     { q: "Se leagă de reclamele mele?", a: "Da, de reclamele Meta: vezi din ce reclamă vine fiecare cerere." },
   ],
   deHotarat: [
-    "Ce primește clientul: o copie a CRM-ului nostru, adaptată, sau ceva făcut de la zero?",
-    "Unde stă și pe numele cui (contul de bază de date, găzduirea, domeniul).",
-    "Prețul: o sumă fixă, un abonament lunar sau amândouă? Câți oameni intră?",
-    "Termenul și ce ne trebuie de la client.",
+    "Prețul exact: 400 sau 500 € la început, 15 sau 20 € pe om pe lună? Un minim lunar (de ex. 3 oameni)?",
+    "Clipul-tutorial cu CRM-ul (îl face Andrei) vine la „Cum arată”.",
+    "Dacă clientul pleacă: primește datele lui (export)? Contractul de prelucrare a datelor (GDPR).",
   ],
 };

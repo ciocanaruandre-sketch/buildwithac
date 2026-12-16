@@ -84,10 +84,10 @@ test.describe("/nou/servicii/site-de-prezentare", () => {
 // Celelalte 5 pagini: titlul, prețul, pastila din formular și caseta „de hotărât” (doar unde Andrei n-a ales încă).
 const CELELALTE = [
   { slug: "landing-page", nume: "Landing page", pret: "de la 300 €", pastila: "Site", deHotarat: false },
-  { slug: "mentenanta", nume: "Mentenanță", pret: "de la 40 € / lună", pastila: "Site", deHotarat: true },
+  { slug: "mentenanta", nume: "Mentenanță", pret: "de la 40 € / lună", pastila: "Site", deHotarat: false },
   { slug: "automatizari", nume: "Automatizări", pret: "de la 100 € / lună", pastila: "Automatizări", deHotarat: true },
   { slug: "asistent-ai", nume: "Asistent AI și recepționer", pret: "ofertă fixă", pastila: "Automatizări", deHotarat: true },
-  { slug: "crm", nume: "CRM", pret: "ofertă fixă", pastila: "CRM", deHotarat: true },
+  { slug: "crm", nume: "CRM", pret: "de la 400 €", pastila: "CRM", deHotarat: true },
 ] as const;
 
 test.describe("celelalte pagini de serviciu", () => {

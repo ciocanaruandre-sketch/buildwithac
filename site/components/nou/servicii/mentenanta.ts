@@ -1,5 +1,6 @@
 // Pagina „Mentenanță”. Faptele vin din docs/2026-12-14-simplifyweb-oferta-si-demo.md („Hotărât”, pe ramura receptioner-vocal),
-// din servicii/site-uri/README.md (găzduirea) și din prețul schimbat de Andrei pe 2026-12-16 (40 €/lună). Textele se reiau la final.
+// din servicii/site-uri/README.md (găzduirea), din prețul schimbat de Andrei pe 2026-12-16 (40 €/lună) și din răspunsurile lui
+// din 2026-12-17: domeniul nu intră, mentenanța e doar pentru site-urile făcute de noi. Textele se reiau la final.
 import type { PaginaServiciu } from "./tipuri";
 
 export const MENTENANTA: PaginaServiciu = {
@@ -7,7 +8,7 @@ export const MENTENANTA: PaginaServiciu = {
   cheie: "site",
   grupa: "Site-uri",
   nume: "Mentenanță",
-  fraza: "Ne ocupăm de site după lansare: găzduirea, actualizările, reparațiile și o oră de modificări pe lună. Se oprește oricând.",
+  fraza: "Ne ocupăm de site-ul făcut de noi după lansare: găzduirea, actualizările, reparațiile și o oră de modificări pe lună. Se oprește oricând.",
   pret: "de la 40 € / lună",
   cifre: [
     { val: "40 €", et: "pe lună, de pornire" },
@@ -25,6 +26,8 @@ export const MENTENANTA: PaginaServiciu = {
     { titlu: "Răspuns într-o zi lucrătoare", text: "La orice cerere de modificare." },
   ],
   nuIntra: [
+    "Domeniul: îl plătești tu, pe an, și rămâne pe numele tău",
+    "Site-urile făcute de alții: mentenanța e doar pentru site-urile noastre",
     "Modificările de peste o oră pe lună",
     "Pagini sau funcții noi",
     "Schimbarea designului",
@@ -47,10 +50,8 @@ export const MENTENANTA: PaginaServiciu = {
     { q: "Ce intră într-o oră de modificări?", a: "Schimbări mici: texte, poze, prețuri, programul. O pagină nouă sau o funcție nouă se ofertează separat." },
     { q: "Ce scrie în raportul lunar?", a: "Câți oameni au intrat pe site, ce au căutat în Google ca să te găsească și câte mesaje ai primit." },
     { q: "Pot să mă opresc?", a: "Oricând, fără perioadă minimă. Mutăm site-ul pe un cont gratuit, pe numele tău, și rămâne live." },
+    { q: "Domeniul intră în preț?", a: "Nu. Îl plătești tu, o dată pe an, și e pe numele tău de la început." },
+    { q: "Faceți mentenanță și pentru un site făcut de altcineva?", a: "Nu. O facem doar pentru site-urile făcute de noi, pe care le cunoaștem bine." },
     { q: "Al cui rămâne site-ul?", a: "Al tău. Domeniul e pe numele tău de la început, cu sau fără mentenanță." },
-  ],
-  deHotarat: [
-    "Domeniul (se plătește pe an) intră în cei 40 € sau îl plătește clientul?",
-    "Luăm mentenanța și pentru site-uri făcute de alții (WordPress), sau doar pentru ale noastre?",
   ],
 };
