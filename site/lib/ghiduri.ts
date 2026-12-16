@@ -165,12 +165,13 @@ function verificaUnice(ghiduri: Ghid[]) {
   unic(doarTutoriale(ghiduri).map((g) => g.cuvant), "Cuvânt");
 }
 
-function completeazaDemo(ghiduri: Ghid[], total: number): Ghid[] {
+/** Copii ale tutorialelor până la `total` (serverul de probă cu 15 ghiduri, pentru lista veche). */
+function completeazaDemo(ghiduri: GhidTutorial[], total: number): GhidTutorial[] {
   const rezultat = [...ghiduri];
   for (let i = 0; rezultat.length < total && ghiduri.length > 0; i++) {
     const sursa = ghiduri[i % ghiduri.length];
     const k = Math.floor(i / ghiduri.length) + 2;
-    rezultat.push(sursa.tip === "tutorial" ? { ...sursa, slug: `${sursa.slug}-${k}`, cuvant: `${sursa.cuvant}${k}` } : { ...sursa, slug: `${sursa.slug}-${k}` });
+    rezultat.push({ ...sursa, slug: `${sursa.slug}-${k}`, cuvant: `${sursa.cuvant}${k}` });
   }
   return rezultat;
 }
@@ -183,7 +184,8 @@ export function incarcaGhiduri(dosar: string = DOSAR, mediu: MediuGhiduri = medi
   let ghiduri = toate
     .filter((g) => !(mediu.productie && g.exemplu))
     .sort((a, b) => b.publicat.getTime() - a.publicat.getTime());
-  if (!mediu.productie && mediu.demo && mediu.demo > ghiduri.length) ghiduri = completeazaDemo(ghiduri, mediu.demo);
+  // doar tutorialele se copiază: ghidurile pentru firme au lista lor
+  if (!mediu.productie && mediu.demo) ghiduri = [...completeazaDemo(doarTutoriale(ghiduri), mediu.demo), ...doarFirme(ghiduri)];
   return ghiduri;
 }
 

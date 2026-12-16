@@ -166,3 +166,11 @@ describe("idTitlu și minuteCitit", () => {
   });
   it("minuteCitit: minimum 1", () => expect(minuteCitit("două cuvinte")).toBe(1));
 });
+
+describe("demo cu ghiduri pentru firme", () => {
+  it("demo completează doar tutorialele, ghidurile pentru firme rămân cum sunt", () => {
+    const g = incarcaGhiduri(fx("ghiduri-mixte"), { productie: false, demo: 5 });
+    expect(doarTutoriale(g)).toHaveLength(5);
+    expect(g.filter((x) => x.tip === "firme").map((x) => x.slug).sort()).toEqual(["f1", "f2"]);
+  });
+});
