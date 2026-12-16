@@ -45,7 +45,7 @@ export const GRUPE: { nume: string; servicii: Serviciu[] }[] = [
   {
     nume: "Vânzări",
     servicii: [
-      { nr: 6, slug: "crm", nume: "CRM", ce: "Cererile, apelurile și programările echipei, într-un singur loc. Plus de la 15 € pe lună de om.", pret: "de la 400 €" },
+      { nr: 6, slug: "crm", nume: "CRM", ce: "Cererile, apelurile și programările echipei, într-un singur loc. Plus 20 € pe lună de om, minimum 3.", pret: "de la 500 €" },
     ],
   },
 ];

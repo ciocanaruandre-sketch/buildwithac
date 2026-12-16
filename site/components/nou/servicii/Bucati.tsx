@@ -114,7 +114,8 @@ export function Lucrari({ p }: { p: PaginaServiciu }) {
         {l.lista.map((c) => {
           const continut = (
             <>
-              <span className="sv-poza"><Image src={c.poza} alt="" fill sizes="(min-width: 900px) 260px, 80vw" /></span>
+              {/* singură pe rând, poza ia toată lățimea coloanei: îi trebuie o variantă mai mare, altfel se vede neclară */}
+              <span className="sv-poza"><Image src={c.poza} alt="" fill sizes={l.lista.length === 1 ? "(min-width: 1024px) 760px, 94vw" : "(min-width: 900px) 260px, 80vw"} /></span>
               <span className="sv-lucrare-text"><span className="sv-concept">{c.eticheta}</span>{c.nume}</span>
             </>
           );

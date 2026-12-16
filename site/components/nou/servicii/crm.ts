@@ -2,7 +2,7 @@
 // Ce face vine din CRM-ul nostru, live pe crm.buildwithac.ro (lead-uri, „Azi”, KPI, reclame Meta, Google Calendar, modul demo)
 // și din textul serviciului de pe homepage-ul live. 2026-12-17 (Andrei): pornim de la CRM-ul nostru, personalizat pentru fiecare
 // echipă, nu de la zero; CRM-ul rămâne al nostru, dar fiecare client are baza lui de date; 2–3 săptămâni; prețul propus:
-// 400–500 € la început + 15–20 € pe lună de utilizator (pe pagină: „de la”); un clip-tutorial cu CRM-ul vine la „Cum arată”.
+// hotărât apoi: 500 € la început („de la”), 20 € pe lună de utilizator, minimum 3 utilizatori; un clip-tutorial cu CRM-ul vine la „Cum arată”.
 // Varianta B (Andrei, 2026-12-17): găzduim noi totul, o bază de date pe client, cu un cont de Admin al nostru în CRM-ul lui;
 // la plecare, clientul primește datele lui; contractul de prelucrare a datelor (GDPR).
 import type { PaginaServiciu } from "./tipuri";
@@ -13,10 +13,10 @@ export const CRM_PAGINA: PaginaServiciu = {
   grupa: "Vânzări",
   nume: "CRM",
   fraza: "CRM-ul echipei tale de vânzări: cererile, apelurile și programările, într-un singur loc. Pornim de la al nostru și îl potrivim pe felul în care vindeți voi.",
-  pret: "de la 400 €",
+  pret: "de la 500 €",
   cifre: [
-    { val: "400 €", et: "la început, de pornire" },
-    { val: "15 €", et: "pe lună, de fiecare om din echipă" },
+    { val: "500 €", et: "la început, de pornire" },
+    { val: "20 €", et: "pe lună, de om, minimum 3 oameni" },
     { val: "2–3 săptămâni", et: "până îl folosește echipa" },
     { val: "doar a ta", et: "baza de date, separată de alți clienți" },
   ],
@@ -54,10 +54,10 @@ export const CRM_PAGINA: PaginaServiciu = {
   },
   lucrari: {
     titlu: { a: "Cum arată.", b: "CRM-ul nostru, în modul demo, cu date inventate." },
-    lista: [{ nume: "Pagina Lead-uri", poza: "/portofoliu/crm.webp", eticheta: "Date demo" }],
+    lista: [{ nume: "Pagina Lead-uri", poza: "/portofoliu/crm-lead-uri.webp", eticheta: "Date demo" }],
   },
   intrebari: [
-    { q: "Cât costă?", a: "De la 400 € la început, pentru personalizare. Apoi de la 15 € pe lună pentru fiecare om din echipă care îl folosește." },
+    { q: "Cât costă?", a: "De la 500 € la început, pentru personalizare. Apoi 20 € pe lună pentru fiecare om din echipă care îl folosește, minimum 3 oameni." },
     { q: "Cât durează?", a: "2–3 săptămâni de la apel până îl folosește echipa." },
     { q: "Îl faceți de la zero?", a: "Nu. Pornim de la CRM-ul nostru, care merge deja, și îl potrivim pe felul în care vindeți voi. Așa e gata mai repede și costă mai puțin." },
     { q: "Pot să-l văd înainte?", a: "Da. Îți arătăm CRM-ul nostru pe date inventate, pe apel, înainte să plătești ceva." },
@@ -66,7 +66,6 @@ export const CRM_PAGINA: PaginaServiciu = {
     { q: "Se leagă de reclamele mele?", a: "Da, de reclamele Meta: vezi din ce reclamă vine fiecare cerere." },
   ],
   deHotarat: [
-    "Prețul exact: 400 sau 500 € la început, 15 sau 20 € pe om pe lună? Un minim lunar (de ex. 3 oameni)?",
     "Clipul-tutorial cu CRM-ul (îl face Andrei) vine la „Cum arată”.",
   ],
 };
