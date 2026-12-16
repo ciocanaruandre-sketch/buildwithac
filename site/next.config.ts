@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   // testele cu 15 ghiduri pornesc un al doilea server, cu alt dosar de build
   distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
+  // doar serverul de dev: iPhone-ul lui Andrei, din aceeași rețea Wi-Fi, deschide http://192.168.1.131:3000
+  // (altfel Next blochează scripturile și butoanele nu merg); dacă se schimbă adresa calculatorului, se schimbă aici
+  allowedDevOrigins: ["192.168.1.131"],
   // PDF-urile ghidurilor: link-uri trimise pe Instagram, nelistate și neindexate
   async headers() {
     return [
