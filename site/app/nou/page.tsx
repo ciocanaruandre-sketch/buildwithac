@@ -10,6 +10,7 @@ import { Portofoliu } from "@/components/nou/Portofoliu";
 import { CumLucram } from "@/components/nou/CumLucram";
 import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
+import { Logo } from "@/components/nou/Logo";
 import { CineSuntem } from "@/components/nou/CineSuntem";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
@@ -127,7 +128,7 @@ export default function PaginaNoua() {
           </div>
         </section>
       </main>
-      <footer className="n-subsol"><div className="n-w"><span>© 2026 buildwithac</span><span>Ciornă: site-ul nou</span></div></footer>
+      <footer className="n-subsol"><div className="n-w"><Logo mare /><span>© 2026 buildwithac</span><span>Ciornă: site-ul nou</span></div></footer>
     </div>
   );
 }

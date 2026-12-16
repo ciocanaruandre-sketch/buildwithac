@@ -44,7 +44,6 @@
   backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
 }
 .n-logo { display: flex; align-items: center; gap: 9px; font-weight: 650; letter-spacing: -.02em; margin-right: auto; }
-.n-logo img { border-radius: 7px; }
 .n-linkuri, .n-wa { display: none; }
 .n-linkuri { gap: 28px; font-size: 14.5px; }
 .n-linkuri a { opacity: .72; transition: opacity .2s; }
@@ -983,3 +982,33 @@ html:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #f6efe3; }
   .cs-grila { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
   .cs-card { margin-top: 0; padding: 36px 34px; }
 }
+
+/* ---------- logo-ul: 4 variante (`?logo=a|b|c|d`), 2026-12-17 ---------- */
+.lg { --lg: 28px; display: inline-flex; align-items: center; font-weight: 650; letter-spacing: -.02em; }
+.lg-mare { --lg: 52px; font-size: 22px; letter-spacing: -.035em; }
+.lg-v { display: none; align-items: center; gap: calc(var(--lg) * .34); }
+html:not([data-logo]) .lg-a, html[data-logo="a"] .lg-a, html[data-logo="b"] .lg-b,
+html[data-logo="c"] .lg-c, html[data-logo="d"] .lg-d { display: inline-flex; }
+.lg-masca {
+  width: var(--lg); height: var(--lg); flex: none;
+  -webkit-mask: url(/nou/logo-masca.webp) center / contain no-repeat; mask: url(/nou/logo-masca.webp) center / contain no-repeat;
+}
+.lg-a .lg-masca { background: linear-gradient(180deg, #c23a4e 0%, #9a1a30 45%, #4a0814 100%); }
+.lg-b .lg-masca { background: var(--ink); }
+.lg-c { gap: 0; font-size: 1.08em; }
+.lg-c em { font-size: 1.12em; margin: 0 .04em 0 .02em; }
+.lg-mono {
+  width: var(--lg); height: var(--lg); flex: none; display: grid; place-items: center; border-radius: calc(var(--lg) * .27);
+  background: var(--panou); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.lg-mono em { background: none; color: #fbe9ec; -webkit-background-clip: border-box; background-clip: border-box; font-size: calc(var(--lg) * .62); line-height: 1; padding: 0 .04em .08em 0; }
+.n-subsol .lg-mare { width: 100%; margin-bottom: 14px; color: var(--ink); }
+
+.lg-comutator {
+  position: fixed; z-index: 95; right: 10px; top: 76px; display: flex; align-items: center; gap: 2px; padding: 3px 3px 3px 10px;
+  border-radius: 999px; background: rgba(11, 9, 8, .86); box-shadow: 0 8px 24px rgba(11, 9, 8, .2); font: 600 11.5px/1 var(--nf-inter);
+}
+.lg-comutator span { color: rgba(255, 255, 255, .55); margin-right: 4px; }
+.lg-comutator button { border: 0; border-radius: 999px; padding: 7px 9px; background: none; color: rgba(255, 255, 255, .75); font: inherit; cursor: pointer; }
+.lg-comutator button[aria-pressed="true"] { background: #fff; color: #0b0908; }
+@media (max-width: 480px) { .lg-comutator b { display: none; } }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { lenis } from "@/components/layout/LenisProvider";
 import { DE_COMPLETAT, GRUPE } from "./date";
+import { ComutatorLogo, Logo } from "./Logo";
 
 // Bara de sus, varianta C „Foaia” (aleasă de Andrei pe 2026-12-16; A „Lista” și B „Banda” șterse):
 // pe ecran lat, „Servicii ▾” deschide un panou mare, cu propoziția și prețul fiecărui serviciu și un card „Cere analiza”;
@@ -89,11 +89,11 @@ export function Antet({ activ }: { activ?: string }) {
 
   return (
     <>
+      <ComutatorLogo />
       <header ref={cap} className={`n-nav${sus || deschis ? " sus" : ""}`}>
         <div className="n-nav-in">
-          <a className="n-logo" href="/nou">
-            <Image src="/logo.webp" alt="" width={26} height={26} preload />
-            buildwithac
+          <a className="n-logo" href="/nou" aria-label="buildwithac, prima pagină">
+            <Logo />
           </a>
           <nav className="n-linkuri" aria-label="Meniu">
             <button type="button" className="an-btn-servicii" aria-expanded={deschis === "lista"} onClick={() => comuta("lista")}>
