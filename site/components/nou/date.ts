@@ -266,16 +266,9 @@ export const CINE_SUNTEM = {
   fondator: {
     nume: "Andrei Ciocănaru",
     rol: "Fondator buildwithac",
-    citat: "Făceam site-uri încă din facultate. Acum le facem pentru firme.",
     text: [
       "Andrei a terminat Mecatronica la Politehnica din București. Încă din facultate făcea site-uri și proiecte pe cont propriu, iar după absolvire a rămas în domeniu. Așa a pornit buildwithac.",
       "Pe @buildwithac.ai arată gratuit cum folosește AI-ul în munca de zi cu zi. Aceleași unelte ajung și în proiectele pentru clienți.",
     ],
   },
-  drum: [
-    { nume: "Facultatea", text: "Mecatronica, la Politehnica din București." },
-    { nume: "Primele proiecte", text: "Site-uri și proiecte făcute încă din anii de facultate." },
-    { nume: "@buildwithac.ai", text: "Tutoriale gratuite despre AI, pe TikTok și Instagram." },
-    { nume: "buildwithac", text: "Site-uri și automatizări pentru firme mici. Aici suntem acum." },
-  ],
 } as const;
