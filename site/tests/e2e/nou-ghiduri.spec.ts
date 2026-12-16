@@ -1,39 +1,36 @@
 import { test, expect, type Page } from "@playwright/test";
 import { ghiduriFirme, peCategorii } from "../../lib/ghiduri";
 
-// Lista ghidurilor pentru firme (/nou/ghiduri, ciornă), 3 variante cu ?v= (2026-12-17).
+// Lista ghidurilor pentru firme (/nou/ghiduri, ciornă), varianta C „Filele” (aleasă de Andrei pe 2026-12-17).
 const GRUPE = peCategorii(ghiduriFirme());
-const VARIANTE = ["a", "b", "c"] as const;
 
-async function deschide(page: Page, v: string) {
-  await page.goto(`/nou/ghiduri?v=${v}`);
-  await expect(page.locator(".gl")).toHaveAttribute("data-v", v);
+async function deschide(page: Page) {
+  await page.goto("/nou/ghiduri");
+  await expect(page.locator(".gl-file")).toBeVisible();
 }
 
 test.describe("/nou/ghiduri", () => {
-  test("are ghiduri de exemplu pe care să se vadă variantele", () => {
+  test("are ghiduri de exemplu pe care să se vadă categoriile", () => {
     expect(GRUPE.length).toBeGreaterThanOrEqual(2);
   });
 
-  for (const v of VARIANTE) {
-    test(`varianta ${v}: titlul, categoriile în ordine, link-urile, fără alunecare`, async ({ page }) => {
-      await deschide(page, v);
-      await expect(page.locator("h1")).toHaveCount(1);
-      const categorii = page.locator("[data-categorie]");
-      await expect(categorii).toHaveCount(GRUPE.length);
-      for (const [i, grupa] of GRUPE.entries()) {
-        await expect(categorii.nth(i)).toHaveAttribute("data-categorie", grupa.categorie);
-        for (const g of grupa.ghiduri) {
-          await expect(categorii.nth(i).locator(`a[href="/nou/ghiduri/${g.slug}"]`)).toHaveCount(1);
-        }
+  test("titlul, categoriile în ordine, link-urile, fără alunecare", async ({ page }) => {
+    await deschide(page);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const categorii = page.locator("[data-categorie]");
+    await expect(categorii).toHaveCount(GRUPE.length);
+    for (const [i, grupa] of GRUPE.entries()) {
+      await expect(categorii.nth(i)).toHaveAttribute("data-categorie", grupa.categorie);
+      for (const g of grupa.ghiduri) {
+        await expect(categorii.nth(i).locator(`a[href="/nou/ghiduri/${g.slug}"]`)).toHaveCount(1);
       }
-      const lat = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(lat).toBeLessThanOrEqual(0);
-    });
-  }
+    }
+    const lat = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(lat).toBeLessThanOrEqual(0);
+  });
 
-  test("varianta c: fila unei categorii lasă doar ghidurile ei, „Toate” le aduce înapoi", async ({ page }) => {
-    await deschide(page, "c");
+  test("fila unei categorii lasă doar ghidurile ei, „Toate” le aduce înapoi", async ({ page }) => {
+    await deschide(page);
     const [prima, a2] = GRUPE;
     const toateLinkurile = page.locator('a[href^="/nou/ghiduri/"]');
     const total = GRUPE.reduce((n, g) => n + g.ghiduri.length, 0);
@@ -47,7 +44,7 @@ test.describe("/nou/ghiduri", () => {
   });
 
   test("ciornă: fără indexare, cu formularul la final", async ({ page }) => {
-    await deschide(page, "a");
+    await deschide(page);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.locator("#formular")).toHaveCount(1);
   });
