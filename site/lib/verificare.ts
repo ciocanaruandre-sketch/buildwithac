@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ascundeCodul, pozitiiPasi, type GhidTutorial } from "./ghiduri";
+import { ascundeCodul, pozitiiPasi, type GhidFirme, type GhidTutorial } from "./ghiduri";
+import { PAGINI_SERVICII } from "@/components/nou/servicii/pagini";
 
 export type Problema = { nivel: "eroare" | "avertisment"; mesaj: string };
 
@@ -92,6 +93,77 @@ export function verificaGhid(g: GhidTutorial, o: { dosarPublic: string; azi?: Da
   if (g.descriere.length > 160) avertisment(`descrierea are ${g.descriere.length} caractere (peste 160, se taie în Google)`);
   if (azi.getTime() - g.actualizat.getTime() > 90 * ZI)
     avertisment("actualizat acum peste 90 de zile: verifică din nou prețurile, versiunile și pașii");
+
+  return probleme;
+}
+
+/** Etichetele din care se scrie un ghid pentru firme. */
+const COMPONENTE_FIRME = ["Atentie", "Pret", "Calculator", "Pasi"];
+// hotărârea lui Andrei (2026-12-17): expresia nu apare nicăieri public
+const FIRME_MICI = /firm(e|ă|a) mic|afaceri mici|afacere mic/i;
+const SUMA = /\d[\d.,]*\s*(€|lei\b|ron\b|eur\b|euro\b)|€\s*\d/i;
+
+/** Ce se verifică automat într-un ghid pentru firme. Erorile blochează publicarea. */
+export function verificaGhidFirme(g: GhidFirme, o: { slugFirme: string[]; azi?: Date }): Problema[] {
+  const azi = o.azi ?? new Date();
+  const probleme: Problema[] = [];
+  const eroare = (mesaj: string) => probleme.push({ nivel: "eroare", mesaj });
+  const avertisment = (mesaj: string) => probleme.push({ nivel: "avertisment", mesaj });
+
+  const text = ascundeCodul(g.corp);
+  const campuri: Record<string, string> = {
+    titlu: g.titlu, titluSeo: g.titluSeo ?? "", descriere: g.descriere, raspuns: g.raspuns,
+    intrebari: g.intrebari.map((i) => `${i.q} ${i.a}`).join(" "),
+  };
+  const totText = [g.corp, ...Object.values(campuri)].join("\n");
+
+  if (g.exemplu) eroare("e marcat exemplu: true; un ghid adevărat nu are câmpul (sau are exemplu: false)");
+
+  g.corp.split("\n").forEach((rand, i) => {
+    if (SEDILA.test(rand)) eroare(`ş/ţ cu sedilă la rândul ${i + 1} al textului (după frontmatter); folosește ș/ț cu virgulă`);
+  });
+  for (const [camp, valoare] of Object.entries(campuri)) {
+    if (SEDILA.test(valoare)) eroare(`ş/ţ cu sedilă în ${camp}; folosește ș/ț cu virgulă`);
+  }
+
+  for (const m of text.matchAll(/<([A-Za-z][\w.-]*)/g)) {
+    if (!COMPONENTE_FIRME.includes(m[1])) eroare(`etichetă nepermisă <${m[1]}>; un ghid pentru firme folosește doar ${COMPONENTE_FIRME.map((c) => `<${c}>`).join(", ")}`);
+  }
+  const servicii = PAGINI_SERVICII.map((p) => p.slug);
+  for (const m of text.matchAll(/<Pret\b[^>]*?\bserviciu="([^"]*)"/g)) {
+    if (!servicii.includes(m[1])) eroare(`<Pret serviciu="${m[1]}">: serviciu necunoscut (unul din: ${servicii.join(", ")})`);
+  }
+
+  if (/^# /m.test(text)) eroare("un rând „# ” în text: titlul paginii e în frontmatter, ghidul are un singur titlu; în text folosește ##");
+  const titluri = [...text.matchAll(/^## (.+)$/gm)];
+  if (!titluri.length) eroare("niciun titlu ##: fără ele nu există cuprins");
+  for (const m of titluri) {
+    const original = g.corp.slice(m.index, m.index + m[0].length);
+    if (/[`[\]*_<]/.test(original)) eroare(`titlul „${original}” trebuie să fie text simplu (fără cod, link-uri, italic sau etichete), ca să aibă un id stabil`);
+  }
+
+  for (const s of g.inrudite) {
+    if (!o.slugFirme.includes(s)) eroare(`inrudite: nu există ghidul pentru firme „${s}”`);
+  }
+
+  for (const r of UMPLUTURA) {
+    const m = r.exec(totText);
+    if (m) eroare(`text de umplutură rămas: „${m[0]}”`);
+  }
+  const mic = FIRME_MICI.exec(totText);
+  if (mic) eroare(`„${mic[0]}…”: pe site nu scriem „firme mici” (hotărârea lui Andrei); scrie „firme”, „firma ta” sau nișa`);
+
+  if (ziCalendar(g.actualizat, true) > ziCalendar(azi, false)) eroare("data actualizat e în viitor");
+  if (g.publicat.getTime() > g.actualizat.getTime()) eroare("data publicat e după actualizat");
+
+  const linii = (totText.match(/—/g) ?? []).length;
+  if (linii) avertisment(`${linii} ${linii === 1 ? "linie lungă" : "linii lungi"} (—): semn de text făcut cu AI; reformulează cu virgulă, două puncte sau frază nouă`);
+  if (g.descriere.length > 160) avertisment(`descrierea are ${g.descriere.length} caractere (peste 160, se taie în Google)`);
+  const seo = g.titluSeo ?? g.titlu;
+  if (seo.length > 60) avertisment(`titlul pentru Google are ${seo.length} caractere (peste 60, se taie); pune un titluSeo mai scurt`);
+  if (azi.getTime() - g.actualizat.getTime() > 90 * ZI) avertisment("actualizat acum peste 90 de zile: verifică din nou prețurile și cifrele");
+  const suma = SUMA.exec(text.replace(/<Pret\b[^>]*\/>/g, ""));
+  if (suma) avertisment(`„${suma[0]}” scris de mână: verifică dacă e prețul nostru la zi (atunci folosește <Pret>) sau o cifră cu sursă`);
 
   return probleme;
 }

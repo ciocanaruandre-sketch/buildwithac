@@ -3,7 +3,7 @@
 // --productie: pentru `prebuild`; verifică doar în build-ul de producție de pe Vercel, ca ciornele de pe previzualizări să treacă
 import path from "node:path";
 import { incarcaGhiduri } from "@/lib/ghiduri";
-import { verificaGhid } from "@/lib/verificare";
+import { verificaGhid, verificaGhidFirme } from "@/lib/verificare";
 
 const argumente = process.argv.slice(2);
 if (argumente.includes("--productie") && process.env.VERCEL_ENV !== "production") {
@@ -28,7 +28,9 @@ if (!alese.length) console.log("Niciun ghid adevărat de verificat.");
 
 let cuErori = false;
 for (const g of alese) {
-  const probleme = g.tip === "tutorial" ? verificaGhid(g, { dosarPublic: path.join(process.cwd(), "public"), ciorna }) : [];
+  const probleme = g.tip === "firme"
+    ? verificaGhidFirme(g, { slugFirme: toate.filter((x) => x.tip === "firme").map((x) => x.slug) })
+    : verificaGhid(g, { dosarPublic: path.join(process.cwd(), "public"), ciorna });
   const erori = probleme.filter((p) => p.nivel === "eroare");
   const avertismente = probleme.filter((p) => p.nivel === "avertisment");
   console.log(`\n${g.slug}: ${erori.length} erori, ${avertismente.length} avertismente`);
