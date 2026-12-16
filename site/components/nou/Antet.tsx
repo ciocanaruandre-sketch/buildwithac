@@ -12,7 +12,7 @@ import { Logo } from "./Logo";
 const LINKURI = [
   { href: "/nou#cum-lucram", nume: "Cum lucrăm" },
   { href: "/nou#portofoliu", nume: "Portofoliu" },
-  { href: "/ghiduri", nume: "Ghiduri" },
+  { href: "/nou/ghiduri", nume: "Ghiduri" },
 ];
 
 const href = (slug: string) => `/nou/servicii/${slug}`;
