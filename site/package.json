@@ -26,6 +26,7 @@
     "next-mdx-remote": "^6.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "remark-gfm": "^4.0.1",
     "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"

@@ -1,0 +1,145 @@
+/* Pagina unui ghid pentru firme (/nou/ghiduri/<slug>, ciornă). Telefonul întâi. Totul sub .n-pagina. */
+
+.gp { padding-top: 96px; }
+
+/* comutatorul variantelor (doar pe ciornă) */
+.gp-comutator {
+  position: fixed; z-index: 95; right: 10px; top: 76px; display: flex; align-items: center; gap: 2px; padding: 3px 3px 3px 10px;
+  border-radius: 999px; background: rgba(11, 9, 8, .86); box-shadow: 0 8px 24px rgba(11, 9, 8, .2); font: 600 11.5px/1 var(--nf-inter);
+}
+.gp-comutator span { color: rgba(255, 255, 255, .55); margin-right: 4px; }
+.gp-comutator button { border: 0; border-radius: 999px; padding: 7px 9px; background: none; color: rgba(255, 255, 255, .75); font: inherit; cursor: pointer; }
+.gp-comutator button[aria-pressed="true"] { background: #fff; color: #0b0908; }
+
+/* capul: firimituri, categorie, titlu, autor */
+.gp-firimituri { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: var(--gri); }
+.gp-firimituri a { color: var(--mut); text-decoration: underline; text-decoration-color: rgba(11, 9, 8, .2); text-underline-offset: 3px; }
+.gp-firimituri [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+.gp-categorie { margin-top: 22px; display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--lin);
+  font-size: 11.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+.gp-cap h1 { margin-top: 14px; font: 650 clamp(32px, 8.4vw, 54px)/1.06 var(--nf-inter); letter-spacing: -.045em; max-width: 20ch; overflow-wrap: break-word; }
+.gp-autor { margin-top: 14px; font-size: 13.5px; color: var(--mut); }
+
+/* răspunsul scurt */
+.gp-raspuns { margin-top: 26px; padding: 20px 22px; border-radius: 18px; background: #fff; border: 1px solid var(--lin); border-left: 4px solid var(--acc); }
+.gp-raspuns-et { font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+.gp-raspuns p:last-child { font-size: 17px; line-height: 1.55; }
+
+/* cuprinsul */
+.gp-cuprins { margin-top: 18px; }
+.gp-cuprins ol { display: grid; gap: 2px; }
+.gp-cuprins a { display: flex; gap: 12px; padding: 9px 6px; border-radius: 10px; font-size: 15px; color: var(--ink); transition: background .2s, color .2s; }
+.gp-cuprins a:hover { background: #f3f1ec; color: var(--acc); }
+.gp-cuprins-nr { color: var(--gri); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 2px; }
+.gp-cuprins-titlu { font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); margin-bottom: 8px; }
+.gp-cuprins-pliabil { border: 1px solid var(--lin); border-radius: 16px; background: #fbfaf7; padding: 4px 12px; }
+.gp-cuprins-pliabil summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; font-weight: 600; }
+.gp-cuprins-pliabil summary::-webkit-details-marker { display: none; }
+.gp-cuprins-pliabil summary span { font-weight: 500; font-size: 13px; color: var(--gri); }
+.gp-cuprins-pliabil summary::after { content: "+"; font-size: 20px; color: var(--acc); margin-left: 12px; }
+.gp-cuprins-pliabil[open] summary::after { content: "–"; }
+.gp-cuprins-pliabil ol { padding-bottom: 10px; }
+
+/* textul ghidului */
+.gp-text { margin-top: 34px; font-size: 17px; line-height: 1.7; }
+.gp-text > * + * { margin-top: 18px; }
+.gp-text h2 { margin-top: 48px; font: 650 clamp(24px, 6vw, 32px)/1.15 var(--nf-inter); letter-spacing: -.035em; scroll-margin-top: 96px; }
+.gp-text h3 { margin-top: 30px; font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.gp-text a { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+.gp-text :where(ul, ol) { padding-left: 22px; }
+.gp-text ul { list-style: disc; }
+.gp-text ol { list-style: decimal; }
+.gp-text li + li { margin-top: 6px; }
+.gp-text strong { font-weight: 650; }
+
+.gp-tabel { overflow-x: auto; border: 1px solid var(--lin); border-radius: 14px; background: #fff; }
+.gp-tabel table { border-collapse: collapse; min-width: 100%; font-size: 14.5px; line-height: 1.45; }
+.gp-tabel :where(th, td) { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lin); min-width: 130px; }
+.gp-tabel th { background: #f6f4ef; font-weight: 650; font-size: 13px; }
+.gp-tabel tr:last-child td { border-bottom: 0; }
+
+.gp-atentie { display: grid; gap: 4px; padding: 16px 18px; border-radius: 14px; background: #fbeef0; border: 1px solid rgba(138, 20, 38, .15); font-size: 15.5px; }
+.gp-atentie b { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
+
+.gp-pasi ol { list-style: none; padding: 0; counter-reset: pas; display: grid; gap: 10px; }
+.gp-pasi li { counter-increment: pas; position: relative; padding: 14px 16px 14px 56px; border-radius: 14px; background: #fbfaf7; border: 1px solid var(--lin); }
+.gp-pasi li::before { content: counter(pas); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--acc); color: #fff; font-size: 13px; font-weight: 650; }
+.gp-pasi li + li { margin-top: 0; }
+
+.gp-calculator { margin-inline: -20px; }
+
+/* cardul serviciului */
+.gp-serviciu { display: grid; gap: 4px; padding: 20px 22px; border-radius: 18px; background: var(--panou); color: var(--cream); text-decoration: none !important; }
+.gp-serviciu-et { font-size: 11.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-des); }
+.gp-serviciu-nume { font-size: 19px; font-weight: 650; letter-spacing: -.02em; color: #fff; }
+.gp-serviciu-pret { font-size: 24px; font-weight: 650; letter-spacing: -.03em; color: #fff; }
+.gp-serviciu-fraza { font-size: 14.5px; line-height: 1.5; color: rgba(246, 239, 227, .75); }
+.gp-serviciu-l { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--acc-des); }
+.gp-serviciu:hover .n-sag { transform: translateX(3px); }
+.gp-serviciu-mic { padding: 16px 18px; }
+.gp-serviciu-mic .gp-serviciu-pret { font-size: 20px; }
+
+/* după text */
+.gp-serviciu-final { margin-top: 44px; }
+.gp-intrebari, .gp-surse, .gp-inrudite { margin-top: 48px; }
+.gp-intrebari h2, .gp-surse h2, .gp-inrudite h2 { font: 650 clamp(24px, 6vw, 30px)/1.15 var(--nf-inter); letter-spacing: -.035em; margin-bottom: 14px; }
+.gp-intrebari details { border-top: 1px solid var(--lin); }
+.gp-intrebari details:last-child { border-bottom: 1px solid var(--lin); }
+.gp-intrebari summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 2px; font-weight: 600; font-size: 16.5px; }
+.gp-intrebari summary::-webkit-details-marker { display: none; }
+.gp-intrebari summary::after { content: "+"; color: var(--acc); font-size: 20px; line-height: 1; }
+.gp-intrebari details[open] summary::after { content: "–"; }
+.gp-intrebari details p { padding: 0 2px 18px; color: var(--mut); }
+.gp-surse ol { list-style: decimal; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.gp-surse a { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+.gp-inrudite ul { display: grid; gap: 12px; }
+.gp-inrudite a { display: grid; gap: 4px; padding: 18px 20px; border-radius: 16px; background: #fbfaf7; border: 1px solid var(--lin); transition: border-color .2s, transform .25s var(--usor); }
+.gp-inrudite a:hover { border-color: rgba(138, 20, 38, .25); transform: translateY(-2px); }
+.gp-inrudit-cat { font-size: 11.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+.gp-inrudite b { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.gp-inrudite a > span:not(.gp-inrudit-cat) { font-size: 14.5px; color: var(--mut); }
+.gp-inrudite .n-sag { color: var(--acc); }
+@media (min-width: 760px) { .gp-inrudite ul { grid-template-columns: repeat(3, 1fr); } }
+
+/* A „Articolul” și coloana din C */
+.gp-coloana { max-width: 760px; }
+
+/* B „Cuprinsul lateral” */
+.gp-grila { display: grid; grid-template-columns: minmax(0, 1fr); }
+.gp-lateral { margin-top: 18px; }
+.gp-lateral .gp-cuprins { margin-top: 0; padding: 14px 14px 10px; border-radius: 16px; border: 1px solid var(--lin); background: #fbfaf7; }
+.gp-lateral-serviciu { display: none; }
+.gp-cuprins-lista a[aria-current] { background: #fff; color: var(--acc); box-shadow: inset 3px 0 0 var(--acc); }
+@media (min-width: 1000px) {
+  .gp-grila { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px;
+    grid-template-areas: "cap cap" "raspuns ." "text lateral" "dupa lateral"; }
+  .gp-grila > .gp-cap { grid-area: cap; }
+  .gp-grila > .gp-raspuns { grid-area: raspuns; max-width: 760px; }
+  .gp-grila > .gp-text { grid-area: text; max-width: 760px; }
+  .gp-grila > .gp-dupa { grid-area: dupa; max-width: 760px; }
+  .gp-lateral { grid-area: lateral; margin-top: 34px; }
+  .gp-lateral-in { position: sticky; top: 92px; display: grid; gap: 14px; }
+  .gp-lateral-serviciu { display: block; }
+  .gp-grila .sv-bara { display: none; }
+}
+
+/* C „Fișa” */
+.gp-panou { display: block; padding: 22px 18px 20px; }
+.gp-panou-in { max-width: 820px; }
+.gp-panou .gp-firimituri, .gp-panou .gp-firimituri a { color: rgba(246, 239, 227, .7); text-decoration-color: rgba(246, 239, 227, .3); }
+.gp-panou .gp-categorie { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); color: var(--acc-des); }
+.gp-panou .gp-cap h1 { color: #fff; }
+.gp-panou .gp-autor { color: rgba(246, 239, 227, .7); }
+.gp-panou .gp-raspuns { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); border-left-color: var(--acc-des); color: #fff; }
+.gp-panou .gp-raspuns-et { color: var(--acc-des); }
+.gp-cuprins-pastile { margin-top: 16px; }
+.gp-cuprins-pastile .gp-cuprins-titlu { margin-bottom: 10px; }
+.gp-cuprins-pastile ol { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 4px; }
+.gp-cuprins-pastile ol::-webkit-scrollbar { display: none; }
+.gp-cuprins-pastile li { flex: none; }
+.gp-cuprins-pastile a { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--lin); font-size: 14px; white-space: nowrap; }
+@media (min-width: 900px) {
+  .gp-panou { padding: 40px 44px 36px; }
+  .gp-cuprins-pastile ol { flex-wrap: wrap; margin: 0; padding: 0; }
+}
