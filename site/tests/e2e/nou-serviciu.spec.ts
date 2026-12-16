@@ -133,6 +133,16 @@ test.describe("celelalte pagini de serviciu", () => {
     await expect(demo()).toHaveCount(0);
   });
 
+  test("meniul de pe telefon: foaia cu toate serviciile, cel deschis marcat, se închide cu Esc", async ({ page }) => {
+    await deschide(page, "/nou/servicii/crm");
+    await page.getByRole("button", { name: "Deschide meniul" }).click();
+    const foaie = page.getByRole("dialog", { name: "Meniu" });
+    await expect(foaie.locator(".an-grupa a")).toHaveCount(6);
+    await expect(foaie.locator('a[aria-current="page"]')).toContainText("CRM");
+    await page.keyboard.press("Escape");
+    await expect(foaie).toHaveCount(0);
+  });
+
   test("un serviciu care nu există dă 404", async ({ page }) => {
     const r = await page.goto("/nou/servicii/nu-exista");
     expect(r?.status()).toBe(404);
