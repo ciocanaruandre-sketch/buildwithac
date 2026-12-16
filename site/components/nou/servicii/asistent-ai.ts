@@ -14,6 +14,7 @@ export const ASISTENT_AI: PaginaServiciu = {
     { val: "ofertă fixă", et: "prețul, în scris, după apel" },
     { val: "24/7", et: "răspunde și noaptea" },
     { val: "pe site", et: "o fereastră de chat pe pagina ta" },
+    { val: "programări", et: "le face singur, în calendarul tău" },
   ],
   primestiNota: "Tot ce intră e scris în ofertă.",
   primesti: [
@@ -42,6 +43,7 @@ export const ASISTENT_AI: PaginaServiciu = {
     link: "/nou/servicii/automatizari",
     linkText: "Vezi automatizările",
   },
+  simulare: "asistent",
   intrebari: [
     { q: "Cât costă?", a: "Îți facem o ofertă fixă după apel, cu prețul scris. Separat, costul AI-ului, pe contul tău." },
     { q: "O să creadă clienții că vorbesc cu un om?", a: "Nu. La primul mesaj spune că e asistentul virtual al firmei." },
@@ -54,6 +56,5 @@ export const ASISTENT_AI: PaginaServiciu = {
     "Asistentul pe WhatsApp nu e construit încă: rămâne pe pagină?",
     "Recepționerul la telefon e doar proiectat (planul 19): rămâne pe pagină și în nume?",
     "Termenul de construire.",
-    "„Cum arată”: nu avem încă o captură sau un demo pentru asistent.",
   ],
 };

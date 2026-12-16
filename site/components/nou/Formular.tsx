@@ -19,7 +19,8 @@ const GRESELI: Record<CampContact, string> = {
 };
 const CAMPURI = Object.keys(GRESELI) as CampContact[];
 // alese de Andrei pe 2026-12-16; „demo” ca la SimplifyWeb (ideea, nu textul), „o zi lucrătoare” ca la promisiunile de sus
-const PROMISIUNI = ["Știi prețul înainte să începem", "Demo gratuit, înainte să plătești ceva", "Te sunăm într-o zi lucrătoare"];
+const DEMO = "Demo gratuit, înainte să plătești ceva";
+const PROMISIUNI = ["Știi prețul înainte să începem", DEMO, "Te sunăm într-o zi lucrătoare"];
 
 function Sageata() {
   return (
@@ -51,7 +52,8 @@ export function Formular({ serviciu: implicit }: { serviciu?: CheieServiciu } = 
         <p className="fo-intro">
           Începem cu o analiză gratuită. Ne spui ce faci și ce te încurcă. Îți spunem dacă un site sau o automatizare are sens pentru tine, sau dacă îți ajunge ceva mai simplu.
         </p>
-        <ul className="fo-prom">{PROMISIUNI.map((p) => <li key={p}><Bifa />{p}</li>)}</ul>
+        {/* demo-ul e doar la site-uri (Andrei, 2026-12-17): dispare când e aleasă altă pastilă */}
+        <ul className="fo-prom">{PROMISIUNI.filter((p) => p !== DEMO || !serviciu || serviciu === "site").map((p) => <li key={p}><Bifa />{p}</li>)}</ul>
         <a className="fo-wa" href={DE_COMPLETAT.whatsapp}><i aria-hidden="true" />Sau scrie-ne pe WhatsApp</a>
       </div>
       <div className="fo-card">

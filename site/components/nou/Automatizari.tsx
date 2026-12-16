@@ -176,6 +176,30 @@ function ExNotificari({ f }: { f: number }) {
   );
 }
 
+/**
+ * Simularea asistentului, singură (pe pagina „Asistent AI”): pornește când ajunge pe ecran și se reia la 9 s.
+ * Aceeași conversație ca fila „Asistentul de pe site” de mai sus.
+ */
+export function SimulareAsistent() {
+  const ref = useRef<HTMLDivElement>(null);
+  const vizibil = useInView(ref, { amount: 0.4 });
+  const redus = useReducedMotion();
+  const [tura, setTura] = useState(0);
+  useEffect(() => {
+    if (!vizibil || redus) return;
+    const t = setTimeout(() => setTura((x) => x + 1), 9000);
+    return () => clearTimeout(t);
+  }, [vizibil, redus, tura]);
+  return (
+    <div className="a-panou sv-sim" ref={ref}>
+      <span className="a-sim">Simulare, date fictive</span>
+      <div className="a-ecran">
+        {(vizibil || redus) && <div key={tura} className="a-exemplu"><ExAsistent f={0.8} /></div>}
+      </div>
+    </div>
+  );
+}
+
 function ExAsistent({ f }: { f: number }) {
   const raspuns = "Un detartraj pornește de la 200 de lei. Prețul exact vi-l spune medicul la consultație. Vreți să vă programez?";
   return (

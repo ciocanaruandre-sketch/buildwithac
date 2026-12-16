@@ -115,6 +115,24 @@ test.describe("celelalte pagini de serviciu", () => {
     await expect(page.locator(".cl-buton")).toHaveCount(0);
   });
 
+  test("Asistent AI are simularea, care pornește când ajunge pe ecran", async ({ page }) => {
+    await deschide(page, "/nou/servicii/asistent-ai");
+    const sim = page.locator(".sv-sim");
+    await sim.scrollIntoViewIfNeeded();
+    await expect(sim.getByText("Simulare, date fictive")).toBeVisible();
+    await expect(sim.getByText("Cât costă un detartraj?")).toBeVisible();
+  });
+
+  test("demo-ul gratuit apare în formular doar la site", async ({ page }) => {
+    const demo = () => card(page).getByText("Demo gratuit, înainte să plătești ceva");
+    await deschide(page, "/nou/servicii/automatizari");
+    await expect(demo()).toHaveCount(0);
+    await card(page).getByRole("button", { name: "Site", exact: true }).click();
+    await expect(demo()).toHaveCount(1);
+    await deschide(page, "/nou/servicii/crm");
+    await expect(demo()).toHaveCount(0);
+  });
+
   test("un serviciu care nu există dă 404", async ({ page }) => {
     const r = await page.goto("/nou/servicii/nu-exista");
     expect(r?.status()).toBe(404);

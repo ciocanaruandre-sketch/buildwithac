@@ -25,6 +25,8 @@ export type PaginaServiciu = {
   maiSimplu?: { eticheta?: string; titlu: string; text: string; link: string; linkText?: string };
   /** cu calculatorul de pe homepage (la Automatizări, hotărât pe 2026-12-14) */
   calculator?: boolean;
+  /** o simulare animată la „Cum arată” (la asistent, în locul lucrărilor; Andrei, 2026-12-17) */
+  simulare?: "asistent";
   lucrari?: { titlu: { a: string; b: string }; lista: readonly Lucrare[] };
   intrebari: { q: string; a: string }[];
   /** ce n-a hotărât încă Andrei; apare pe ciornă într-o casetă vizibilă, ca să fie ales pe bucăți */

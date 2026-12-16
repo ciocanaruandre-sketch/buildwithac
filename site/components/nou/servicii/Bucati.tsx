@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { GRUPE } from "../date";
+import { SimulareAsistent } from "../Automatizari";
 import type { PaginaServiciu } from "./tipuri";
 
 // Bucățile unei pagini de serviciu (le așază PaginaDeServiciu).
@@ -124,6 +125,17 @@ export function Lucrari({ p }: { p: PaginaServiciu }) {
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+/** „Cum arată” cu o simulare, unde n-avem încă lucrări de arătat. */
+export function Simulare({ p }: { p: PaginaServiciu }) {
+  if (p.simulare !== "asistent") return null;
+  return (
+    <div className="sv-bucata">
+      <Titlu a="Cum arată." b="O simulare, cu o clinică și date inventate." />
+      <SimulareAsistent />
     </div>
   );
 }

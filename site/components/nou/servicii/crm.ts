@@ -63,6 +63,7 @@ export const CRM_PAGINA: PaginaServiciu = {
   deHotarat: [
     "Prețul exact: 400 sau 500 € la început, 15 sau 20 € pe om pe lună? Un minim lunar (de ex. 3 oameni)?",
     "Clipul-tutorial cu CRM-ul (îl face Andrei) vine la „Cum arată”.",
-    "Dacă clientul pleacă: primește datele lui (export)? Contractul de prelucrare a datelor (GDPR).",
+    "Conturile: baza de date și găzduirea pe numele clientului, cu noi invitați (ca la n8n)? Cine plătește costurile lor lunare?",
+    "Dacă clientul pleacă: ce se întâmplă cu CRM-ul (codul e al nostru) și cu datele lui?",
   ],
 };
