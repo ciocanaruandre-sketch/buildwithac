@@ -254,3 +254,28 @@ export const INTREBARI = [
 ] as const;
 
 export const DURATA_PAS = 4200;
+
+// „Cine suntem” (2026-12-17): fără poză deocamdată (hotărârea lui Andrei). Secțiunea vorbește ca echipa,
+// iar despre Andrei doar ce e adevărat: Mecatronica la Politehnica din București, site-uri și proiecte
+// încă din facultate, contul @buildwithac.ai. Fără oameni, ani sau cifre inventate.
+export const CINE_SUNTEM = {
+  titlu1: "Știm cum e să le faci pe toate singur.",
+  titlu2: "De aceea ne ocupăm noi de",
+  cheie: "partea tehnică.",
+  intro: "Tu te ocupi de clienți și de afacere. Noi facem site-ul și automatizările, de la prima discuție până după lansare, și vorbești direct cu cei care le construiesc.",
+  fondator: {
+    nume: "Andrei Ciocănaru",
+    rol: "Fondator buildwithac",
+    citat: "Făceam site-uri încă din facultate. Acum le facem pentru firme.",
+    text: [
+      "Andrei a terminat Mecatronica la Politehnica din București. Încă din facultate făcea site-uri și proiecte pe cont propriu, iar după absolvire a rămas în domeniu. Așa a pornit buildwithac.",
+      "Pe @buildwithac.ai arată gratuit cum folosește AI-ul în munca de zi cu zi. Aceleași unelte ajung și în proiectele pentru clienți.",
+    ],
+  },
+  drum: [
+    { nume: "Facultatea", text: "Mecatronica, la Politehnica din București." },
+    { nume: "Primele proiecte", text: "Site-uri și proiecte făcute încă din anii de facultate." },
+    { nume: "@buildwithac.ai", text: "Tutoriale gratuite despre AI, pe TikTok și Instagram." },
+    { nume: "buildwithac", text: "Site-uri și automatizări pentru firme mici. Aici suntem acum." },
+  ],
+} as const;

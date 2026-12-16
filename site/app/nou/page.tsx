@@ -10,6 +10,7 @@ import { Portofoliu } from "@/components/nou/Portofoliu";
 import { CumLucram } from "@/components/nou/CumLucram";
 import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
+import { CineSuntem } from "@/components/nou/CineSuntem";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
 // Homepage-ul nou, în lucru (stilul B3). Ascuns: fără indexare, fără link din site.
@@ -117,6 +118,8 @@ export default function PaginaNoua() {
             </div>
           </div>
         </section>
+
+        <CineSuntem />
 
         <section className="n-sectiune n-final" id="final">
           <div className="n-w">

@@ -968,3 +968,59 @@ html:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #f6efe3; }
   html:has(.n-pagina) .cookie { left: 20px; bottom: 20px; margin-left: 0; width: 400px; display: block; padding: 22px; }
   html:has(.n-pagina) .cookie-but { margin-top: 16px; }
 }
+
+/* ---------- „Cine suntem”: 3 variante (`?cine=a|b|c`), 2026-12-17 ---------- */
+.cs-sectiune { position: relative; }
+.cs-cap .n-cap { margin: 20px 0 0; }
+.cs-intro { margin-top: 18px; max-width: 52ch; font-size: 16.5px; color: var(--mut); }
+.cs-centrat { text-align: center; }
+.cs-centrat .n-cap, .cs-centrat .cs-intro { margin-inline: auto; }
+.cs-card { margin-top: 34px; background: #fbfaf7; border: 1px solid var(--lin); border-radius: 22px; padding: 26px 22px; }
+.cs-card > p:not(.n-grupa-nume, .cs-semn, .cs-nume) { font-size: 16px; color: #3a3530; }
+.cs-card > p + p { margin-top: 14px; }
+.cs-semn { margin-top: 22px !important; font: 600 40px/1 var(--nf-caveat); color: var(--acc); transform: rotate(-3deg); transform-origin: left; }
+.cs-nume { margin-top: 18px !important; padding-top: 16px; border-top: 1px solid var(--lin); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 15px; }
+.cs-nume b { font-weight: 650; letter-spacing: -.015em; }
+.cs-nume span { color: var(--mut); font-size: 14px; }
+.cs-semn + .cs-nume { border-top: 0; padding-top: 0; margin-top: 8px !important; }
+@media (min-width: 900px) {
+  .cs-grila { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .cs-a .cs-card { margin-top: 0; padding: 36px 34px; }
+}
+
+/* B: panoul vișiniu */
+.cs-panou { margin-top: 34px; display: grid; gap: 26px; background: var(--panou); color: var(--cream); border-radius: 26px; padding: 34px 24px; }
+.cs-panou blockquote { margin: 0; }
+.cs-panou blockquote p { font: 400 clamp(30px, 7.4vw, 50px)/1.08 var(--nf-serif); font-style: italic; letter-spacing: -.01em; color: #fbe9ec; }
+.cs-panou-text p { font-size: 15.5px; color: rgba(246, 239, 227, .78); }
+.cs-panou-text p + p { margin-top: 12px; }
+.cs-panou .cs-nume { border-top-color: rgba(246, 239, 227, .18); }
+.cs-panou .cs-nume b { color: var(--cream); }
+.cs-panou .cs-nume span { color: var(--acc-des); }
+@media (min-width: 900px) {
+  .cs-panou { grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: end; padding: 56px 52px; }
+}
+
+/* C: drumul */
+.cs-drum-grila { margin-top: 44px; display: grid; gap: 10px; }
+.cs-drum { position: relative; padding-left: 30px; }
+.cs-drum::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--lin), var(--lin) 70%, var(--acc)); border-radius: 2px; }
+.cs-drum li { position: relative; padding: 0 0 26px; }
+.cs-drum li:last-child { padding-bottom: 0; }
+.cs-drum i { position: absolute; left: -30px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--fb); border: 2px solid #c9c3ba; }
+.cs-drum li.acum i { border-color: var(--acc); background: var(--acc); box-shadow: 0 0 0 5px rgba(138, 20, 38, .14); }
+.cs-drum b { font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+.cs-drum li.acum b { color: var(--acc); }
+.cs-drum p { margin-top: 3px; font-size: 15px; color: var(--mut); }
+@media (min-width: 900px) {
+  .cs-drum-grila { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .cs-c .cs-card { margin-top: 0; padding: 34px 32px; }
+}
+
+.cs-comutator {
+  position: fixed; z-index: 95; right: 10px; top: 76px; display: flex; align-items: center; gap: 2px; padding: 3px 3px 3px 10px;
+  border-radius: 999px; background: rgba(11, 9, 8, .86); box-shadow: 0 8px 24px rgba(11, 9, 8, .2); font: 600 11.5px/1 var(--nf-inter);
+}
+.cs-comutator span { color: rgba(255, 255, 255, .55); margin-right: 4px; }
+.cs-comutator button { border: 0; border-radius: 999px; padding: 7px 9px; background: none; color: rgba(255, 255, 255, .75); font: inherit; cursor: pointer; }
+.cs-comutator button[aria-pressed="true"] { background: #fff; color: #0b0908; }
