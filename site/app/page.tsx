@@ -11,7 +11,7 @@ import { PereteClipuri } from "@/components/home/PereteClipuri";
 import { SectiuneEmail } from "@/components/home/SectiuneEmail";
 import { Intrebari } from "@/components/home/Intrebari";
 import { Contact } from "@/components/home/Contact";
-import { toateGhidurile } from "@/lib/ghiduri";
+import { tutoriale } from "@/lib/ghiduri";
 
 // ordinea e pentru vânzare: cine e, ce a făcut, ce oferă, formularul; ghidurile vin după (docs/superpowers/specs/2026-11-25-homepage-vanzari-design.md)
 export default function Acasa() {
@@ -24,7 +24,7 @@ export default function Acasa() {
       <Servicii />
       <Calculator />
       <Colaborare />
-      <Ghiduri numar={toateGhidurile().length} />
+      <Ghiduri numar={tutoriale().length} />
       <PereteClipuri />
       <SectiuneEmail />
       <Intrebari />

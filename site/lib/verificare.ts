@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ascundeCodul, pozitiiPasi, type Ghid } from "./ghiduri";
+import { ascundeCodul, pozitiiPasi, type GhidTutorial } from "./ghiduri";
 
 export type Problema = { nivel: "eroare" | "avertisment"; mesaj: string };
 
@@ -20,7 +20,7 @@ const ziCalendar = (d: Date, utc: boolean) =>
  * Tot ce se poate verifica automat dintr-un ghid (§12). Erorile blochează publicarea.
  * `ciorna`: înainte de previzualizare, capturile și coperta care lipsesc sunt doar avertismente.
  */
-export function verificaGhid(g: Ghid, o: { dosarPublic: string; azi?: Date; ciorna?: boolean }): Problema[] {
+export function verificaGhid(g: GhidTutorial, o: { dosarPublic: string; azi?: Date; ciorna?: boolean }): Problema[] {
   const azi = o.azi ?? new Date();
   const probleme: Problema[] = [];
   const eroare = (mesaj: string) => probleme.push({ nivel: "eroare", mesaj });

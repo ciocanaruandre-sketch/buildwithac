@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import path from "node:path";
-import { extragePasi, incarcaGhiduri, type Ghid } from "@/lib/ghiduri";
+import { doarTutoriale, extragePasi, incarcaGhiduri, type GhidTutorial } from "@/lib/ghiduri";
 import { verificaGhid, type Problema } from "@/lib/verificare";
 
 const o = { dosarPublic: path.join(__dirname, "fixtures", "verificare", "public"), azi: new Date("2026-10-25") };
@@ -17,19 +17,19 @@ Text.
 <CeVezi src="ok.webp" alt="Ce vezi" />
 </Pas>`;
 
-function ghid(corp: string, extra: Partial<Ghid> = {}): Ghid {
+function ghid(corp: string, extra: Partial<GhidTutorial> = {}): GhidTutorial {
   return {
     titlu: "Ghid de test", slug: "t", cuvant: "TEST", descriere: "Descriere scurtă.", ceGasesti: ["ceva"],
     durata: "10 min", nivel: "începător", unelte: ["Claude"], actualizat: new Date("2026-10-20"),
-    publicat: new Date("2026-10-20"), imagine: "cover.webp", pdf: false, exemplu: false,
+    publicat: new Date("2026-10-20"), imagine: "cover.webp", pdf: false, exemplu: false, tip: "tutorial",
     corp, pasi: extragePasi(corp), dosar: "t", ...extra,
   };
 }
 
 const erori = (p: Problema[]) => p.filter((x) => x.nivel === "eroare").map((x) => x.mesaj);
 const avert = (p: Problema[]) => p.filter((x) => x.nivel === "avertisment").map((x) => x.mesaj);
-const E = (corp: string, extra?: Partial<Ghid>, azi = o.azi) => erori(verificaGhid(ghid(corp, extra), { ...o, azi })).join("\n");
-const A = (corp: string, extra?: Partial<Ghid>) => avert(verificaGhid(ghid(corp, extra), o)).join("\n");
+const E = (corp: string, extra?: Partial<GhidTutorial>, azi = o.azi) => erori(verificaGhid(ghid(corp, extra), { ...o, azi })).join("\n");
+const A = (corp: string, extra?: Partial<GhidTutorial>) => avert(verificaGhid(ghid(corp, extra), o)).join("\n");
 
 describe("verificaGhid — erori", () => {
   it("ghidul de bază n-are erori și nici avertismente", () => {
@@ -110,7 +110,7 @@ describe("verificaGhid — avertismente", () => {
 });
 
 describe("ghidurile adevărate din content/ghiduri", () => {
-  for (const g of incarcaGhiduri(undefined, { productie: true })) {
+  for (const g of doarTutoriale(incarcaGhiduri(undefined, { productie: true }))) {
     it(`${g.slug} n-are erori`, () =>
       expect(erori(verificaGhid(g, { dosarPublic: path.join(process.cwd(), "public") }))).toEqual([]));
   }

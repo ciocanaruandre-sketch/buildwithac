@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import path from "node:path";
-import { ascundeCodul, extragePasi, incarcaGhiduri, numeroteazaPasii, parametriGhiduri } from "@/lib/ghiduri";
+import {
+  ascundeCodul, doarTutoriale, extragePasi, ghiduriInrudite, idTitlu, incarcaGhiduri, minuteCitit, numeroteazaPasii, parametriGhiduri, peCategorii,
+  type GhidFirme, type GhidTutorial,
+} from "@/lib/ghiduri";
 
 const fx = (n: string) => path.join(__dirname, "fixtures", n);
 const dev = { productie: false };
@@ -31,7 +34,7 @@ describe("incarcaGhiduri", () => {
   });
 
   it("extrage pașii în ordine", () => {
-    const [g] = incarcaGhiduri(fx("ghiduri"), dev);
+    const [g] = doarTutoriale(incarcaGhiduri(fx("ghiduri"), dev));
     expect(g.pasi).toEqual([
       { id: "pas-1", titlu: "Unu" },
       { id: "pas-2", titlu: "Doi" },
@@ -40,7 +43,7 @@ describe("incarcaGhiduri", () => {
   });
 
   it("demo=15 completează până la 15 cu copii, cu slug și cuvânt unice", () => {
-    const g = incarcaGhiduri(fx("ghiduri"), { productie: false, demo: 15 });
+    const g = doarTutoriale(incarcaGhiduri(fx("ghiduri"), { productie: false, demo: 15 }));
     expect(g).toHaveLength(15);
     expect(new Set(g.map((x) => x.slug)).size).toBe(15);
     expect(new Set(g.map((x) => x.cuvant)).size).toBe(15);
@@ -104,4 +107,62 @@ describe("ascundeCodul", () => {
     expect(ascuns).not.toContain("ţ");
     expect(ascuns.startsWith("a\n") && ascuns.endsWith("\nb")).toBe(true);
   });
+});
+
+describe("tipurile de ghid", () => {
+  const toate = incarcaGhiduri(fx("ghiduri-mixte"), dev);
+  const firme = toate.filter((g): g is GhidFirme => g.tip === "firme");
+
+  it("fără tip = tutorial, cu toate câmpurile de azi", () => {
+    const t = toate.find((g) => g.slug === "t")!;
+    expect(t.tip).toBe("tutorial");
+    expect((t as GhidTutorial).pasi.length).toBeGreaterThan(0);
+    expect((t as GhidTutorial).cuvant).toBe("TTT");
+  });
+
+  it("ghidul pentru firme are cuprinsul din ##, fără cele din cod, cu id-uri unice", () => {
+    const f1 = toate.find((g) => g.slug === "f1") as GhidFirme;
+    expect(f1.cuprins).toEqual([
+      { id: "cat-costa-pe-tipuri-de-site", titlu: "Cât costă, pe tipuri de site?" },
+      { id: "intrebari", titlu: "Întrebări" },
+      { id: "intrebari-2", titlu: "Întrebări" },
+    ]);
+    expect(f1.minute).toBe(3);
+    expect(f1.surse).toEqual([]);
+    expect(f1.inrudite).toEqual([]);
+  });
+
+  it("serviciu necunoscut oprește încărcarea, cu numele fișierului", () => {
+    expect(() => incarcaGhiduri(fx("ghiduri-firme-invalid"), dev)).toThrow(/x[\\/]index\.mdx[\s\S]*serviciu/);
+  });
+
+  it("ghidurile pentru firme n-au cuvânt", () => {
+    expect(firme.every((g) => !("cuvant" in g))).toBe(true);
+  });
+
+  it("doarTutoriale lasă afară ghidurile pentru firme (adresa veche nu le găsește)", () => {
+    expect(doarTutoriale(toate).map((g) => g.slug)).toEqual(["t"]);
+    expect(doarTutoriale(toate).find((g) => g.slug === "f1")).toBeUndefined();
+  });
+
+  it("ghiduriInrudite: întâi cele din inrudite, apoi aceeași categorie, fără el însuși, max 3", () => {
+    const f2 = firme.find((g) => g.slug === "f2")!;
+    const f1 = firme.find((g) => g.slug === "f1")!;
+    expect(ghiduriInrudite(f2, firme).map((g) => g.slug)).toEqual(["f1"]);
+    expect(ghiduriInrudite(f1, firme)).toEqual([]);
+    const multe = ["a", "b", "c", "d"].map((s) => ({ ...f1, slug: s }));
+    expect(ghiduriInrudite(f1, [f1, ...multe])).toHaveLength(3);
+  });
+
+  it("peCategorii: în ordinea CATEGORII, fără categorii goale", () => {
+    expect(peCategorii(firme).map((c) => c.categorie)).toEqual(["Site-uri", "Prețuri"]);
+  });
+});
+
+describe("idTitlu și minuteCitit", () => {
+  it("idTitlu", () => {
+    expect(idTitlu("Ce plătești în fiecare an")).toBe("ce-platesti-in-fiecare-an");
+    expect(idTitlu("  GEO vs. SEO: diferența!  ")).toBe("geo-vs-seo-diferenta");
+  });
+  it("minuteCitit: minimum 1", () => expect(minuteCitit("două cuvinte")).toBe(1));
 });

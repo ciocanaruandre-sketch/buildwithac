@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { SITE } from "@/lib/config";
-import { incarcaGhiduri } from "@/lib/ghiduri";
+import { doarTutoriale, incarcaGhiduri } from "@/lib/ghiduri";
 import { numePdf, tiparesteGhid } from "./pdf/tipar";
 
 const PORT = 3003;
@@ -32,7 +32,7 @@ async function main() {
   const iUrl = rest.indexOf("--url");
   const bazaData = iUrl >= 0 ? rest[iUrl + 1] : undefined;
   if (!slug) throw new Error("Lipsește slug-ul: npm run pdf -- <slug>");
-  const g = incarcaGhiduri(undefined, { productie: false }).find((x) => x.slug === slug);
+  const g = doarTutoriale(incarcaGhiduri(undefined, { productie: false })).find((x) => x.slug === slug);
   if (!g) throw new Error(`Nu există ghidul „${slug}” în content/ghiduri/.`);
 
   let server: ChildProcess | undefined;

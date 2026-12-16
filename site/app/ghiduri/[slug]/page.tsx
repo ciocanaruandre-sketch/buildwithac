@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import "@/components/ghid/ghid.css";
 import "@/components/ghid/tipar.css";
-import { faraCorp, ghidDupaSlug, numeroteazaPasii, parametriGhiduri, toateGhidurile, type Ghid } from "@/lib/ghiduri";
+import { faraCorp, numeroteazaPasii, parametriGhiduri, tutorialDupaSlug, tutoriale, type GhidTutorial } from "@/lib/ghiduri";
 import { imagineGhid } from "@/lib/imagine";
 import { formatData } from "@/lib/data";
 import { Aurora } from "@/components/layout/Aurora";
@@ -18,11 +18,11 @@ import { FinalGhid } from "@/components/ghid/FinalGhid";
 export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
-  return parametriGhiduri(toateGhidurile());
+  return parametriGhiduri(tutoriale());
 }
 
 export async function generateMetadata({ params }: PageProps<"/ghiduri/[slug]">): Promise<Metadata> {
-  const g = ghidDupaSlug((await params).slug);
+  const g = tutorialDupaSlug((await params).slug);
   if (!g) return {};
   return {
     title: `${g.titlu} · buildwithac`,
@@ -31,15 +31,15 @@ export async function generateMetadata({ params }: PageProps<"/ghiduri/[slug]">)
   };
 }
 
-const urmatorul = (g: Ghid) => {
-  const toate = toateGhidurile();
+const urmatorul = (g: GhidTutorial) => {
+  const toate = tutoriale();
   const i = toate.findIndex((x) => x.slug === g.slug);
   const u = toate[i + 1] ?? toate[0];
   return u && u.slug !== g.slug ? faraCorp(u) : undefined;
 };
 
 export default async function PaginaGhid({ params }: PageProps<"/ghiduri/[slug]">) {
-  const g = ghidDupaSlug((await params).slug);
+  const g = tutorialDupaSlug((await params).slug);
   if (!g) notFound();
 
   const componente = {

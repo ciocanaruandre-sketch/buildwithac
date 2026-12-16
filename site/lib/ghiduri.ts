@@ -2,34 +2,69 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
+import { normalizeaza } from "./cautare";
+import { PAGINI_SERVICII } from "@/components/nou/servicii/pagini";
 
-export const FrontmatterGhid = z.object({
+/** Categoriile ghidurilor pentru firme, în ordinea din listă (scara site → automatizări → CRM). */
+export const CATEGORII = ["Site-uri", "Prețuri", "Automatizări", "Asistent AI", "CRM"] as const;
+export type Categorie = (typeof CATEGORII)[number];
+
+const Baza = z.object({
   titlu: z.string(),
   slug: z.string().regex(/^[a-z0-9-]+$/),
-  cuvant: z.string().regex(/^[A-Z0-9]+$/),
   descriere: z.string(),
+  actualizat: z.coerce.date(),
+  publicat: z.coerce.date(),
+  exemplu: z.boolean().default(false),
+});
+
+/** Tutorialele AI de până pe 2026-12-17 (rămân online, dar nu mai apar în listă). */
+const FrontmatterTutorial = Baza.extend({
+  tip: z.literal("tutorial"),
+  cuvant: z.string().regex(/^[A-Z0-9]+$/),
   ceGasesti: z.array(z.string()).min(1),
   durata: z.string(),
   nivel: z.enum(["începător", "mediu", "avansat"]),
   unelte: z.array(z.string()),
-  actualizat: z.coerce.date(),
-  publicat: z.coerce.date(),
   imagine: z.string(),
   clip: z.url().optional(),
   pdf: z.boolean().default(false),
-  exemplu: z.boolean().default(false),
 });
 
+/** Ghidurile pentru firme (din 2026-12-17): răspund la ce caută un patron pe Google și duc spre un serviciu. */
+const FrontmatterFirme = Baza.extend({
+  tip: z.literal("firme"),
+  categorie: z.enum(CATEGORII),
+  serviciu: z.string(),
+  raspuns: z.string().min(1),
+  titluSeo: z.string().max(60).optional(),
+  intrebari: z.array(z.object({ q: z.string(), a: z.string() })).min(1),
+  surse: z.array(z.object({ nume: z.string(), link: z.url() })).default([]),
+  inrudite: z.array(z.string()).default([]),
+});
+
+// fără `tip` = tutorial (cele 6 ghiduri vechi nu-l au)
+export const FrontmatterGhid = z.preprocess(
+  (d) => (d && typeof d === "object" && !("tip" in d) ? { ...d, tip: "tutorial" } : d),
+  z.discriminatedUnion("tip", [FrontmatterTutorial, FrontmatterFirme]),
+);
+
 export type Pas = { id: string; titlu: string };
+export type Titlu = { id: string; titlu: string };
 /** `dosar` = dosarul cu imagini din public/ghiduri (diferă de slug doar la copiile demo). */
-export type Ghid = z.infer<typeof FrontmatterGhid> & { corp: string; pasi: Pas[]; dosar: string };
-/** Ce primesc componentele din browser: ghidul fără textul MDX. */
-export type GhidCard = Omit<Ghid, "corp">;
-export const faraCorp = (g: Ghid): GhidCard => {
-  const card: Partial<Ghid> = { ...g };
+export type GhidTutorial = z.infer<typeof FrontmatterTutorial> & { corp: string; pasi: Pas[]; dosar: string };
+export type GhidFirme = z.infer<typeof FrontmatterFirme> & { corp: string; dosar: string; cuprins: Titlu[]; minute: number };
+export type Ghid = GhidTutorial | GhidFirme;
+/** Ce primesc componentele vechi din browser: tutorialul fără textul MDX. */
+export type GhidCard = Omit<GhidTutorial, "corp">;
+export const faraCorp = (g: GhidTutorial): GhidCard => {
+  const card: Partial<GhidTutorial> = { ...g };
   delete card.corp;
   return card as GhidCard;
 };
+
+export const doarTutoriale = (ghiduri: Ghid[]): GhidTutorial[] => ghiduri.filter((g): g is GhidTutorial => g.tip === "tutorial");
+export const doarFirme = (ghiduri: Ghid[]): GhidFirme[] => ghiduri.filter((g): g is GhidFirme => g.tip === "firme");
 
 export type MediuGhiduri = { productie: boolean; demo?: number };
 
@@ -101,23 +136,33 @@ function citesteGhid(dosar: string, nume: string): Ghid {
   if (rezultat.data.slug !== nume) {
     throw new Error(`Slug-ul „${rezultat.data.slug}” nu se potrivește cu numele dosarului „${nume}”.`);
   }
+  const fm = rezultat.data;
+  if (fm.tip === "firme") {
+    if (!PAGINI_SERVICII.some((p) => p.slug === fm.serviciu)) {
+      throw new Error(`${path.join(nume, "index.mdx")}: serviciu necunoscut „${fm.serviciu}” (unul din: ${PAGINI_SERVICII.map((p) => p.slug).join(", ")})`);
+    }
+    return { ...fm, corp: content, dosar: nume, cuprins: extrageCuprins(content), minute: minuteCitit(content) };
+  }
   let pasi: Pas[];
   try {
     pasi = extragePasi(content);
   } catch (e) {
     throw new Error(`${path.join(nume, "index.mdx")}: ${(e as Error).message}`);
   }
-  return { ...rezultat.data, corp: content, pasi, dosar: nume };
+  return { ...fm, corp: content, pasi, dosar: nume };
 }
 
 function verificaUnice(ghiduri: Ghid[]) {
-  for (const camp of ["slug", "cuvant"] as const) {
+  const unic = (lista: string[], ce: string) => {
     const vazute = new Set<string>();
-    for (const g of ghiduri) {
-      if (vazute.has(g[camp])) throw new Error(`${camp === "slug" ? "Slug" : "Cuvânt"} duplicat: ${g[camp]}`);
-      vazute.add(g[camp]);
+    for (const v of lista) {
+      if (vazute.has(v)) throw new Error(`${ce} duplicat: ${v}`);
+      vazute.add(v);
     }
-  }
+  };
+  unic(ghiduri.map((g) => g.slug), "Slug");
+  // doar tutorialele au cuvânt
+  unic(doarTutoriale(ghiduri).map((g) => g.cuvant), "Cuvânt");
 }
 
 function completeazaDemo(ghiduri: Ghid[], total: number): Ghid[] {
@@ -125,7 +170,7 @@ function completeazaDemo(ghiduri: Ghid[], total: number): Ghid[] {
   for (let i = 0; rezultat.length < total && ghiduri.length > 0; i++) {
     const sursa = ghiduri[i % ghiduri.length];
     const k = Math.floor(i / ghiduri.length) + 2;
-    rezultat.push({ ...sursa, slug: `${sursa.slug}-${k}`, cuvant: `${sursa.cuvant}${k}` });
+    rezultat.push(sursa.tip === "tutorial" ? { ...sursa, slug: `${sursa.slug}-${k}`, cuvant: `${sursa.cuvant}${k}` } : { ...sursa, slug: `${sursa.slug}-${k}` });
   }
   return rezultat;
 }
@@ -143,7 +188,7 @@ export function incarcaGhiduri(dosar: string = DOSAR, mediu: MediuGhiduri = medi
 }
 
 // Cache Components cere cel puțin un parametru; „_” nu e niciun ghid, deci duce la 404
-export const parametriGhiduri = (ghiduri: Ghid[]) =>
+export const parametriGhiduri = (ghiduri: { slug: string }[]) =>
   ghiduri.length ? ghiduri.map((g) => ({ slug: g.slug })) : [{ slug: "_" }];
 
 let cache: Ghid[] | undefined;
@@ -154,10 +199,57 @@ export function toateGhidurile(): Ghid[] {
   return (cache ??= incarcaGhiduri());
 }
 
-export function ghidDupaSlug(slug: string): Ghid | undefined {
-  return toateGhidurile().find((g) => g.slug === slug);
+/** Tutorialele: tot ce folosește site-ul vechi (lista, pagina, harta site-ului, PDF-ul). */
+export const tutoriale = (): GhidTutorial[] => doarTutoriale(toateGhidurile());
+export const ghiduriFirme = (): GhidFirme[] => doarFirme(toateGhidurile());
+
+export function tutorialDupaSlug(slug: string): GhidTutorial | undefined {
+  return tutoriale().find((g) => g.slug === slug);
 }
 
-export function ghidulNou(): Ghid | undefined {
-  return toateGhidurile()[0];
+export function ghidFirmeDupaSlug(slug: string): GhidFirme | undefined {
+  return ghiduriFirme().find((g) => g.slug === slug);
+}
+
+export function ghidulNou(): GhidTutorial | undefined {
+  return tutoriale()[0];
+}
+
+/** Id-ul unui titlu: fără diacritice, litere mici, cratime între cuvinte. */
+export function idTitlu(titlu: string): string {
+  return normalizeaza(titlu).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+/** Titlurile `##` adevărate (nu cele din cod), cu id-uri unice: la repetare, -2, -3. */
+export function extrageCuprins(corp: string): Titlu[] {
+  const folosite = new Map<string, number>();
+  return [...ascundeCodul(corp).matchAll(/^## (.+)$/gm)].map((m) => {
+    const titlu = corp.slice(m.index + 3, m.index + m[0].length).trim();
+    const baza = idTitlu(titlu);
+    const n = (folosite.get(baza) ?? 0) + 1;
+    folosite.set(baza, n);
+    return { id: n === 1 ? baza : `${baza}-${n}`, titlu };
+  });
+}
+
+/** Minutele de citit, la 200 de cuvinte pe minut, fără cod; cel puțin 1. */
+export function minuteCitit(corp: string): number {
+  const cuvinte = ascundeCodul(corp).match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+  return Math.max(1, Math.ceil(cuvinte / 200));
+}
+
+/** „Citește mai departe”: întâi cele din `inrudite`, apoi din aceeași categorie; fără ghidul însuși. */
+export function ghiduriInrudite(g: GhidFirme, toate: GhidFirme[], max = 3): GhidFirme[] {
+  const alese = g.inrudite.map((s) => toate.find((x) => x.slug === s)).filter((x): x is GhidFirme => Boolean(x));
+  const dinCategorie = toate.filter((x) => x.categorie === g.categorie);
+  const rezultat: GhidFirme[] = [];
+  for (const x of [...alese, ...dinCategorie]) {
+    if (x.slug !== g.slug && !rezultat.some((r) => r.slug === x.slug)) rezultat.push(x);
+  }
+  return rezultat.slice(0, max);
+}
+
+/** Ghidurile grupate pe categorii, în ordinea CATEGORII; categoriile goale nu apar. */
+export function peCategorii(ghiduri: GhidFirme[]): { categorie: Categorie; ghiduri: GhidFirme[] }[] {
+  return CATEGORII.map((categorie) => ({ categorie, ghiduri: ghiduri.filter((g) => g.categorie === categorie) })).filter((c) => c.ghiduri.length);
 }

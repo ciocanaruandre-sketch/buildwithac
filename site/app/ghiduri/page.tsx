@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "@/components/ghiduri/ghiduri.css";
-import { faraCorp, toateGhidurile } from "@/lib/ghiduri";
+import { faraCorp, tutoriale } from "@/lib/ghiduri";
 import { Aurora } from "@/components/layout/Aurora";
 import { Colaj } from "@/components/ghiduri/Colaj";
 
@@ -13,7 +13,7 @@ export default function PaginaGhiduri() {
   return (
     <main className="toate-ghid">
       <Aurora />
-      <Colaj ghiduri={toateGhidurile().map(faraCorp)} />
+      <Colaj ghiduri={tutoriale().map(faraCorp)} />
     </main>
   );
 }

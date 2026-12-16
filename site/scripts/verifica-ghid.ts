@@ -28,7 +28,7 @@ if (!alese.length) console.log("Niciun ghid adevărat de verificat.");
 
 let cuErori = false;
 for (const g of alese) {
-  const probleme = verificaGhid(g, { dosarPublic: path.join(process.cwd(), "public"), ciorna });
+  const probleme = g.tip === "tutorial" ? verificaGhid(g, { dosarPublic: path.join(process.cwd(), "public"), ciorna }) : [];
   const erori = probleme.filter((p) => p.nivel === "eroare");
   const avertismente = probleme.filter((p) => p.nivel === "avertisment");
   console.log(`\n${g.slug}: ${erori.length} erori, ${avertismente.length} avertismente`);

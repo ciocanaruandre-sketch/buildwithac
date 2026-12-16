@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { SITE } from "../../lib/config";
-import { ghidulNou, toateGhidurile } from "../../lib/ghiduri";
+import { ghidulNou, tutoriale } from "../../lib/ghiduri";
 
 // cel mai nou ghid se schimbă la fiecare publicare: îl luăm din conținut, nu-l scriem de mână
 const NOU = ghidulNou()!;
@@ -10,7 +10,7 @@ test("fără căutare, primul card e cel mai nou, cu „ghid nou!”", async ({ 
   const primul = page.locator(".colaj .gc").first();
   await expect(primul).toContainText(NOU.titlu);
   await expect(primul.locator(".sticker")).toHaveText("ghidnou!");
-  await expect(page.locator(".colaj .gc")).toHaveCount(toateGhidurile().length);
+  await expect(page.locator(".colaj .gc")).toHaveCount(tutoriale().length);
 });
 
 test("?q=site arată ghidul din clip, marcat", async ({ page }) => {
