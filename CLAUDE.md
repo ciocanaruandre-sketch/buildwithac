@@ -110,7 +110,7 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 | Sursele pozelor din concepte | `continut/concepte/surse-poze.md` |
 | Prototipurile | `prototip/` |
 | Montajul imaginii hero | `prototip/montaj/` (`compose.py`; pașii în `docs/progres-brainstorming.md`) |
-| Logo-ul | `C:\Instagram Content Pipeline\buildwithacai\brand\logo-transparent.png` |
+| Logo-ul | site-ul nou: N4 în `site/components/nou/Logo.tsx` și `continut/brand/logo-N4.svg`; cel vechi (literele rotunde) în `C:\Instagram Content Pipeline\buildwithacai\brand\`, recolorat în vișiniu în `continut/brand/` (pentru TikTok) |
 | Planurile și specificația | `docs/superpowers/` |
 | Serviciile pentru clienți (regulile, pașii) | `servicii/` |
 | Șablonul site-urilor pentru clienți | `servicii/site-uri/sablon/` |
