@@ -169,3 +169,26 @@ describe("serviciuDinLink", () => {
     expect(serviciuDinLink("")).toBeNull();
   });
 });
+
+describe("ghidul din care vine cererea", () => {
+  const acum = new Date("2026-12-17T10:00:00Z");
+  const cerere: CerereContact = { nume: "Maria Popescu", telefon: "0721123456", serviciu: "site", descriere: "" };
+
+  it("păstrează slug-ul ghidului valid", () => {
+    const r = verificaCerere({ ...buna, ghid: "cat-costa-un-site-de-prezentare" });
+    expect("cerere" in r && r.cerere.ghid).toBe("cat-costa-un-site-de-prezentare");
+  });
+
+  it.each(["<script>", "a".repeat(81), 42, "cu spatiu", ""])("aruncă un ghid stricat (%j), cererea trece", (ghid) => {
+    const r = verificaCerere({ ...buna, ghid });
+    expect("cerere" in r).toBe(true);
+    expect("cerere" in r && r.cerere.ghid).toBeUndefined();
+  });
+
+  it("e-mailul are rândul ghidului, doar când există", () => {
+    const e = construiesteEmail({ ...cerere, ghid: "cat-costa-un-site-de-prezentare" }, acum);
+    expect(e.text).toContain("A venit din ghidul: cat-costa-un-site-de-prezentare");
+    expect(e.html).toContain("<b>A venit din ghidul:</b> cat-costa-un-site-de-prezentare");
+    expect(construiesteEmail(cerere, acum).text).not.toContain("ghidul");
+  });
+});

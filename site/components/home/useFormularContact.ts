@@ -22,7 +22,8 @@ const nimic = () => () => {};
  * `implicit`: serviciul ales din oficiu pe pagina lui (de ex. „site” pe /nou/servicii/site-de-prezentare).
  * Ascultă „contact:serviciu” (alege pastila) și „contact:calcul” (scrie cifrele calculatorului în „Descriere”).
  */
-export function useFormularContact(implicit?: CheieServiciu) {
+/** `ghid`: slug-ul ghidului pe care stă formularul (ajunge în e-mail). */
+export function useFormularContact(implicit?: CheieServiciu, ghid?: string) {
   const [ales, setServiciu] = useState<CheieServiciu | null>(null);
   // linkul unei reclame poate aduce serviciul deja ales (`?serviciu=`); un clic pe altă pastilă câștigă
   const dinLink = useSyncExternalStore(nimic, () => serviciuDinLink(location.search), () => null);
@@ -74,7 +75,7 @@ export function useFormularContact(implicit?: CheieServiciu) {
     if (seTrimite.current) return;
     // citim din câmpuri, nu din stare: pe un telefon lent omul poate scrie înainte ca pagina să fie gata
     const f = new FormData(e.currentTarget);
-    const date = { nume: f.get("nume"), telefon: f.get("telefon"), serviciu, descriere: f.get("descriere") ?? "", website: f.get("website") ?? "", utm: utmPastrat() };
+    const date = { nume: f.get("nume"), telefon: f.get("telefon"), serviciu, descriere: f.get("descriere") ?? "", website: f.get("website") ?? "", utm: utmPastrat(), ...(ghid ? { ghid } : {}) };
     const verificata = verificaCerere(date);
     if ("greseli" in verificata) return arata(verificata.greseli);
     arata([]);

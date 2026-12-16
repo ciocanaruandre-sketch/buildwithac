@@ -38,8 +38,8 @@ function Bifa() {
   );
 }
 
-export function Formular({ serviciu: implicit }: { serviciu?: CheieServiciu } = {}) {
-  const { serviciu, alege, greseli, curata, stare, hidratat, leaga, mesajOk, trimite: trimiteCerere, campAria } = useFormularContact(implicit);
+export function Formular({ serviciu: implicit, ghid }: { serviciu?: CheieServiciu; ghid?: string } = {}) {
+  const { serviciu, alege, greseli, curata, stare, hidratat, leaga, mesajOk, trimite: trimiteCerere, campAria } = useFormularContact(implicit, ghid);
   const trimite = (e: FormEvent<HTMLFormElement>) => trimiteCerere(e, CAMPURI);
   const aria = (c: CampContact) => campAria(c, "nou");
   const greseala = (c: CampContact) =>
