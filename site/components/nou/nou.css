@@ -983,12 +983,13 @@ html:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #f6efe3; }
   .cs-card { margin-top: 0; padding: 36px 34px; }
 }
 
-/* ---------- logo-ul: variantele (`?logo=a|e|f|g|h`), 2026-12-17 ---------- */
+/* ---------- logo-ul: variantele (`?logo=a|h|i|j|k|l|m|n`), 2026-12-17 ---------- */
 .lg { --lg: 28px; display: inline-flex; align-items: center; font-weight: 650; letter-spacing: -.02em; }
 .lg-mare { --lg: 64px; font-size: 22px; letter-spacing: -.035em; }
 .lg-v { display: none; align-items: center; gap: calc(var(--lg) * .34); }
-html:not([data-logo]) .lg-a, html[data-logo="a"] .lg-a, html[data-logo="e"] .lg-e, html[data-logo="f"] .lg-f,
-html[data-logo="g"] .lg-g, html[data-logo="h"] .lg-h { display: inline-flex; }
+html:not([data-logo]) .lg-a, html[data-logo="a"] .lg-a, html[data-logo="h"] .lg-h, html[data-logo="i"] .lg-i,
+html[data-logo="j"] .lg-j, html[data-logo="k"] .lg-k, html[data-logo="l"] .lg-l, html[data-logo="m"] .lg-m,
+html[data-logo="n"] .lg-n { display: inline-flex; }
 .lg-masca {
   width: var(--lg); height: var(--lg); flex: none;
   -webkit-mask: url(/nou/logo-masca.webp) center / contain no-repeat; mask: url(/nou/logo-masca.webp) center / contain no-repeat;
