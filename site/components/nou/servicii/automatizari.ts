@@ -2,6 +2,9 @@
 // din servicii/automatizari/README.md și din răspunsurile lui Andrei pe 2026-12-16 (în cei 100 €/lună intră construirea și
 // mentenanța; dacă pleacă, automatizările rămân în contul lui). 2026-12-17: fără demo; în locul lui, clipuri editate cu
 // automatizările testate de noi (le face Andrei). Textele se reiau la final.
+// 2026-12-16 (Andrei): 100 €/lună include o automatizare; fiecare în plus din modelele noastre +50 €/lună; cele de la zero, prețul
+// după o analiză. Prima lună se plătește ca avans; la OK semnăm contractul pe 3 luni (prima lună deja plătită), numărate din
+// prima zi în producție. Gata în 1–2 săptămâni de la apelul cu contul n8n.
 import type { PaginaServiciu } from "./tipuri";
 
 export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
@@ -12,8 +15,8 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
   fraza: "Răspunsurile, programările și reamintirile pleacă singure, și seara, și în weekend. Le construim și le ținem în funcțiune.",
   pret: "de la 100 € / lună",
   cifre: [
-    { val: "100 €", et: "pe lună, de pornire" },
-    { val: "3 luni", et: "perioada minimă" },
+    { val: "100 €", et: "pe lună, o automatizare inclusă" },
+    { val: "3 luni", et: "minimum, din prima zi în care merge" },
     { val: "~20 €", et: "pe lună, contul n8n, plătit direct de tine" },
     { val: "ale tale", et: "automatizările, și dacă pleci" },
   ],
@@ -30,14 +33,15 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
   nuIntra: [
     "Contul n8n: aprox. 20 € pe lună, plătit direct de tine",
     "Costurile serviciilor din flux (SMS, WhatsApp Business, AI), pe conturile tale",
-    "Automatizări noi față de oferta semnată: cresc prețul lunar",
+    "Fiecare automatizare în plus, din cele pe care le avem deja: +50 € pe lună",
+    "O automatizare făcută de la zero pentru situația ta: prețul după o analiză",
   ],
   pasi: [
     { nume: "Apelul", termen: "gratuit", text: "Ne spui unde pierzi timp și unde pierzi clienți. Noi întrebăm, tu nu pregătești nimic." },
-    { nume: "Propunerea", termen: "în scris", text: "Ce face fiecare automatizare, cu ce aplicații se leagă și ce costuri externe are." },
+    { nume: "Propunerea și avansul", termen: "în scris", text: "Ce face fiecare automatizare, cu ce aplicații se leagă și ce costuri externe are. Prima lună o plătești ca avans." },
     { nume: "Contul n8n", termen: "pe apel, împreună", text: "Îl faci pe numele tău, iar noi te ghidăm. Apoi conectăm aplicațiile." },
-    { nume: "Construim și testăm", termen: "pe date de probă", text: "Nimic nu ajunge la clienții tăi până nu merge cap-coadă." },
-    { nume: "Pornim și rămânem", termen: "minimum 3 luni", text: "Primești instrucțiunile. Cât merge abonamentul, reparăm și ajustăm." },
+    { nume: "Construim și testăm", termen: "1–2 săptămâni", text: "Pe date de probă. Nimic nu ajunge la clienții tăi până nu merge cap-coadă." },
+    { nume: "Pornim și rămânem", termen: "contract pe 3 luni", text: "Când îți dai OK-ul, semnăm contractul, cu prima lună deja plătită. Lunile se numără din prima zi în care merge. Cât merge abonamentul, reparăm și ajustăm." },
   ],
   maiSimplu: {
     titlu: "Vrei doar un mesaj automat pe WhatsApp?",
@@ -54,7 +58,9 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
     ],
   },
   intrebari: [
-    { q: "Cât costă?", a: "De la 100 € pe lună, minimum 3 luni. Separat, contul n8n: aprox. 20 € pe lună, plătit direct de tine." },
+    { q: "Cât costă?", a: "100 € pe lună, cu o automatizare inclusă. Fiecare în plus, din cele pe care le avem deja: +50 € pe lună. Una făcută de la zero pentru situația ta: prețul îl stabilim după o analiză. Separat, contul n8n: aprox. 20 € pe lună, plătit direct de tine." },
+    { q: "Cum plătesc?", a: "Prima lună o plătești ca avans, înainte să construim. Când automatizarea merge și îți dai OK-ul, semnăm contractul pe 3 luni, cu prima lună deja plătită. Cele 3 luni se numără din prima zi în care merge pe bune, nu din ziua plății." },
+    { q: "În cât timp pornesc?", a: "În 1–2 săptămâni de la apelul în care facem împreună contul n8n." },
     { q: "De ce lunar, nu o singură dată?", a: "Automatizările se strică singure: o conectare expiră, o aplicație își schimbă regulile. În prețul lunar intră și construirea, și reparațiile." },
     { q: "Ce e n8n?", a: "Programul în care rulează automatizările. Leagă aplicațiile tale (formularul, calendarul, WhatsApp, e-mailul) și face pașii în locul tău." },
     { q: "Ce se întâmplă după cele 3 luni?", a: "Continui lună de lună sau te oprești. Dacă te oprești, automatizările rămân în contul tău, iar alertele de erori vin la tine." },
@@ -62,8 +68,6 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
   ],
   deHotarat: [
     "Clipurile editate cu automatizările testate (le face Andrei) vin la „Cum arată”, în locul capturilor.",
-    "Formularul promite „Demo gratuit, înainte să plătești ceva”, dar la automatizări nu avem demo: schimbăm promisiunea pe pagina asta?",
-    "Termenul de construire (în câte zile pornesc automatizările).",
-    "Cât crește prețul lunar pentru fiecare automatizare în plus (sau pachete).",
+    "Dacă după teste clientul nu-și dă OK-ul, ce se întâmplă cu avansul (îl returnăm, tot sau o parte)?",
   ],
 };

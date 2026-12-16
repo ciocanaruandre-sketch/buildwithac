@@ -1,4 +1,5 @@
-// Pagina „Asistent AI și recepționer”. Prețul e „ofertă fixă” (docs/2026-12-14-simplifyweb-oferta-si-demo.md, „Hotărât”).
+// Pagina „Asistent AI și recepționer”. Prețul (Andrei, 2026-12-16): construirea de la 400 € + de la 30 €/lună; gata în 1–2 săptămâni.
+// WhatsApp-ul și recepționerul vocal rămân pe pagină și în nume, ca acum (Andrei, 2026-12-16).
 // Ce face și ce nu face vine din servicii/automatizari/modele/asistent-site/README.md (făcut și testat).
 // Asistentul pe WhatsApp și recepționerul vocal (planul 19, ramura receptioner-vocal) nu sunt construite: stau la „de hotărât”.
 import type { PaginaServiciu } from "./tipuri";
@@ -9,12 +10,12 @@ export const ASISTENT_AI: PaginaServiciu = {
   grupa: "Automatizări și AI",
   nume: "Asistent AI și recepționer",
   fraza: "Răspunde clienților tăi pe site, la orice oră, din datele firmei tale. Face programări. Ce nu știe, îți trimite ție.",
-  pret: "ofertă fixă",
+  pret: "de la 400 €",
   cifre: [
-    { val: "ofertă fixă", et: "prețul, în scris, după apel" },
+    { val: "400 €", et: "construirea, de pornire" },
+    { val: "30 €", et: "pe lună, ajustări și verificări" },
+    { val: "1–2 săptămâni", et: "de la apel până pornește" },
     { val: "24/7", et: "răspunde și noaptea" },
-    { val: "pe site", et: "o fereastră de chat pe pagina ta" },
-    { val: "programări", et: "le face singur, în calendarul tău" },
   ],
   primestiNota: "Tot ce intră e scris în ofertă.",
   primesti: [
@@ -45,16 +46,14 @@ export const ASISTENT_AI: PaginaServiciu = {
   },
   simulare: "asistent",
   intrebari: [
-    { q: "Cât costă?", a: "Îți facem o ofertă fixă după apel, cu prețul scris. Separat, costul AI-ului, pe contul tău." },
+    { q: "Cât costă?", a: "De la 400\u00a0€ construirea, apoi de la 30\u00a0€ pe lună pentru ajustări și verificarea conversațiilor. Prețul exact e în oferta scrisă. Separat, costul AI-ului, pe contul tău." },
+    { q: "În cât timp e gata?", a: "În 1–2 săptămâni de la apel: strângem datele firmei, îl testăm pe conversații de probă, apoi pornește pe site." },
     { q: "O să creadă clienții că vorbesc cu un om?", a: "Nu. La primul mesaj spune că e asistentul virtual al firmei." },
     { q: "Ce face când nu știe răspunsul?", a: "Nu inventează. Ia numele și contactul omului și îți trimite întrebarea pe e-mail." },
     { q: "Poate face programări?", a: "Da, în Google Calendar, la orele libere ale oamenilor tăi. Nu mută și nu anulează programări." },
     { q: "Pe ce AI merge?", a: "Pe Claude, de la Anthropic, cu cheia firmei tale." },
   ],
   deHotarat: [
-    "Prețul: o sumă fixă, un abonament lunar sau amândouă?",
-    "Asistentul pe WhatsApp nu e construit încă: rămâne pe pagină?",
-    "Recepționerul la telefon e doar proiectat (planul 19): rămâne pe pagină și în nume?",
-    "Termenul de construire.",
+    "Ce intră exact în cei 30 € pe lună și dacă au o perioadă minimă (la automatizări: 3 luni).",
   ],
 };

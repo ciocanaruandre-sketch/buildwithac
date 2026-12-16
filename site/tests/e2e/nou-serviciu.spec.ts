@@ -86,7 +86,7 @@ const CELELALTE = [
   { slug: "landing-page", nume: "Landing page", pret: "de la 300 €", pastila: "Site", deHotarat: false },
   { slug: "mentenanta", nume: "Mentenanță", pret: "de la 40 € / lună", pastila: "Site", deHotarat: false },
   { slug: "automatizari", nume: "Automatizări", pret: "de la 100 € / lună", pastila: "Automatizări", deHotarat: true },
-  { slug: "asistent-ai", nume: "Asistent AI și recepționer", pret: "ofertă fixă", pastila: "Automatizări", deHotarat: true },
+  { slug: "asistent-ai", nume: "Asistent AI și recepționer", pret: "de la 400 €", pastila: "Automatizări", deHotarat: true },
   { slug: "crm", nume: "CRM", pret: "de la 500 €", pastila: "CRM", deHotarat: true },
 ] as const;
 
