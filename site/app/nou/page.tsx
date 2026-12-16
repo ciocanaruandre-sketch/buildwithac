@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/components/nou/nou.css";
 import { Antet } from "@/components/nou/Antet";
+import { ComutatorCookie } from "@/components/nou/ComutatorCookie";
 import { Fereastra } from "@/components/nou/Fereastra";
 import { CePrimesti } from "@/components/nou/CePrimesti";
 import { Automatizari } from "@/components/nou/Automatizari";
@@ -44,6 +45,7 @@ function Bifa() {
 export default function PaginaNoua() {
   return (
     <div className="n-pagina">
+      <ComutatorCookie />
       <Antet />
       <main>
         <section className="n-erou">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "@/components/nou/nou.css";
 import { Antet } from "@/components/nou/Antet";
+import { ComutatorCookie } from "@/components/nou/ComutatorCookie";
 import { Formular } from "@/components/nou/Formular";
 import { PAGINI_SERVICII } from "@/components/nou/servicii/pagini";
 import { PaginaDeServiciu } from "@/components/nou/servicii/PaginaDeServiciu";
@@ -26,6 +27,7 @@ export default async function PaginaServiciuRuta({ params }: { params: Promise<{
   if (!p) notFound();
   return (
     <div className="n-pagina">
+      <ComutatorCookie />
       <Antet activ={p.slug} />
       <main>
         <PaginaDeServiciu p={p} />

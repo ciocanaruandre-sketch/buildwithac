@@ -947,3 +947,70 @@ details[open] .sv-plus::after { transform: rotate(0); }
 @keyframes an-umbra { from { opacity: 0; } to { opacity: 1; } }
 @keyframes an-foaie { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .an-lista, .an-foaie, .an-umbra { animation: none; } }
+
+/* ---------- bannerul de cookie-uri pe paginile noi: 3 variante (`?cookie=a|b|c`), 2026-12-16 ----------
+   Bannerul vine din layout (cadru.css, întunecat); aici îl aducem în stilul B3. Doar pe paginile cu .n-pagina.
+   „Refuz” și „Accept” rămân egale ca greutate (regula: refuzul la fel de ușor ca acceptul). */
+html[data-cookie]:has(.n-pagina) .cookie {
+  color: var(--ink, #0b0908); font-family: var(--nf-inter);
+  -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid rgba(11, 9, 8, .08);
+}
+html[data-cookie]:has(.n-pagina) .cookie::before { content: none; }
+html[data-cookie]:has(.n-pagina) .cookie h2 { font-family: var(--nf-inter); font-size: 15.5px; font-weight: 650; letter-spacing: -.02em; }
+html[data-cookie]:has(.n-pagina) .cookie p { color: #69645d; font-size: 14px; }
+html[data-cookie]:has(.n-pagina) .cookie-but button {
+  font-weight: 600; color: #0b0908; border: 1px solid rgba(11, 9, 8, .16); background: #fff;
+}
+html[data-cookie]:has(.n-pagina) .cookie-but button:hover { background: #f1efea; border-color: rgba(11, 9, 8, .3); }
+html[data-cookie]:has(.n-pagina) .cookie a:focus-visible,
+html[data-cookie]:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #8a1426; }
+
+/* A „Cardul”: alb, în colțul din stânga jos */
+html[data-cookie="a"]:has(.n-pagina) .cookie { background: #faf9f6; box-shadow: 0 20px 50px rgba(11, 9, 8, .16); }
+@media (min-width: 900px) {
+  html[data-cookie="a"]:has(.n-pagina) .cookie {
+    left: 20px; bottom: 20px; margin-left: 0; width: 380px; display: block; padding: 20px;
+  }
+  html[data-cookie="a"]:has(.n-pagina) .cookie-but { margin-top: 14px; }
+}
+
+/* B „Bara”: sticlă ca bara de sus, pe toată lățimea, cât mai joasă */
+html[data-cookie="b"]:has(.n-pagina) .cookie {
+  background: rgba(250, 249, 246, .78); box-shadow: 0 8px 30px rgba(11, 9, 8, .1); border-radius: 18px; padding: 14px 14px 12px;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+}
+html[data-cookie="b"]:has(.n-pagina) .cookie h2 { display: none; }
+html[data-cookie="b"]:has(.n-pagina) .cookie p { font-size: 13.5px; }
+html[data-cookie="b"]:has(.n-pagina) .cookie-but { margin-top: 10px; }
+html[data-cookie="b"]:has(.n-pagina) .cookie-but button { padding: 9px 10px; font-size: 14px; }
+@media (min-width: 900px) {
+  html[data-cookie="b"]:has(.n-pagina) .cookie {
+    left: 50%; width: min(1180px, 100% - 20px); margin-left: 0; transform: translateX(-50%); bottom: 12px;
+    grid-template-columns: 1fr auto; padding: 10px 10px 10px 22px; border-radius: 16px; animation: none;
+  }
+  html[data-cookie="b"]:has(.n-pagina) .cookie-but button { flex: none; width: 110px; }
+}
+
+/* C „Vișiniu”: panoul vișiniu al site-ului, cu text crem */
+html[data-cookie="c"]:has(.n-pagina) .cookie {
+  background: radial-gradient(120% 90% at 85% 0%, #a8283d 0%, #6a0f1e 45%, #2a0510 100%);
+  color: #f6efe3; border-color: rgba(246, 239, 227, .12); box-shadow: 0 24px 60px rgba(42, 5, 16, .35);
+}
+html[data-cookie="c"]:has(.n-pagina) .cookie p { color: rgba(246, 239, 227, .78); }
+html[data-cookie="c"]:has(.n-pagina) .cookie-but button { color: #f6efe3; background: transparent; border-color: rgba(246, 239, 227, .4); }
+html[data-cookie="c"]:has(.n-pagina) .cookie-but button:hover { background: rgba(246, 239, 227, .1); border-color: #f6efe3; }
+html[data-cookie="c"]:has(.n-pagina) .cookie a:focus-visible,
+html[data-cookie="c"]:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #f6efe3; }
+@media (min-width: 900px) {
+  html[data-cookie="c"]:has(.n-pagina) .cookie { left: 20px; bottom: 20px; margin-left: 0; width: 400px; display: block; padding: 22px; }
+  html[data-cookie="c"]:has(.n-pagina) .cookie-but { margin-top: 16px; }
+}
+
+/* comutatorul variantelor, doar cât alegem (sus, sub bară, ca să nu stea peste banner) */
+.ck-comutator {
+  position: fixed; z-index: 95; right: 10px; top: 76px; display: flex; align-items: center; gap: 2px; padding: 3px 3px 3px 10px;
+  border-radius: 999px; background: rgba(11, 9, 8, .86); box-shadow: 0 8px 24px rgba(11, 9, 8, .2); font: 600 11.5px/1 var(--nf-inter);
+}
+.ck-comutator span { color: rgba(255, 255, 255, .55); margin-right: 4px; }
+.ck-comutator button { border: 0; border-radius: 999px; padding: 7px 10px; background: none; color: rgba(255, 255, 255, .75); font: inherit; cursor: pointer; }
+.ck-comutator button[aria-pressed="true"] { background: #fff; color: #0b0908; }
