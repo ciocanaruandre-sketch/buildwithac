@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { lenis } from "@/components/layout/LenisProvider";
 import { DE_COMPLETAT, GRUPE } from "./date";
@@ -24,6 +24,13 @@ const LINKURI = [
 ];
 
 const href = (slug: string) => `/nou/servicii/${slug}`;
+
+/** Varianta din adresă (`?meniu=`); pe server și fără parametru, A. */
+function dinAdresa(): Varianta {
+  const m = new URLSearchParams(location.search).get("meniu");
+  return m === "b" || m === "c" ? m : "a";
+}
+const faraAbonare = () => () => {};
 
 function Sageata({ jos }: { jos?: boolean }) {
   return (
@@ -67,7 +74,9 @@ function ListaServicii({ activ, lung, inchide }: { activ?: string; lung?: boolea
 
 export function Antet({ activ }: { activ?: string }) {
   const [sus, setSus] = useState(false);
-  const [v, setV] = useState<Varianta>("a");
+  const [ales, setAles] = useState<Varianta | null>(null);
+  const initial = useSyncExternalStore(faraAbonare, dinAdresa, () => "a" as const);
+  const v = ales ?? initial;
   /** „lista”: lista „Servicii” de pe ecran lat (A, C); „panou”: meniul de pe telefon */
   const [deschis, setDeschis] = useState<null | "lista" | "panou">(null);
   const cap = useRef<HTMLElement>(null);
@@ -78,11 +87,6 @@ export function Antet({ activ }: { activ?: string }) {
     f();
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
-  }, []);
-
-  useEffect(() => {
-    const m = new URLSearchParams(location.search).get("meniu");
-    if (m === "a" || m === "b" || m === "c") setV(m);
   }, []);
 
   // B: serviciul deschis apare în bandă, chiar dacă pe telefon e la dreapta (fără să miște pagina pe verticală)
@@ -113,7 +117,7 @@ export function Antet({ activ }: { activ?: string }) {
   }, [deschis]);
 
   const alege = (id: Varianta) => {
-    setV(id);
+    setAles(id);
     setDeschis(null);
     const u = new URL(location.href);
     u.searchParams.set("meniu", id);
