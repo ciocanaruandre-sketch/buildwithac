@@ -1,4 +1,4 @@
-# Note: Cât costă un site de prezentare în 2026
+# Note: Cât costă un site de prezentare în 2027
 
 Ramura: `ghid/cat-costa-un-site-de-prezentare` (din `site-nou`). Serviciul: `site-de-prezentare`. Categoria: Prețuri.
 
