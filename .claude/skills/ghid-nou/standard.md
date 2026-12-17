@@ -17,7 +17,7 @@ Pagina pune singură: firimiturile, categoria, titlul, „De echipa buildwithac 
 ```yaml
 ---
 tip: firme
-titlu: "Cât costă un site de prezentare în 2026"       # fraza căutată pe Google, cu cuvintele omului; anul doar la prețuri
+titlu: "Cât costă un site de prezentare în 2026"       # fraza căutată pe Google, cu cuvintele omului; anul doar la prețuri (din decembrie, anul care vine)
 slug: cat-costa-un-site-de-prezentare                   # = numele dosarului; cuvintele căutate, fără dată, fără diacritice
 titluSeo: "Cât costă un site de prezentare (2026)"     # doar dacă titlul are peste 60 de caractere
 descriere: "Prețurile reale, ce intră în ele și ce mai plătești în fiecare an."   # sub 160 de caractere; apare în Google și în listă
