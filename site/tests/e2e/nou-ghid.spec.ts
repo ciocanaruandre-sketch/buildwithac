@@ -3,7 +3,7 @@ import { ghidFirmeDupaSlug } from "../../lib/ghiduri";
 import { PAGINI_SERVICII } from "../../components/nou/servicii/pagini";
 
 // Pagina unui ghid pentru firme (/nou/ghiduri/<slug>, ciornă), varianta B „Cuprinsul lateral” (aleasă de Andrei pe 2026-12-17).
-const G = ghidFirmeDupaSlug("exemplu-firme-pret")!;
+const G = ghidFirmeDupaSlug("cat-costa-un-site-de-prezentare")!;
 const PRET = PAGINI_SERVICII.find((p) => p.slug === G.serviciu)!.pret;
 
 async function deschide(page: Page) {
