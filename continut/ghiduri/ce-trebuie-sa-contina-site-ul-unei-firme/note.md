@@ -17,5 +17,7 @@ Ramura: `ghid/ce-trebuie-sa-contina-site-ul-unei-firme` (din `site-nou`). Servic
 
 - **Google Analytics, „Rapoarte → În timp real”**, verificat: https://support.google.com/analytics/answer/9271392?hl=ro
 
+- **Legea 365/2002, art. 2 alin. (2) lit. a)**: nu intră serviciile care cer prezența fizică a furnizorului și a destinatarului → un salon sau o clinică care lucrează doar pe loc probabil nu intră. Ghidul: datele firmei „pune-le totuși”; TVA-ul la prețuri doar pentru cine vinde prin site. Andrei (2026-12-17): la clinici și frizerii nu vede TVA la prețuri, avea dreptate. HG 947/2000 (prețul final către consumatori) NEVERIFICAT.
+
 ## De spus lui Andrei
 - Art. 5 lit. h: la tarife, legea cere precizarea scutirii/includerii TVA. Andrei a hotărât să nu scriem nimic despre TVA pe site → HOTĂRÂT 2026-12-17: un rând în subsolul nou (bucata 4); în ghiduri, nimic despre TVA-ul nostru.
