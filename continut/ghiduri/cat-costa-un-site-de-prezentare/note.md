@@ -30,10 +30,13 @@ Ramura: `ghid/cat-costa-un-site-de-prezentare` (din `site-nou`). Serviciul: `sit
 - Brig, București: site de prezentare WordPress 3.500–7.500 RON. https://brig.ro/web-design/bucuresti
 - Website Planet (RO, actualizat 2026-02-23): constructor plătit de la ~30 RON/lună; designer peste ~4.395 RON. https://www.websiteplanet.com/ro/blog/cat-costa-sa-construiesti-un-site/
 
-## Întrebări pentru Andrei
-- „de la 450 €” include TVA? (ești plătitor de TVA?)
-- Se poate plăti în rate / avans + rest?
-- Numim alte firme în ghid (cu prețurile lor publice) sau doar intervale, cu sursele la final?
+## Răspunsurile lui Andrei (2026-12-17)
+- Nu e plătitor de TVA: prețul din ofertă e final.
+- Fără rate. Plata (50% avans, 50% la predare) scrie doar în oferta scrisă, nu pe site.
+- Fără nume de alte firme în ghid: doar intervale, marcate ca estimări. În `surse`, doar RoTLD, Google și Website Planet.
+- Website Planet, verificat: constructorii plătiți 13,18–659,25 RON pe lună.
+- RoTLD nu spune public după câte zile e șters un domeniu neplătit; regula 17: un domeniu șters devine imediat liber.
+- Google Workspace Starter: 6,80 € pe lună de persoană, fără TVA, cu angajament de un an.
 
 ## La mutarea finală
 - Link-ul `/nou/servicii/landing-page` din text devine `/servicii/landing-page`.
