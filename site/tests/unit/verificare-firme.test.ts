@@ -44,6 +44,13 @@ describe("verificaGhidFirme — erori", () => {
   it("inrudite cu un slug necunoscut", () => expect(E(BAZA, { inrudite: ["nu-e"] })).toMatch(/nu-e/));
   it("text de umplutură", () => expect(E(BAZA + "\nTODO")).toMatch(/umplutur/));
   it.each(["pentru firme mici", "o Firmă mică", "afaceri mici"])("„%s” în corp", (t) => expect(E(BAZA + "\n" + t)).toMatch(/firme mici/));
+  it.each(["firmele mici", "Firmelor mici", "afacerile mici", "afacerilor mici", "micile firme", "firme mai mici"])("„%s” în corp (formele cu articol)", (t) =>
+    expect(E(BAZA + "\n" + t)).toMatch(/firme mici/));
+  it("„mici” în alt sens nu e prins", () => expect(E(BAZA + "\nPrețuri mici pentru firme.")).not.toMatch(/firme mici/));
+  it("un paragraf urmat de --- devine titlu fără să fie în cuprins", () => expect(E(BAZA + "\nUn paragraf\n---\n")).toMatch(/---/));
+  it("un paragraf urmat de === la fel", () => expect(E(BAZA + "\nUn paragraf\n===\n")).toMatch(/===|---/));
+  it("--- după un rând gol e doar o linie despărțitoare", () => expect(E(BAZA + "\nUn paragraf\n\n---\n")).not.toMatch(/---/));
+  it("un ## mutat cu spații spre dreapta", () => expect(E(BAZA + "\n  ## Ascuns\n\ntext")).toMatch(/spații/));
   it("„firme mici” în descriere", () => expect(E(BAZA, { descriere: "Site-uri pentru firme mici." })).toMatch(/firme mici/));
   it("actualizat în viitor", () => expect(E(BAZA, { actualizat: new Date("2026-12-20"), publicat: new Date("2026-12-01") })).toMatch(/viitor/));
   it("publicat după actualizat", () => expect(E(BAZA, { publicat: new Date("2026-12-12") })).toMatch(/publicat/));

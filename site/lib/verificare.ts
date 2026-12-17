@@ -100,7 +100,7 @@ export function verificaGhid(g: GhidTutorial, o: { dosarPublic: string; azi?: Da
 /** Etichetele din care se scrie un ghid pentru firme. */
 const COMPONENTE_FIRME = ["Atentie", "Pret", "Calculator", "Pasi"];
 // hotărârea lui Andrei (2026-12-17): expresia nu apare nicăieri public
-const FIRME_MICI = /firm(e|ă|a) mic|afaceri mici|afacere mic/i;
+const FIRME_MICI = /\bfirm\p{L}*\s+(mai\s+)?mic\p{L}*|\bafacer\p{L}*\s+(mai\s+)?mic\p{L}*|\bmic(i|ile|ilor)\s+(firm|afacer)\p{L}*/iu;
 const SUMA = /\d[\d.,]*\s*(€|lei\b|ron\b|eur\b|euro\b)|€\s*\d/i;
 
 /** Ce se verifică automat într-un ghid pentru firme. Erorile blochează publicarea. */
@@ -141,6 +141,14 @@ export function verificaGhidFirme(g: GhidFirme, o: { slugFirme: string[]; azi?: 
     const original = g.corp.slice(m.index, m.index + m[0].length);
     if (/[`[\]*_<]/.test(original)) eroare(`titlul „${original}” trebuie să fie text simplu (fără cod, link-uri, italic sau etichete), ca să aibă un id stabil`);
   }
+
+  // MDX face titlu și dintr-un paragraf urmat de ---/===, sau dintr-un ## cu spații înainte; cuprinsul nu le vede și id-urile s-ar muta
+  const randuri = text.split("\n");
+  randuri.forEach((r, i) => {
+    if (i > 0 && /^ {0,3}(-{3,}|={3,})\s*$/.test(r) && randuri[i - 1].trim() && !/^\s*(#|[-*+] |\d+\. |\|)/.test(randuri[i - 1]))
+      eroare(`rândul ${i + 1}: „${r.trim()}” imediat sub un paragraf îl face titlu; lasă un rând gol înainte (linie despărțitoare) sau scrie titlul cu ##`);
+    if (/^ {1,3}#{1,6} /.test(r)) eroare(`rândul ${i + 1}: titlul „${r.trim()}” are spații în față; scrie ## de la începutul rândului, ca să intre în cuprins`);
+  });
 
   for (const s of g.inrudite) {
     if (!o.slugFirme.includes(s)) eroare(`inrudite: nu există ghidul pentru firme „${s}”`);
