@@ -1,10 +1,10 @@
 # buildwithac — regulile proiectului
 
 ## Proiectul
-Site-ul contului **@buildwithac.ai** (TikTok și Instagram), live pe `https://buildwithac.ro`. **Homepage-ul vinde colaborarea cu firme** (portofoliu → servicii → calculator → formularul „analiză gratuită”); biblioteca de **ghiduri gratuite** (`/ghiduri`) e versiunea completă a tutorialelor scurte. Caruselul spune *ce*, ghidul spune *cum*.
-Două drumuri: clip → „ghidul e pe site, link în bio” → ghidul → îl aplică → îl urmărește pe Andrei; clip sau reclamă → homepage → formularul de analiză. În clipuri nu se pun link-uri (risc de ban pe TikTok).
+Site-ul contului **@buildwithac.ai** (TikTok și Instagram), live pe `https://buildwithac.ro`. **Homepage-ul vinde colaborarea cu firme** (portofoliu → servicii → calculator → formularul „analiză gratuită”); **Ghidurile** (`/ghiduri`) sunt pentru patronii de firme (din 2026-12-17): răspund la ce caută pe Google înainte să cumpere și duc spre serviciul potrivit. Tutorialele AI stau doar pe TikTok și Instagram; cele 6 vechi rămân online la aceleași adrese, dar nu mai apar în listă.
+Două drumuri: Google → ghidul → serviciul → formularul; clip sau reclamă → homepage → formularul de analiză. În clipuri nu se pun link-uri (risc de ban pe TikTok).
 Pe homepage **nu se inventează** cifre, clienți sau recenzii; calculatorul e o estimare prudentă (părțile luate în calcul sunt în `site/lib/calculator.ts`). CRM-ul e și în portofoliu, și serviciu (primul la Servicii); regulile lui în `servicii/` vin mai târziu.
-Publicul: oameni care învață AI și firme mici (cafenele, saloane, clinici, imobiliare). Vin mai ales **de pe telefon**: totul se proiectează întâi la ~390px.
+Publicul site-ului: patroni de firme de servicii (cafenele, saloane, clinici, imobiliare); pe rețele, și oameni care învață AI. Expresia „firme mici” nu apare nicăieri public. Vin mai ales **de pe telefon**: totul se proiectează întâi la ~390px.
 - Documentul de design (aprobat): `docs/superpowers/specs/2026-10-22-site-buildwithac-design.md`
 - **Stadiul:** `docs/progres-brainstorming.md`. La începutul sesiunii citește secțiunea „DE AICI CONTINUĂM”.
 
@@ -39,8 +39,8 @@ Fonturile: **Unbounded** (titluri), **Inter** (text), **Instrument Serif** itali
 Homepage-ul: referința e chiar site-ul (designul: `docs/superpowers/specs/2026-11-25-homepage-vanzari-design.md`); `prototip/index.html` e depășit. Prototipurile încă valabile: `prototip/ghid.html` (varianta 3e, „pași în caiet”), `prototip/ghiduri.html` (aranjarea B, „Colaj”).
 
 ## Ghidurile
-Standardul complet, componentele și tonul sunt în `.claude/skills/ghid-nou/standard.md`. Un ghid nou se face **doar** prin skill-ul `ghid-nou`. Tonul se aplică și textelor de pe site:
-1. „tu”, ca un prieten care a făcut-o înaintea ta;
+Standardul complet (cititorul, prețurile, componentele, tonul) e în `.claude/skills/ghid-nou/standard.md`; designul, în `docs/superpowers/specs/2026-12-17-ghiduri-pentru-firme-design.md`. Un ghid nou se face **doar** prin skill-ul `ghid-nou`; subiectele, în ordine, stau în `continut/ghiduri/subiecte.md`. Prețurile noastre apar în ghiduri doar prin `<Pret>` (din paginile de serviciu); orice altă cifră are sursă sau e marcată ca estimare. Tonul se aplică și textelor de pe site:
+1. „tu”, ca un prieten care a mai trecut prin asta;
 2. fraze scurte, fără introduceri goale;
 3. afirmații sigure; dacă ceva e nesigur, spune de ce;
 4. orice termen tehnic e explicat la prima apariție;
@@ -48,20 +48,19 @@ Standardul complet, componentele și tonul sunt în `.claude/skills/ghid-nou/sta
 6. butoanele și meniurile cu numele exact de pe ecran;
 7. fără semnele textului făcut cu AI (lista e în `standard.md`).
 
-Notițele „greșeala mea” **nu se inventează**: vin din clip sau de la Andrei. Altfel devin „Atenție”, cu o capcană reală.
+Nu se inventează clienți, cifre, recenzii sau notițe „greșeala mea”. O capcană reală devine „Atenție”.
 
-## Verificarea ghidurilor gratuite
-Fără testare cap-coadă (decizia lui Andrei). Claude verifică singur tot ce se poate fără conturile lui Andrei: link-urile, prețurile, versiunile actuale, numele butoanelor, comenzile (rulate într-un dosar gol). În ghid scrie „actualizat la [data]”. Testarea riguroasă rămâne pentru produsele plătite.
+## Verificarea ghidurilor
+Fără testare cap-coadă (decizia lui Andrei). Claude verifică singur tot ce se poate fără conturile lui Andrei: link-urile, cifrele din afară (pe site-ul oficial, azi), numele butoanelor. În ghid scrie „actualizat la [data]”. Testarea riguroasă rămâne pentru produsele plătite.
 
 ## Publicarea
-1. Ramura `ghid/<slug>`. **Pe `main` nu ajung niciodată ghiduri neterminate.**
-2. Claude scrie `continut/ghiduri/<slug>/carusel.md` (la carusel) și `site/content/ghiduri/<slug>/index.mdx`.
+1. Ramura `ghid/<slug>`, pornită din `site-nou` cât există ramura asta (ghidurile ies odată cu site-ul nou), apoi din `main`. **Pe ramura publică nu ajung niciodată ghiduri neterminate.**
+2. Claude cercetează, îi arată lui Andrei structura, apoi scrie `site/content/ghiduri/<slug>/index.mdx` (note și surse în `continut/ghiduri/<slug>/note.md`).
 3. Lucrează cu Andrei pe text.
 4. `git push`: Vercel face o previzualizare, pe care Andrei o verifică pe telefon.
-5. La „Publică”: PDF-ul (`npm run pdf -- <slug>`), apoi verificările, apoi unirea în `main`, apoi push.
-6. Textul e-mailului „ghid nou” pentru Kit (Andrei îl trimite manual), doar dacă există abonați.
+5. La „Publică”: verificările, apoi unirea în ramura de bază, apoi push.
 
-Pașii exacți sunt în `.claude/skills/ghid-nou/publicare.md`. Înainte de orice unire în `main`, rulează din `site/`: `npx vitest run`, `npm run verifica`, `npm run lint`.
+Pașii exacți sunt în `.claude/skills/ghid-nou/publicare.md`; actualizarea celor 6 tutoriale vechi (cu PDF), în `tutoriale-vechi.md`, alături. Înainte de orice unire în `main`, rulează din `site/`: `npx vitest run`, `npm run verifica`, `npm run lint`.
 
 ## Ce se poate copia de la alții
 Subiectul și ideea, da. Textul și designul, cuvânt cu cuvânt, nu.
@@ -101,9 +100,10 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 | Ce | Unde |
 |---|---|
 | Site-ul | `site/` |
-| Materialul de lucru (carusele, transcrieri, note) | `continut/ghiduri/<slug>/` |
+| Notele și sursele ghidurilor (la tutorialele vechi: carusele, transcrieri) | `continut/ghiduri/<slug>/` |
+| Subiectele ghidurilor pentru firme, în ordine | `continut/ghiduri/subiecte.md` |
 | Clipurile lui Andrei / de inspirație (ignorate în git) | `continut/clipuri/`, `continut/inspiratie/` |
-| Lista de idei | `continut/idei.md` |
+| Lista de idei de postări (doar pe rețele) | `continut/idei.md` |
 | PDF-urile ghidurilor, pentru Andrei (`<slug>.pdf`, ignorate în git) | `PDF ghiduri/` (le pune `npm run pdf`) |
 | Skill-urile | `.claude/skills/ghid-nou/`, `.claude/skills/idei/` |
 | Site-urile-concept (pagini statice, cu `noindex`) | `site/public/concepte/<slug>/`, resursele comune în `_comun/` |

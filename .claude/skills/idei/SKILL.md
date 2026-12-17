@@ -6,7 +6,7 @@ description: Folosește când Andrei nu știe ce să posteze pe TikTok sau Insta
 # Idei de postări
 
 ## Pe scurt
-Andrei primește **5–8 idei** de postări pentru @buildwithac.ai, fiecare gata de ales. Ce alege intră în `continut/idei.md`; de acolo pornește skill-ul `ghid-nou`.
+Andrei primește **5–8 idei** de postări pentru @buildwithac.ai, fiecare gata de ales. Ce alege intră în `continut/idei.md`. Din 2026-12-17, postările nu mai primesc ghid pe site: tutorialul stă doar pe TikTok și Instagram (ghidurile de pe site sunt pentru patronii de firme, prin skill-ul `ghid-nou`).
 
 ## Două porniri
 1. **„Nu știu ce să postez”**: Claude caută.
@@ -21,13 +21,13 @@ Pentru fiecare idee, exact câmpurile astea:
 - **Cârligul:** prima frază sau prima slide, așa cum ar suna în postare.
 - **De ce acum:** ce s-a întâmplat, cu **sursa** (link).
 - **Formatul:** clip sau carusel, și de ce.
-- **Ce ar intra în ghid:** 3–5 pași, pe scurt.
-- **Efortul:** mic / mediu / mare (cât de greu e de făcut ghidul și postarea).
+- **Ce arată postarea:** 3–5 pași, pe scurt.
+- **Efortul:** mic / mediu / mare (cât de greu e de făcut postarea).
 
 Înainte de listă, filtrează:
 - nimic care e deja în `continut/idei.md` („De făcut” sau „Postate”);
 - prioritate pentru subiectele în care **Claude face ceva concret, vizibil** (asta a mers până acum, alături de un design interesant în Canva, în culorile logo-ului);
-- publicul: oameni care învață AI și firme mici (cafenele, saloane, clinici, imobiliare).
+- publicul: oameni care învață AI și patroni de firme (cafenele, saloane, clinici, imobiliare).
 
 ## Ce se poate copia
 Subiectul și ideea, da. Textul și designul altui creator, cuvânt cu cuvânt, nu.
@@ -41,11 +41,11 @@ Andrei alege ce se salvează; restul nu se scrie nicăieri.
 - Cârlig: …
 - De ce acum: … (<link>)
 - Format: clip | carusel
-- În ghid: …
+- În postare: …
 - Efort: mic | mediu | mare
 
 ## Postate
-- <titlu scurt>: postată <AAAA-LL-ZZ> → ghid `<slug>`
+- <titlu scurt>: postată <AAAA-LL-ZZ> (clip | carusel)
 ```
 
-Când o idee e postată (pasul 8 din `ghid-nou`), intrarea ei se mută în „Postate”, pe un singur rând.
+Când Andrei spune că a postat o idee, intrarea ei se mută în „Postate”, pe un singur rând.
