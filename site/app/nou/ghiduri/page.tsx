@@ -3,7 +3,7 @@ import "@/components/nou/nou.css";
 import "@/components/nou/ghiduri/ghiduri.css";
 import { Antet } from "@/components/nou/Antet";
 import { Formular } from "@/components/nou/Formular";
-import { Logo } from "@/components/nou/Logo";
+import { Subsol } from "@/components/nou/Subsol";
 import { Lista } from "@/components/nou/ghiduri/Lista";
 import { ghiduriFirme, peCategorii } from "@/lib/ghiduri";
 
@@ -52,7 +52,7 @@ export default function PaginaGhiduriNoua() {
           <div className="n-w"><Formular /></div>
         </section>
       </main>
-      <footer className="n-subsol"><div className="n-w"><Logo mare /><span>© 2026 buildwithac</span><span>Ciornă: ghidurile</span></div></footer>
+      <Subsol />
     </div>
   );
 }

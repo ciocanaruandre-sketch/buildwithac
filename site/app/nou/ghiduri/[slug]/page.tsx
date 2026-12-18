@@ -6,7 +6,7 @@ import "@/components/nou/nou.css";
 import "@/components/nou/ghid/ghid.css";
 import { Antet } from "@/components/nou/Antet";
 import { Formular } from "@/components/nou/Formular";
-import { Logo } from "@/components/nou/Logo";
+import { Subsol } from "@/components/nou/Subsol";
 import { BaraPret } from "@/components/nou/servicii/BaraPret";
 import { PAGINI_SERVICII } from "@/components/nou/servicii/pagini";
 import { PaginaGhid } from "@/components/nou/ghid/PaginaGhid";
@@ -119,7 +119,7 @@ export default async function PaginaGhidFirme({ params }: { params: Promise<{ sl
           <div className="n-w"><Formular serviciu={serviciu.cheie} ghid={g.slug} /></div>
         </section>
       </main>
-      <footer className="n-subsol"><div className="n-w"><Logo mare /><span>© 2026 buildwithac</span><span>Ciornă: ghidul</span></div></footer>
+      <Subsol />
     </div>
   );
 }

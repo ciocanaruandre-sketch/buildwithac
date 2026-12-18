@@ -125,7 +125,7 @@ Lista mai lungă (de mai târziu): landing page (ce este), mentenanța (cât cos
 
 ## Legat, dar separat: subsolul nou (bucata 4)
 
-Cerut de Andrei pe 2026-12-17, după modelul SimplifyWeb: link-uri spre tot site-ul, e-mailul, telefonul, „București și toată România”, iconițe spre rețele, datele firmei (denumirea, CUI, Registrul Comerțului, sediul) și cele două chenare ANPC (SAL și SOL). Plus un rând despre TVA (Legea 365/2002, art. 5 lit. h; hotărât de Andrei 2026-12-17): firmă neplătitoare de TVA, formularea confirmată de contabil. SOL: platforma europeană s-a închis pe 20 iulie 2025; de verificat la ANPC dacă chenarul mai e cerut. Datele firmei și numărul le dă Andrei; nu se inventează. Se face în variante cu comutator, după ghiduri.
+Cerut de Andrei pe 2026-12-17, după modelul SimplifyWeb: link-uri spre tot site-ul, e-mailul, telefonul, „București și toată România”, iconițe spre rețele, datele firmei (denumirea, CUI, Registrul Comerțului, sediul) și cele două chenare ANPC (SAL și SOL). Plus un rând despre TVA (Legea 365/2002, art. 5 lit. h; hotărât de Andrei 2026-12-17): firmă neplătitoare de TVA, formularea confirmată de contabil. SOL: platforma europeană s-a închis pe 20 iulie 2025; de verificat la ANPC dacă chenarul mai e cerut. Datele firmei și numărul le dă Andrei; nu se inventează. Se face în variante cu comutator, după ghiduri. **Schimbat pe 2026-12-18:** fără rândul despre TVA (doar în oferta scrisă, hotărârea lui Andrei) și fără SOL: Ordinul ANPC 270/2026 cere doar pictograma SAL, cu link spre reclamatiisal.anpc.ro.
 
 ## Abordările luate în calcul
 

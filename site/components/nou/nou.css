@@ -259,8 +259,6 @@
 .n-final-card em { background: none; color: var(--acc-des); -webkit-background-clip: border-box; background-clip: border-box; }
 .n-final-card p { max-width: 48ch; margin-top: 16px; color: rgba(246, 239, 227, .75); }
 .n-final-card .n-ctas { justify-content: center; }
-.n-subsol { padding: 36px 0 60px; font-size: 13px; color: var(--mut); }
-.n-subsol .n-w { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
 @media (prefers-reduced-motion: reduce) {
   .n-pagina *, .n-pagina *::before, .n-pagina *::after { animation: none !important; transition: none !important; }
@@ -987,4 +985,3 @@ html:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #f6efe3; }
 .lg { --lg: 28px; display: inline-flex; align-items: center; gap: calc(var(--lg) * .34); font-weight: 650; letter-spacing: -.02em; }
 .lg-mare { --lg: 52px; font-size: 22px; letter-spacing: -.035em; }
 .lg-semn { width: var(--lg); height: var(--lg); flex: none; display: block; }
-.n-subsol .lg-mare { width: 100%; margin-bottom: 14px; color: var(--ink); }

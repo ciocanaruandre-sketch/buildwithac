@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { lenis } from "@/components/layout/LenisProvider";
-import { DE_COMPLETAT, GRUPE } from "./date";
+import { SITE } from "@/lib/config";
+import { GRUPE } from "./date";
 import { Logo } from "./Logo";
 
 // Bara de sus, varianta C „Foaia” (aleasă de Andrei pe 2026-12-16; A „Lista” și B „Banda” șterse):
@@ -100,7 +101,7 @@ export function Antet({ activ }: { activ?: string }) {
             </button>
             {LINKURI.map((l) => <a key={l.href} href={l.href}>{l.nume}</a>)}
           </nav>
-          <a className="n-wa" href={DE_COMPLETAT.whatsapp}>
+          <a className="n-wa" href={SITE.telefon.whatsapp} target="_blank" rel="noopener">
             <i aria-hidden="true" />WhatsApp
           </a>
           <a className="n-btn n-btn-mic" href="#formular" onClick={inchide}>Analiză gratuită</a>
@@ -131,7 +132,7 @@ export function Antet({ activ }: { activ?: string }) {
               {LINKURI.map((l) => <li key={l.href}><a href={l.href} onClick={inchide}>{l.nume}</a></li>)}
             </ul>
             <div className="an-foaie-jos">
-              <a className="n-btn n-btn-second" href={DE_COMPLETAT.whatsapp} onClick={inchide}><i className="an-punct" aria-hidden="true" />WhatsApp</a>
+              <a className="n-btn n-btn-second" href={SITE.telefon.whatsapp} target="_blank" rel="noopener" onClick={inchide}><i className="an-punct" aria-hidden="true" />WhatsApp</a>
               <a className="n-btn n-btn-primar" href="#formular" onClick={inchide}>Analiză gratuită <Sageata /></a>
             </div>
           </div>

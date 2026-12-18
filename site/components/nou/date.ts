@@ -2,12 +2,6 @@
 // Prețurile și termenele vin din docs/2026-12-14-simplifyweb-oferta-si-demo.md („Hotărât”). Nu inventăm cifre.
 // Scenele din fereastră sunt simulări, cu date fictive, și sunt marcate așa pe pagină.
 
-/** Lucruri încă nehotărâte, de înlocuit înainte de lansare. */
-export const DE_COMPLETAT = {
-  /** Numărul de WhatsApp Business nu e încă în lib/config.ts: butonul duce deocamdată la final. */
-  whatsapp: "#final",
-} as const;
-
 export const EROU = {
   eticheta: "Site-uri și automatizări",
   pentru: "pentru firme",

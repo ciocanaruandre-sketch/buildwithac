@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   description: "Ce date strâng pe buildwithac.ro, de ce și ce drepturi ai.",
 };
 
-// textul se actualizează când operatorul devine PFA (datele stau în lib/config.ts)
-const ACTUALIZAT = "12 decembrie 2026";
+// datele firmei și e-mailul stau în lib/config.ts
+const ACTUALIZAT = "18 decembrie 2026";
 
 export default function Confidentialitate() {
-  const op = SITE.operatorDate;
+  const { firma, emailContact } = SITE;
   return (
     <main className="legal">
       <Aurora />
@@ -24,7 +24,7 @@ export default function Confidentialitate() {
         <p>Pe scurt: site-ul nu are conturi și nici plăți. Pe site strâng date personale doar în trei cazuri: adresa ta de e-mail, dacă te abonezi la newsletter, numele și telefonul tău, dacă îmi lași o cerere în formularul de contact, și date despre cum folosești site-ul, doar dacă accepți cookie-urile. Dacă lucrăm împreună, îți trimit separat un formular despre afacerea ta. Mai jos scrie și ce fac cu răspunsurile de acolo. În afara site-ului, sun firme la numărul pe care l-au publicat pe Google Maps. Tot mai jos scrie ce păstrez despre ele.</p>
 
         <h2>Cine strânge datele</h2>
-        <p>Operatorul datelor este {op.nume}, {op.tip}. Pentru orice întrebare despre datele tale îmi scrii la <a href={`mailto:${op.email}`}>{op.email}</a>.</p>
+        <p>Operatorul datelor este {firma.denumire}, CUI {firma.cui}, numărul de la Registrul Comerțului {firma.regCom}, cu sediul în {firma.sediu}. Pentru orice întrebare despre datele tale îmi scrii la <a href={`mailto:${emailContact}`}>{emailContact}</a>.</p>
 
         <h2>Ce date și de ce</h2>
         <ul>
@@ -51,7 +51,7 @@ export default function Confidentialitate() {
           <li><b>SendGrid</b> (SUA), prin care Tally îmi trimite pe e-mail o copie a fiecărui formular completat.</li>
           <li><b>Google</b> (Gmail), unde primesc e-mailurile de la Tally, deci și copia răspunsurilor.</li>
           <li><b>Resend</b> (SUA), prin care site-ul și CRM-ul îmi trimit pe e-mail cererile din formularul de contact și copia de siguranță a CRM-ului. Păstrează o copie a e-mailului 30 de zile, apoi o șterge.</li>
-          <li><b>Apple</b> (iCloud Mail), unde e căsuța {op.email}, în care primesc cererile din formularul de contact și copia de siguranță a CRM-ului.</li>
+          <li><b>Apple</b> (iCloud Mail), unde e căsuța {emailContact}, în care primesc cererile din formularul de contact și copia de siguranță a CRM-ului.</li>
           <li><b>Microsoft</b> (SUA), prin Clarity, doar dacă accepți cookie-urile.</li>
         </ul>
         <p>Kit, Vercel, Supabase, Tally, SendGrid și Resend prelucrează datele doar la instrucțiunile mele. Microsoft e altfel: pentru Clarity, el și cu mine suntem operatori independenți, iar Microsoft poate folosi datele și în scopurile lui, inclusiv pentru reclame (Microsoft Advertising). Ce face cu ele scrie în <a href="https://www.microsoft.com/ro-ro/privacy/privacystatement" target="_blank" rel="noopener">declarația de confidențialitate Microsoft</a>. Pentru firmele din SUA, transferul se face pe baza mecanismelor permise de GDPR: cadrul UE-SUA privind protecția datelor sau clauze contractuale standard.</p>
@@ -76,7 +76,7 @@ export default function Confidentialitate() {
         <p>Link-urile spre Instagram, TikTok sau alte unelte duc pe site-urile lor, care au propriile reguli de confidențialitate.</p>
 
         <h2>Drepturile tale</h2>
-        <p>Ai dreptul să afli ce date am despre tine, să le corectezi, să le ștergi, să restrângi sau să te opui prelucrării și să le primești într-un format portabil. Îmi scrii la <a href={`mailto:${op.email}`}>{op.email}</a> și îți răspund în cel mult o lună.</p>
+        <p>Ai dreptul să afli ce date am despre tine, să le corectezi, să le ștergi, să restrângi sau să te opui prelucrării și să le primești într-un format portabil. Îmi scrii la <a href={`mailto:${emailContact}`}>{emailContact}</a> și îți răspund în cel mult o lună.</p>
         <p>Dacă crezi că datele tale nu sunt prelucrate corect, poți face plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>.</p>
 
         <h2>Vârsta</h2>

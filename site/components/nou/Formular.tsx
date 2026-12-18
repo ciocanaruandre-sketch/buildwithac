@@ -5,7 +5,6 @@ import type { FormEvent } from "react";
 import { useFormularContact } from "@/components/home/useFormularContact";
 import { SITE } from "@/lib/config";
 import { SERVICII_CONTACT, type CampContact, type CheieServiciu } from "@/lib/contact";
-import { DE_COMPLETAT } from "./date";
 
 // Formularul „analiză gratuită” de pe /nou (varianta B, aleasă de Andrei pe 2026-12-16): cardul împărțit,
 // textul pe vișiniu în stânga, formularul pe alb în dreapta; pe telefon, unul sub altul.
@@ -54,7 +53,7 @@ export function Formular({ serviciu: implicit, ghid }: { serviciu?: CheieServici
         </p>
         {/* demo-ul e doar la site-uri (Andrei, 2026-12-17): dispare când e aleasă altă pastilă */}
         <ul className="fo-prom">{PROMISIUNI.filter((p) => p !== DEMO || !serviciu || serviciu === "site").map((p) => <li key={p}><Bifa />{p}</li>)}</ul>
-        <a className="fo-wa" href={DE_COMPLETAT.whatsapp}><i aria-hidden="true" />Sau scrie-ne pe WhatsApp</a>
+        <a className="fo-wa" href={SITE.telefon.whatsapp} target="_blank" rel="noopener"><i aria-hidden="true" />Sau scrie-ne pe WhatsApp</a>
       </div>
       <div className="fo-card">
         {stare === "ok" ? (
@@ -106,8 +105,7 @@ export function Formular({ serviciu: implicit, ghid }: { serviciu?: CheieServici
               Folosim numele și telefonul doar ca să te contactăm despre cererea ta. Detalii în <Link href="/confidentialitate">politica de confidențialitate</Link>.
             </p>
             <p className="fo-mesaj" role="status" aria-live="polite">
-              {/* Instagram până avem numărul de WhatsApp (DE_COMPLETAT.whatsapp duce deocamdată tot aici) */}
-              {stare === "esec" && <>Acum nu merge trimiterea. Încearcă puțin mai târziu sau <a href={SITE.instagram.url} target="_blank" rel="noopener">scrie-ne pe Instagram</a>.</>}
+              {stare === "esec" && <>Acum nu merge trimiterea. Încearcă puțin mai târziu sau <a href={SITE.telefon.whatsapp} target="_blank" rel="noopener">scrie-ne pe WhatsApp</a>.</>}
             </p>
           </form>
         )}
