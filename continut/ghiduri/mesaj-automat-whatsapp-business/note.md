@@ -1,7 +1,7 @@
 # Note: Mesaj automat pe WhatsApp Business
 
 Ramura: `ghid/mesaj-automat-whatsapp-business` (din `site-nou`). Serviciul: `automatizari`. Categoria: Automatizări.
-**Stadiu:** structura aprobată, textul scris (2026-12-18); Andrei îl citește, urmează „Publică”.
+**Stadiu:** structura aprobată, textul scris (2026-12-18); aprobat de Andrei și unit în `site-nou` (2026-12-18).
 
 ## Ce caută oamenii (2026-12-18)
 - mesaj automat / mesaj de absență / mesaj de întâmpinare pe WhatsApp Business; răspuns automat; chatbot pe WhatsApp
