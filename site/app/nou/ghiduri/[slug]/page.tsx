@@ -54,7 +54,6 @@ export default async function PaginaGhidFirme({ params }: { params: Promise<{ sl
     <>
       {/* <a>, nu <Link>: ca în Antet, cu <Link> Next 16 păstrează pagina veche ascunsă */}
       <nav className="gp-firimituri" aria-label="Firimituri">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/nou">Acasă</a><span aria-hidden="true">›</span><a href="/nou/ghiduri">Ghiduri</a><span aria-hidden="true">›</span><span aria-current="page">{g.titlu}</span>
       </nav>
       <p className="gp-categorie">{g.categorie}</p>

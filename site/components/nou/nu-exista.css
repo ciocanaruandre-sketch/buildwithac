@@ -1,0 +1,23 @@
+/* Pagina 404 (/nou): logo-ul cu cârligele desprinse. Telefonul întâi. */
+.ne { padding: 108px 0 72px; display: grid; gap: 30px; }
+.ne-semn { display: block; width: 180px; margin: 0 0 34px 12px; }
+.ne-svg { display: block; width: 100%; overflow: visible; }
+/* starea de bază e cea desprinsă, ca să arate bine și fără animații */
+.ne-svg .lg-unu, .ne-svg .lg-doi { transform-box: view-box; transform-origin: 50% 50%; transition: transform .55s var(--usor); animation: .9s .5s var(--usor) backwards; }
+.ne-svg .lg-unu { transform: translate(-2.5px, 1.5px) rotate(-9deg); animation-name: ne-unu; }
+.ne-svg .lg-doi { transform: translate(6px, 5px) rotate(19deg); animation-name: ne-doi; }
+@keyframes ne-unu { from { transform: none; } }
+@keyframes ne-doi { from { transform: none; } }
+.ne-semn:is(:hover, :focus-visible, :active) :is(.lg-unu, .lg-doi) { transform: none; }
+.ne h1 { font: 650 clamp(40px, 10.6vw, 72px)/1.02 var(--nf-inter); letter-spacing: -.048em; }
+.ne .n-lead { margin-top: 18px; }
+.ne-lista { margin: 26px 0 30px; border-top: 1px solid var(--lin); }
+.ne-lista a { display: grid; gap: 1px; padding: 14px 2px; border-bottom: 1px solid var(--lin); transition: color .2s; }
+.ne-lista a:hover { color: var(--acc); }
+.ne-lista b { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.ne-lista span { font-size: 14.5px; color: var(--mut); }
+@media (min-width: 900px) {
+  .ne { grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; padding: 150px 0 110px; }
+  .ne-semn { order: 2; width: min(340px, 100%); margin: 0 auto; }
+  .ne-lista a { grid-template-columns: 220px 1fr; align-items: baseline; }
+}

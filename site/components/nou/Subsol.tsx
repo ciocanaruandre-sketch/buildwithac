@@ -88,7 +88,7 @@ function Mici() {
   return (
     <div className="sb-mici">
       <span>© 2026 buildwithac</span>
-      <a href="/confidentialitate">Confidențialitate</a>
+      <a href="/nou/confidentialitate">Confidențialitate</a>
       <button type="button" onClick={() => window.dispatchEvent(new Event(EVENIMENT_SETARI))}>Setări cookie-uri</button>
       <a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a>
     </div>

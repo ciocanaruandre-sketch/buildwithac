@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { FormEvent } from "react";
 import { useFormularContact } from "@/components/home/useFormularContact";
 import { SITE } from "@/lib/config";
@@ -102,7 +101,7 @@ export function Formular({ serviciu: implicit, ghid }: { serviciu?: CheieServici
               {stare === "trimite" ? "Se trimite…" : <>Vreau analiza gratuită <Sageata /></>}
             </button>
             <p className="fo-legal">
-              Folosim numele și telefonul doar ca să te contactăm despre cererea ta. Detalii în <Link href="/confidentialitate">politica de confidențialitate</Link>.
+              Folosim numele și telefonul doar ca să te contactăm despre cererea ta. Detalii în <a href="/nou/confidentialitate">politica de confidențialitate</a>.
             </p>
             <p className="fo-mesaj" role="status" aria-live="polite">
               {stare === "esec" && <>Acum nu merge trimiterea. Încearcă puțin mai târziu sau <a href={SITE.telefon.whatsapp} target="_blank" rel="noopener">scrie-ne pe WhatsApp</a>.</>}

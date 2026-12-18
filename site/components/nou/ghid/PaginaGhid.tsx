@@ -32,13 +32,16 @@ export function PaginaGhid(p: {
   raspuns: string;
   corp: ReactNode;
   /** cardul serviciului, mic (pentru coloana din dreapta) */
-  serviciuMic: ReactNode;
+  serviciuMic?: ReactNode;
   /** bara de jos cu prețul, pe telefon */
-  bara: ReactNode;
+  bara?: ReactNode;
   /** după text: serviciul, întrebările, sursele, „Citește mai departe” */
-  dupa: ReactNode;
+  dupa?: ReactNode;
+  /** titlul cuprinsului; altul pe pagina de confidențialitate */
+  titluCuprins?: string;
 }) {
   const curent = useTitluCurent(p.cuprins);
+  const titluCuprins = p.titluCuprins ?? "În acest ghid";
   return (
     <div className="gp">
       <div className="n-w gp-grila">
@@ -49,8 +52,8 @@ export function PaginaGhid(p: {
         </div>
         <aside className="gp-lateral">
           <div className="gp-lateral-in">
-            <nav className="gp-cuprins" aria-label="În acest ghid">
-              <p className="gp-cuprins-titlu">În acest ghid</p>
+            <nav className="gp-cuprins" aria-label={titluCuprins}>
+              <p className="gp-cuprins-titlu">{titluCuprins}</p>
               <ol>
                 {p.cuprins.map((t, i) => (
                   <li key={t.id}>
@@ -62,11 +65,11 @@ export function PaginaGhid(p: {
                 ))}
               </ol>
             </nav>
-            <div className="gp-lateral-serviciu">{p.serviciuMic}</div>
+            {p.serviciuMic && <div className="gp-lateral-serviciu">{p.serviciuMic}</div>}
           </div>
         </aside>
         <article className="gp-text">{p.corp}</article>
-        <div className="gp-dupa">{p.dupa}</div>
+        {p.dupa && <div className="gp-dupa">{p.dupa}</div>}
         {p.bara}
       </div>
     </div>

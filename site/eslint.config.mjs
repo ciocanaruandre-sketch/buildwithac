@@ -5,6 +5,11 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // site-ul nou are link-uri <a> intenționat: cu <Link>, Next 16 păstrează pagina veche ascunsă (vezi Antet.tsx)
+  {
+    files: ["components/nou/**", "app/nou/**"],
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

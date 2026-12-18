@@ -22,8 +22,8 @@ export function Semn({ className = "lg-semn" }: { className?: string }) {
           <stop offset="1" style={{ stopColor: "var(--lg-3, #4a0814)" }} />
         </linearGradient>
       </defs>
-      <path fill={`url(#${id})`} d={CARLIG} />
-      <path style={{ fill: "var(--lg-4, #b0243a)" }} d={CARLIG} transform="rotate(180 16 16)" />
+      <path className="lg-unu" fill={`url(#${id})`} d={CARLIG} />
+      <g className="lg-doi"><path style={{ fill: "var(--lg-4, #b0243a)" }} d={CARLIG} transform="rotate(180 16 16)" /></g>
       <rect style={{ fill: "var(--lg-5, #d9566b)" }} x="13" y="13" width="6" height="6" rx="1.4" />
     </svg>
   );

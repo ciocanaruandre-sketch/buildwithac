@@ -52,7 +52,8 @@ function ListaServicii({ activ, lung, inchide }: { activ?: string; lung?: boolea
   );
 }
 
-export function Antet({ activ }: { activ?: string }) {
+/** `formular`: unde duce „Analiză gratuită”; pe paginile fără formular (404, confidențialitatea), la cel de pe prima pagină. */
+export function Antet({ activ, formular = "#formular" }: { activ?: string; formular?: string }) {
   const [sus, setSus] = useState(false);
   /** „lista”: panoul „Servicii” de pe ecran lat; „foaie”: meniul de pe telefon */
   const [deschis, setDeschis] = useState<null | "lista" | "foaie">(null);
@@ -104,7 +105,7 @@ export function Antet({ activ }: { activ?: string }) {
           <a className="n-wa" href={SITE.telefon.whatsapp} target="_blank" rel="noopener">
             <i aria-hidden="true" />WhatsApp
           </a>
-          <a className="n-btn n-btn-mic" href="#formular" onClick={inchide}>Analiză gratuită</a>
+          <a className="n-btn n-btn-mic" href={formular} onClick={inchide}>Analiză gratuită</a>
           <button type="button" className="an-meniu" aria-expanded={deschis === "foaie"} aria-label={deschis === "foaie" ? "Închide meniul" : "Deschide meniul"} onClick={() => comuta("foaie")}>
             <span className={`an-burger${deschis === "foaie" ? " x" : ""}`} aria-hidden="true"><i /><i /></span>
           </button>
@@ -113,7 +114,7 @@ export function Antet({ activ }: { activ?: string }) {
         {deschis === "lista" && (
           <div className="an-lista">
             <ListaServicii activ={activ} lung inchide={inchide} />
-            <a className="an-ajutor" href="#formular" onClick={inchide}>
+            <a className="an-ajutor" href={formular} onClick={inchide}>
               <b>Nu știi de unde să începi?</b>
               <span>Ne spui ce te încurcă, iar noi îți spunem ce merită făcut. Analiza e gratuită.</span>
               <span className="an-ajutor-l">Cere analiza <Sageata /></span>
@@ -133,7 +134,7 @@ export function Antet({ activ }: { activ?: string }) {
             </ul>
             <div className="an-foaie-jos">
               <a className="n-btn n-btn-second" href={SITE.telefon.whatsapp} target="_blank" rel="noopener" onClick={inchide}><i className="an-punct" aria-hidden="true" />WhatsApp</a>
-              <a className="n-btn n-btn-primar" href="#formular" onClick={inchide}>Analiză gratuită <Sageata /></a>
+              <a className="n-btn n-btn-primar" href={formular} onClick={inchide}>Analiză gratuită <Sageata /></a>
             </div>
           </div>
         </>
