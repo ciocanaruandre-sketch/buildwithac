@@ -5,8 +5,8 @@ test("confidențialitate: operatorul, e-mailul de contact și ANSPDCP", async ({
   const r = await page.goto("/confidentialitate");
   expect(r?.status()).toBe(200);
   const main = page.locator("main");
-  await expect(main).toContainText(SITE.operatorDate.nume);
-  await expect(main).toContainText(SITE.operatorDate.email);
+  await expect(main).toContainText(SITE.firma.denumire);
+  await expect(main).toContainText(SITE.emailContact);
   await expect(main).toContainText("ANSPDCP");
   await expect(main).toContainText("Kit");
   await expect(main).toContainText("Tally");
