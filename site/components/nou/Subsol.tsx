@@ -1,26 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
 import { EVENIMENT_SETARI } from "@/lib/acord";
 import { SITE } from "@/lib/config";
 import { GRUPE } from "./date";
 import { Logo } from "./Logo";
 import "./subsol.css";
 
-// Subsolul site-ului nou: varianta A „Antetul”, aleasă de Andrei pe 2026-12-18.
-// Doar cât alegem: culoarea fundalului, `?fundal=visiniu|inchis|negru|roz|nisip`.
+// Subsolul site-ului nou: varianta A „Antetul”, pe vișiniu foarte închis, aleasă de Andrei pe 2026-12-18.
 // Datele firmei: Legea 365/2002, art. 5. Pictograma SAL: Ordinul ANPC 449/2022, modificat prin Ordinul 270/2026 (fără SOL).
 // Despre TVA nu scrie nimic aici: hotărârea lui Andrei (2026-12-18), apare doar în oferta scrisă.
-const FUNDALURI = [
-  { id: "visiniu", nume: "Vișiniu" },
-  { id: "inchis", nume: "Închis" },
-  { id: "negru", nume: "Negru" },
-  { id: "roz", nume: "Roz" },
-  { id: "nisip", nume: "Nisip" },
-] as const;
-type F = (typeof FUNDALURI)[number]["id"];
-
 const PAGINI = [
   { href: "/nou#cum-lucram", nume: "Cum lucrăm" },
   { href: "/nou#portofoliu", nume: "Portofoliu" },
@@ -29,12 +18,6 @@ const PAGINI = [
 ];
 const SERVICII = GRUPE.flatMap((g) => g.servicii);
 const { telefon, firma } = SITE;
-
-function dinAdresa(): F {
-  const m = new URLSearchParams(location.search).get("fundal");
-  return FUNDALURI.find((f) => f.id === m)?.id ?? "visiniu";
-}
-const faraAbonare = () => () => {};
 
 function Servicii() {
   return (
@@ -113,25 +96,8 @@ function Mici() {
 }
 
 export function Subsol() {
-  const initial = useSyncExternalStore(faraAbonare, dinAdresa, () => "visiniu" as const);
-  const [ales, setAles] = useState<F | null>(null);
-  const fundal = ales ?? initial;
-
-  const alege = (id: F) => {
-    setAles(id);
-    const u = new URL(location.href);
-    u.searchParams.delete("subsol");
-    u.searchParams.set("fundal", id);
-    history.replaceState(null, "", u);
-  };
-
   return (
-    <footer className={`n-subsol sb sb-${fundal}`} data-fara-tipar>
-      <div className="sb-comutator" role="group" aria-label="Fundalul subsolului">
-        {FUNDALURI.map((x) => (
-          <button key={x.id} type="button" aria-pressed={fundal === x.id} onClick={() => alege(x.id)}>{x.nume}</button>
-        ))}
-      </div>
+    <footer className="n-subsol sb" data-fara-tipar>
       <div className="n-w">
         <div className="sb-sus">
           <div className="sb-noi">
