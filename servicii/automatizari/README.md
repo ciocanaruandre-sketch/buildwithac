@@ -49,7 +49,7 @@ Prețuri orientative, verificate la 2026-11-22. Se reverifică la fiecare propun
 | n8n Cloud Pro | 50 € pe lună la plata anuală | 10.000 de rulări, roluri Admin. Doar dacă Starter nu ajunge. |
 | Claude Pro (doar la varianta Claude) | 20 $ pe lună, 17 $ pe lună la plata anuală | prețul de pe claude.com/pricing; se verifică la client |
 | SMS prin Twilio, în România | în jur de 0,07 $ pe SMS | surse externe, diferă între rețele; se verifică pe twilio.com/sms/pricing/ro |
-| WhatsApp Business (Meta) | pe mesaj livrat, după tipul mesajului | tarifele pentru România s-au schimbat la 1 iulie 2026; se verifică pe pagina de prețuri Meta |
+| WhatsApp Business (Meta) | pe mesaj livrat, după tipul mesajului | din 1 octombrie 2026 se plătesc și răspunsurile din cele 24 de ore (primele 1.000 pe lună, pe număr, sunt gratuite); tariful pentru România se verifică pe pagina de prețuri Meta |
 
 **Serviciile din flux** (OpenAI, Twilio, WhatsApp Business etc.) sunt **pe conturile clientului** și le plătește el, ca n8n-ul. Fiecare e încă o „persoană împuternicită” GDPR a clientului: propunerea le numește.
 
