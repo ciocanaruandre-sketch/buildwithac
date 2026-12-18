@@ -5,19 +5,21 @@ import { useState, useSyncExternalStore } from "react";
 import { EVENIMENT_SETARI } from "@/lib/acord";
 import { SITE } from "@/lib/config";
 import { GRUPE } from "./date";
-import { Logo, Semn } from "./Logo";
+import { Logo } from "./Logo";
 import "./subsol.css";
 
-// Subsolul site-ului nou. Doar cât alegem (2026-12-18): 3 variante cu aceleași informații, `?subsol=a|b|c`.
-// A „Antetul” (luminos, pe coloane) · B „Telefonul” (închis, cu numărul uriaș) · C „Cartea de vizită” (datele firmei pe cartonaș).
+// Subsolul site-ului nou: varianta A „Antetul”, aleasă de Andrei pe 2026-12-18.
+// Doar cât alegem: culoarea fundalului, `?fundal=visiniu|inchis|negru|roz|nisip`.
 // Datele firmei: Legea 365/2002, art. 5. Pictograma SAL: Ordinul ANPC 449/2022, modificat prin Ordinul 270/2026 (fără SOL).
 // Despre TVA nu scrie nimic aici: hotărârea lui Andrei (2026-12-18), apare doar în oferta scrisă.
-type V = "a" | "b" | "c";
-const VARIANTE: { id: V; nume: string }[] = [
-  { id: "a", nume: "Antetul" },
-  { id: "b", nume: "Telefonul" },
-  { id: "c", nume: "Cartea" },
-];
+const FUNDALURI = [
+  { id: "visiniu", nume: "Vișiniu" },
+  { id: "inchis", nume: "Închis" },
+  { id: "negru", nume: "Negru" },
+  { id: "roz", nume: "Roz" },
+  { id: "nisip", nume: "Nisip" },
+] as const;
+type F = (typeof FUNDALURI)[number]["id"];
 
 const PAGINI = [
   { href: "/nou#cum-lucram", nume: "Cum lucrăm" },
@@ -28,9 +30,9 @@ const PAGINI = [
 const SERVICII = GRUPE.flatMap((g) => g.servicii);
 const { telefon, firma } = SITE;
 
-function dinAdresa(): V {
-  const m = new URLSearchParams(location.search).get("subsol");
-  return m === "b" || m === "c" ? m : "a";
+function dinAdresa(): F {
+  const m = new URLSearchParams(location.search).get("fundal");
+  return FUNDALURI.find((f) => f.id === m)?.id ?? "visiniu";
 }
 const faraAbonare = () => () => {};
 
@@ -52,14 +54,10 @@ function Pagini() {
   );
 }
 
-function Telefon() {
-  return <a className="sb-tel" href={`tel:${telefon.numar}`}>{telefon.afisat}</a>;
-}
-
-function Contact({ cuTelefon = true }: { cuTelefon?: boolean }) {
+function Contact() {
   return (
     <ul className="sb-contact">
-      {cuTelefon && <li><Telefon /></li>}
+      <li><a className="sb-tel" href={`tel:${telefon.numar}`}>{telefon.afisat}</a></li>
       <li><a href={telefon.whatsapp} target="_blank" rel="noopener"><i aria-hidden="true" />WhatsApp</a></li>
       <li><a href={`mailto:${SITE.emailContact}`}>{SITE.emailContact}</a></li>
     </ul>
@@ -114,88 +112,40 @@ function Mici() {
   );
 }
 
-const UNDE = "Site-uri și automatizări pentru firme. București și toată România.";
+export function Subsol() {
+  const initial = useSyncExternalStore(faraAbonare, dinAdresa, () => "visiniu" as const);
+  const [ales, setAles] = useState<F | null>(null);
+  const fundal = ales ?? initial;
 
-function Antetul() {
+  const alege = (id: F) => {
+    setAles(id);
+    const u = new URL(location.href);
+    u.searchParams.delete("subsol");
+    u.searchParams.set("fundal", id);
+    history.replaceState(null, "", u);
+  };
+
   return (
-    <div className="n-w">
-      <div className="sb-sus">
-        <div className="sb-noi">
-          <Logo mare />
-          <p className="sb-unde">{UNDE}</p>
-          <Contact />
-          <Retele />
-        </div>
-        <Servicii />
-        <Pagini />
+    <footer className={`n-subsol sb sb-${fundal}`} data-fara-tipar>
+      <div className="sb-comutator" role="group" aria-label="Fundalul subsolului">
+        {FUNDALURI.map((x) => (
+          <button key={x.id} type="button" aria-pressed={fundal === x.id} onClick={() => alege(x.id)}>{x.nume}</button>
+        ))}
       </div>
-      <div className="sb-jos"><Firma /><Sal /></div>
-      <Mici />
-    </div>
-  );
-}
-
-function Telefonul() {
-  return (
-    <>
-      <Semn className="sb-semn" />
       <div className="n-w">
-        <p className="sb-indemn">Ai o întrebare? Sună-ne.</p>
-        <Telefon />
-        <div className="sb-rand"><Contact cuTelefon={false} /><Retele /></div>
         <div className="sb-sus">
-          <div className="sb-noi"><Logo /><p className="sb-unde">{UNDE}</p></div>
+          <div className="sb-noi">
+            <Logo mare />
+            <p className="sb-unde">Site-uri și automatizări pentru firme. București și toată România.</p>
+            <Contact />
+            <Retele />
+          </div>
           <Servicii />
           <Pagini />
         </div>
         <div className="sb-jos"><Firma /><Sal /></div>
         <Mici />
       </div>
-    </>
-  );
-}
-
-function Cartea() {
-  return (
-    <div className="n-w">
-      <div className="sb-sus">
-        <div className="sb-carte">
-          <div className="sb-carte-sus"><Logo /><Retele /></div>
-          <Contact />
-          <Firma />
-        </div>
-        <div className="sb-mari">
-          <Servicii />
-          <Pagini />
-        </div>
-      </div>
-      <div className="sb-jos"><p className="sb-unde">{UNDE}</p><Sal /></div>
-      <Mici />
-    </div>
-  );
-}
-
-export function Subsol() {
-  const initial = useSyncExternalStore(faraAbonare, dinAdresa, () => "a" as const);
-  const [ales, setAles] = useState<V | null>(null);
-  const v = ales ?? initial;
-
-  const alege = (id: V) => {
-    setAles(id);
-    const u = new URL(location.href);
-    u.searchParams.set("subsol", id);
-    history.replaceState(null, "", u);
-  };
-
-  return (
-    <footer className={`n-subsol sb sb-${v}`} data-fara-tipar>
-      <div className="sb-comutator" role="group" aria-label="Varianta subsolului">
-        <span>Subsol</span>
-        {VARIANTE.map((x) => (
-          <button key={x.id} type="button" aria-pressed={v === x.id} onClick={() => alege(x.id)}>{x.nume}</button>
-        ))}
-      </div>
-      {v === "a" ? <Antetul /> : v === "b" ? <Telefonul /> : <Cartea />}
     </footer>
   );
 }

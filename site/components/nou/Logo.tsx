@@ -10,21 +10,21 @@ import { useId } from "react";
 
 const CARLIG = "M3 8a5 5 0 0 1 5-5h11v7.5h-8.5V29H8a5 5 0 0 1-5-5Z";
 
-/** Semnul, fără nume. */
+/** Semnul, fără nume. Pe fundal închis, tonurile se schimbă din CSS (`--lg-1` … `--lg-5`). */
 export function Semn({ className = "lg-semn" }: { className?: string }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0.35" y2="1">
-          <stop offset="0" stopColor="#c23a4e" />
-          <stop offset=".5" stopColor="#8f1729" />
-          <stop offset="1" stopColor="#4a0814" />
+          <stop offset="0" style={{ stopColor: "var(--lg-1, #c23a4e)" }} />
+          <stop offset=".5" style={{ stopColor: "var(--lg-2, #8f1729)" }} />
+          <stop offset="1" style={{ stopColor: "var(--lg-3, #4a0814)" }} />
         </linearGradient>
       </defs>
       <path fill={`url(#${id})`} d={CARLIG} />
-      <path fill="#b0243a" d={CARLIG} transform="rotate(180 16 16)" />
-      <rect fill="#d9566b" x="13" y="13" width="6" height="6" rx="1.4" />
+      <path style={{ fill: "var(--lg-4, #b0243a)" }} d={CARLIG} transform="rotate(180 16 16)" />
+      <rect style={{ fill: "var(--lg-5, #d9566b)" }} x="13" y="13" width="6" height="6" rx="1.4" />
     </svg>
   );
 }

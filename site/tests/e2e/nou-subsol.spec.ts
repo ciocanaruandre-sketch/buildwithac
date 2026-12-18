@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 import { SITE } from "../../lib/config";
 
-// Subsolul site-ului nou (Subsol.tsx): aceleași informații în toate variantele, pe toate felurile de pagini.
+// Subsolul site-ului nou (Subsol.tsx): aceleași informații pe toate fundalurile și pe toate felurile de pagini.
 const { firma, telefon } = SITE;
 
 test.describe("subsolul site-ului nou", () => {
-  for (const v of ["a", "b", "c"]) {
-    test(`varianta ${v}: datele firmei, contactul, SAL, fără alunecare`, async ({ page }) => {
-      await page.goto(`/nou/servicii/mentenanta?subsol=${v}`);
+  for (const v of ["visiniu", "inchis", "negru", "roz", "nisip"]) {
+    test(`fundalul ${v}: datele firmei, contactul, SAL, fără alunecare`, async ({ page }) => {
+      await page.goto(`/nou/servicii/mentenanta?fundal=${v}`);
       const s = page.locator(`footer.sb-${v}`);
       await expect(s).toHaveCount(1);
       for (const t of [firma.denumire, firma.cui, firma.regCom, firma.sediu]) await expect(s).toContainText(t);

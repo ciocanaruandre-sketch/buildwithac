@@ -1,4 +1,4 @@
-/* Subsolul (/nou). Bazele comune, apoi câte o secțiune pe variantă. Telefonul întâi (390 px). */
+/* Subsolul (/nou): varianta A „Antetul”, aleasă 2026-12-18. Telefonul întâi (390 px). */
 .sb { position: relative; padding: 48px 0 32px; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .sb a, .sb-mici button { transition: color .2s; }
 .sb a:hover, .sb-mici button:hover { color: var(--sb-acc, var(--acc)); }
@@ -25,68 +25,32 @@
   .sb-sal { place-items: center end; }
 }
 
-/* A „Antetul”: pe hârtie deschisă, ca antetul unei oferte */
-.sb-a { background: #fbfaf7; border-top: 1px solid var(--lin); }
-.sb-a .sb-noi { grid-column: 1 / -1; }
-.sb-a .sb-unde { margin-top: 18px; }
-.sb-a .sb-contact { margin-top: 16px; }
-.sb-a .sb-tel { font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
-.sb-a .sb-retele { margin: 14px 0 0; }
+.sb-noi { grid-column: 1 / -1; }
+.sb-unde { margin-top: 18px; }
+.sb-contact { margin-top: 16px; }
+.sb .sb-tel { font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
+.sb-retele { margin: 14px 0 0; }
 @media (min-width: 900px) {
-  .sb-a { padding-top: 72px; }
-  .sb-a .sb-sus { grid-template-columns: 1.5fr 1fr .7fr; gap: 60px; }
-  .sb-a .sb-noi { grid-column: auto; }
+  .sb { padding-top: 72px; }
+  .sb-sus { grid-template-columns: 1.5fr 1fr .7fr; gap: 60px; }
+  .sb-noi { grid-column: auto; }
 }
 
-/* B „Telefonul”: numărul e titlul */
-.sb-b {
-  --sb-text: var(--cream); --sb-mut: rgba(246, 239, 227, .66); --sb-lin: rgba(246, 239, 227, .16); --sb-acc: var(--acc-des);
-  overflow: hidden; padding-top: 60px; background: #21040d; color: var(--cream); border-radius: 28px 28px 0 0;
+/* fundalurile, doar cât alegem: --sb-text / --sb-mut / --sb-lin / --sb-acc + tonurile logo-ului pe închis */
+.sb-visiniu, .sb-inchis, .sb-negru {
+  --sb-text: var(--cream); --sb-mut: rgba(246, 239, 227, .72); --sb-lin: rgba(246, 239, 227, .18); --sb-acc: var(--acc-des); color: var(--cream);
 }
-.sb-b .n-w { position: relative; }
-.sb-b .sb-indemn { font-size: 18px; color: var(--sb-mut); }
-.sb-b .sb-tel { display: block; width: fit-content; margin-top: 6px; font-size: clamp(46px, 13.4vw, 148px); font-weight: 650; line-height: 1.02; letter-spacing: -.06em; white-space: nowrap; }
-.sb-b .sb-rand { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 18px; }
-.sb-b .sb-contact { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-.sb-b .sb-sus { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--sb-lin); }
-.sb-b .sb-noi { grid-column: 1 / -1; }
-.sb-b .sb-unde { margin-top: 12px; }
-.sb-b .sb-semn { position: absolute; width: 300px; right: -110px; top: -70px; opacity: .24; transform: rotate(12deg); }
-@media (min-width: 900px) {
-  .sb-b { padding-top: 88px; border-radius: 44px 44px 0 0; }
-  .sb-b .sb-sus { grid-template-columns: 1.5fr 1fr .7fr; gap: 60px; margin-top: 64px; padding-top: 44px; }
-  .sb-b .sb-noi { grid-column: auto; }
-  .sb-b .sb-semn { width: 620px; right: -120px; top: -90px; opacity: .28; }
-}
-
-/* C „Cartea de vizită”: datele firmei pe cartonaș, serviciile scrise mare */
-.sb-c .sb-sus { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-.sb-carte {
-  display: flex; flex-direction: column; min-height: 236px; padding: 20px 22px 22px; border-radius: 10px; background: #fff;
-  box-shadow: 0 1px 1px rgba(60, 10, 20, .1), 0 22px 44px -18px rgba(60, 10, 20, .34); transform: rotate(-1.6deg); transition: transform .45s var(--usor);
-}
-.sb-carte:hover, .sb-carte:focus-within { transform: none; }
-.sb-carte-sus { display: flex; align-items: center; justify-content: space-between; }
-.sb-carte .sb-retele { gap: 0; margin-right: -10px; }
-.sb-carte .sb-retele a { border: 0; }
-.sb-carte .sb-contact { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 22px; }
-.sb-carte .sb-contact li:first-child { width: 100%; }
-.sb-carte .sb-tel { font-size: 27px; font-weight: 650; letter-spacing: -.04em; }
-.sb-carte .sb-firma { margin-top: auto; padding-top: 22px; font-size: 13px; }
-.sb-c .sb-servicii li a { padding: 5px 0; font-size: clamp(26px, 7.2vw, 40px); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; }
-.sb-c .sb-pagini { margin-top: 26px; }
-.sb-c .sb-pagini ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
-@media (min-width: 900px) {
-  .sb-c { padding-top: 72px; }
-  .sb-c .sb-sus { grid-template-columns: 440px minmax(0, 1fr); gap: 90px; align-items: center; }
-  .sb-carte { min-height: 270px; padding: 24px 28px 26px; }
-}
+.sb-visiniu { --sb-mut: rgba(246, 239, 227, .8); --sb-lin: rgba(246, 239, 227, .24); --lg-1: #fffaf2; --lg-2: #f6dfdb; --lg-3: #eab4ba; --lg-4: #f6efe3; --lg-5: #f2a9b3; background: #6f1020; }
+.sb-inchis { --lg-1: #e2566b; --lg-2: #b82a40; --lg-3: #85172a; --lg-4: #c93850; --lg-5: #f08a9a; background: #25050f; }
+.sb-negru { --lg-1: #e2566b; --lg-2: #b82a40; --lg-3: #85172a; --lg-4: #c93850; --lg-5: #f08a9a; background: #14110f; }
+.sb-roz { --sb-mut: #6e4f50; --sb-lin: rgba(90, 14, 30, .16); background: #efd9d7; }
+.sb-nisip { --sb-mut: #5d574e; --sb-lin: rgba(11, 9, 8, .14); background: #ddd7cb; }
+.sb :focus-visible { outline-color: var(--sb-acc, var(--acc)); }
 
 /* comutatorul, doar cât alegem */
 .sb-comutator {
-  position: fixed; z-index: 95; right: 10px; top: 76px; display: flex; align-items: center; gap: 2px; padding: 3px 3px 3px 10px;
+  position: fixed; z-index: 95; right: 10px; top: 76px; display: flex; align-items: center; gap: 2px; padding: 3px;
   border-radius: 999px; background: rgba(11, 9, 8, .86); box-shadow: 0 8px 24px rgba(11, 9, 8, .2); font: 600 11.5px/1 var(--nf-inter);
 }
-.sb-comutator span { color: rgba(255, 255, 255, .55); margin-right: 4px; }
 .sb-comutator button { border: 0; border-radius: 999px; padding: 7px 9px; background: none; color: rgba(255, 255, 255, .75); font: inherit; cursor: pointer; }
 .sb-comutator button[aria-pressed="true"] { background: #fff; color: #0b0908; }
