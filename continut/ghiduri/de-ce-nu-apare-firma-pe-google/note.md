@@ -1,7 +1,7 @@
 # Note: De ce nu apare firma ta pe Google (și pe Google Maps)
 
 Ramura: `ghid/de-ce-nu-apare-firma-pe-google` (din `site-nou`). Serviciul: `site-de-prezentare`. Categoria: Site-uri.
-**Stadiu:** cercetarea gata (2026-12-18); structura e la Andrei, textul nu e scris.
+**Stadiu:** structura aprobată, textul scris (2026-12-18); Andrei îl citește, urmează „Publică”.
 
 ## Ce caută oamenii (2026-12-18)
 - de ce nu apare firma mea pe Google / pe Google Maps; cum adaug firma; codul de verificare nu vine; profil suspendat; site-ul meu nu apare în Google; cât durează
@@ -19,7 +19,11 @@ Site-ul:
 - **Testul** `site:domeniu.ro`; de la o zi-două la câteva săptămâni; aștepți măcar o săptămână după cerere; blocaje: robots.txt, noindex, parolă. https://support.google.com/webmasters/answer/7474347
 - Cererea de indexare nu garantează nimic. https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
 - Reclamele Google nu schimbă poziția în rezultatele obișnuite; nimeni nu poate garanta locul 1. https://developers.google.com/search/docs/fundamentals/do-i-need-seo
-- WordPress în română: bifa „Descurajează motoarele de căutare să indexeze acest site” (translate.wordpress.org). De verificat la scriere: numele meniului (Setări → Citire).
+- WordPress în română: bifa „Descurajează motoarele de căutare să indexeze acest site” (translate.wordpress.org). Meniul: „Setări → Afișare” (Reading), verificat în aceeași traducere, 2026-12-18.
 
-## De făcut la scriere
-- șterge `site/content/ghiduri/exemplu-firme-google`
+- Firmă nouă: până la o lună să i se stabilească locul pe hartă. https://support.google.com/business/answer/145585?hl=ro
+- Profil deținut de altcineva: „Solicită accesul”, 3 zile pentru răspuns. https://support.google.com/business/answer/4566671?hl=ro
+- Recenzii: fără avantaje în schimb. https://support.google.com/business/answer/3474122?hl=ro
+
+## Neverificat (cere cont Google)
+- pașii de adăugare și confirmare, parcurși pe un cont adevărat; numele butoanelor sunt din paginile de ajutor
