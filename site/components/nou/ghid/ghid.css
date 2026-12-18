@@ -52,6 +52,10 @@
 .gp-pasi li + li { margin-top: 0; }
 
 .gp-calculator { margin-inline: -20px; }
+.gp-calculator .n-sectiune { padding-block: 22px 10px; }
+
+/* un mesaj de copiat (> în MDX), ca o bulă de conversație */
+.gp-text blockquote { max-width: 440px; padding: 14px 18px; border-radius: 20px 20px 20px 5px; background: #fff; border: 1px solid var(--lin); font-size: 16px; line-height: 1.55; }
 
 /* cardul serviciului */
 .gp-serviciu { display: grid; gap: 4px; padding: 20px 22px; border-radius: 18px; background: var(--panou); color: var(--cream); text-decoration: none !important; }

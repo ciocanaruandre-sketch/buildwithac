@@ -1,7 +1,7 @@
 # Note: Mesaj automat pe WhatsApp Business
 
 Ramura: `ghid/mesaj-automat-whatsapp-business` (din `site-nou`). Serviciul: `automatizari`. Categoria: Automatizări.
-**Stadiu:** cercetarea gata (2026-12-18); structura e la Andrei, textul nu e scris.
+**Stadiu:** structura aprobată, textul scris (2026-12-18); Andrei îl citește, urmează „Publică”.
 
 ## Ce caută oamenii (2026-12-18)
 - mesaj automat / mesaj de absență / mesaj de întâmpinare pe WhatsApp Business; răspuns automat; chatbot pe WhatsApp
@@ -25,6 +25,5 @@ Ramura: `ghid/mesaj-automat-whatsapp-business` (din `site-nou`). Serviciul: `aut
 ## Atenție la promisiuni
 - Modelele noastre de automatizări merg pe e-mail; WhatsApp ca și canal e „mai târziu” (docs/superpowers/specs/2026-11-23-automatizari-modele-design.md), iar asistentul pe WhatsApp nu e construit. Ghidul nu scrie că îl avem gata.
 
-## De făcut la scriere
-- șterge `site/content/ghiduri/exemplu-firme-whatsapp`
-- `servicii/automatizari/README.md`: rândul WhatsApp din tabelul de costuri are regula din iulie 2026; între timp s-a schimbat din nou, la 1 octombrie.
+## Neverificat (cere aplicația pe telefon)
+- pașii parcurși în WhatsApp Business pe un telefon cu meniul în română; numele butoanelor sunt din paginile de ajutor WhatsApp.
