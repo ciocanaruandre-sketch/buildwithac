@@ -9,7 +9,7 @@ import { ACTUALIZAT, REZUMAT, TextConfidentialitate, TITLURI } from "@/component
 // Confidențialitatea în stilul nou: aceeași așezare ca la ghiduri. Textul e comun cu pagina de acum. La lansare îi ia locul.
 export const metadata: Metadata = {
   title: "Confidențialitate · buildwithac",
-  description: "Ce date strâng pe buildwithac.ro, de ce și ce drepturi ai.",
+  description: "Ce date strângem pe buildwithac.ro, de ce și ce drepturi ai.",
   robots: { index: false, follow: false },
 };
 
@@ -23,7 +23,7 @@ export default function ConfidentialitateNoua() {
           titluCuprins="Pe pagina asta"
           cap={
             <>
-              <h1>Ce date strâng și <span className="n-gri">ce fac cu <em>ele.</em></span></h1>
+              <h1>Ce date strângem și <span className="n-gri">ce facem cu <em>ele.</em></span></h1>
               <p className="gp-autor">Confidențialitate. Actualizat la {ACTUALIZAT}.</p>
             </>
           }

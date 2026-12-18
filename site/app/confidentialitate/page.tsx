@@ -5,7 +5,7 @@ import "./confidentialitate.css";
 
 export const metadata: Metadata = {
   title: "Confidențialitate · buildwithac",
-  description: "Ce date strâng pe buildwithac.ro, de ce și ce drepturi ai.",
+  description: "Ce date strângem pe buildwithac.ro, de ce și ce drepturi ai.",
 };
 
 export default function Confidentialitate() {
@@ -14,7 +14,7 @@ export default function Confidentialitate() {
       <Aurora />
       <article>
         <div className="eb">Confidențialitate</div>
-        <h1>Ce date strâng și <span className="serif gtxt">ce faci cu ele.</span></h1>
+        <h1>Ce date strângem și <span className="serif gtxt">ce facem cu ele.</span></h1>
         <p className="upd">Actualizat la {ACTUALIZAT}</p>
 
         <p>Pe scurt: {REZUMAT}</p>
