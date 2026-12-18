@@ -1,7 +1,7 @@
 # Note: De ce nu apare firma ta pe Google (și pe Google Maps)
 
 Ramura: `ghid/de-ce-nu-apare-firma-pe-google` (din `site-nou`). Serviciul: `site-de-prezentare`. Categoria: Site-uri.
-**Stadiu:** structura aprobată, textul scris (2026-12-18); Andrei îl citește, urmează „Publică”.
+**Stadiu:** structura aprobată, textul scris (2026-12-18); aprobat de Andrei și unit în `site-nou` (2026-12-18).
 
 ## Ce caută oamenii (2026-12-18)
 - de ce nu apare firma mea pe Google / pe Google Maps; cum adaug firma; codul de verificare nu vine; profil suspendat; site-ul meu nu apare în Google; cât durează
