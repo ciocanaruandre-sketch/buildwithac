@@ -87,7 +87,7 @@ export function Calcul() {
             </output>
             <ul className="cl-bare">
               <li><span>1 din 10 cereri recuperată</span><b>+{mii(dinCereri)} lei</b><i style={{ "--l": `${(dinCereri / max) * 100}%` } as CSSProperties} /></li>
-              <li><span>1 din 4 absențe evitată</span><b>+{mii(dinProgramari)} lei</b><i style={{ "--l": `${(dinProgramari / max) * 100}%` } as CSSProperties} /></li>
+              <li><span>1 din 4 neprezentări evitată</span><b>+{mii(dinProgramari)} lei</b><i style={{ "--l": `${(dinProgramari / max) * 100}%` } as CSSProperties} /></li>
               <li><span>Jumătate din munca repetată</span><b>{zileText} / an</b></li>
             </ul>
             <p className="cl-nota">Estimare prudentă, nu o promisiune. Costul automatizării nu e scăzut din sumă.</p>

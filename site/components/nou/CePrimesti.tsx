@@ -14,16 +14,16 @@ export function CePrimesti() {
       <div className="n-w">
         <h2 className="n-cap"><span>{CE_PRIMESTI.titlu}</span> <em>{CE_PRIMESTI.cheie}</em></h2>
         <div className="g-grila">
-          <Celula clasa="g-surse" titlu="Cererile vin de peste tot," gri="ajung într-un singur loc.">
+          <Celula clasa="g-surse" titlu="Cererile vin din mai multe surse," gri="iar ele ajung într-un singur loc.">
             <Surse />
           </Celula>
-          <Celula clasa="g-modif" titlu="Ne scrii ce vrei schimbat," gri="e gata într-o zi lucrătoare.">
+          <Celula clasa="g-modif" titlu="Ne spui ce modificări sunt necesare," gri="iar noi le efectuăm într-o zi lucrătoare.">
             <Modificare />
           </Celula>
           <Celula clasa="g-grafic" titlu="Vezi de unde vin cererile," gri="lună de lună.">
             <Grafic />
           </Celula>
-          <Celula clasa="g-unelte" titlu="Legat de ce folosești deja," gri="fără programe noi de învățat.">
+          <Celula clasa="g-unelte" titlu="Ce folosești deja," gri="fără programe noi de învățat.">
             <Unelte />
           </Celula>
           <Celula clasa="g-domeniu" titlu="Domeniul și conturile," gri="pe numele tău.">

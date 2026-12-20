@@ -15,7 +15,7 @@ export function Portofoliu() {
   return (
     <section className="n-sectiune" id="portofoliu">
       <div className="n-w">
-        <h2 className="n-cap"><span>Ce am construit deja.</span> <span className="n-gri">Munca noastră, <em>nu clienți inventați.</em></span></h2>
+        <h2 className="n-cap"><span>Ce am construit deja.</span> <span className="n-gri">Iată câteva dintre <em>proiectele noastre.</em></span></h2>
         <p className="p-intro">Proiectele sunt reale. Ecranele de mai jos sunt simulări, cu date fictive.</p>
         <div className="p-stiva">
           {PORTOFOLIU_NOU.map((p, n) => (

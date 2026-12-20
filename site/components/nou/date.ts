@@ -3,19 +3,25 @@
 // Scenele din fereastră sunt simulări, cu date fictive, și sunt marcate așa pe pagină.
 
 export const EROU = {
-  eticheta: "Site-uri și automatizări",
-  pentru: "pentru firme",
+  eticheta: "Site-uri, automatizări și CRM-uri",
   titlu1: "Site-ul firmei tale, gata în 2–3 săptămâni.",
-  titlu2: "Prima pagină o vezi",
+  titlu2: "Demo gratuit,",
   cheie: "înainte să plătești.",
-  text: "Facem site-uri și automatizări pentru cafenele, saloane, clinici și agenții imobiliare. De la 450 €, cu prețul scris în ofertă.",
+  // variantele textului de sub titlu, cu comutator pe pagină (EroText.tsx); Andrei alege una, restul se șterg
+  texte: [
+    "Crește-ți vizibilitatea online și eficientizează procesele prin automatizări și CRM-uri.",
+    "Orice firmă are nevoie să fie găsită online și să-și folosească mai bine timpul. Noi facem site-ul, automatizările și CRM-ul.",
+    "Site-ul te ajută să fii găsit online. Automatizările și CRM-ul îți economisesc timpul pierdut cu mesaje, programări și evidențe.",
+    "Fii mai ușor de găsit online și petrece mai puțin timp cu mesajele și programările. De restul ne ocupăm noi.",
+    "Facem site-ul care te prezintă online, automatizările care răspund în locul tău și CRM-ul în care îți ții toți clienții.",
+  ],
   bife: ["Fără obligații", "Răspuns într-o zi lucrătoare", "Domeniul pe numele tău"],
 } as const;
 
 export const PROMISIUNI = [
-  { semn: "proba", titlu: "Prima pagină înainte de plată", text: "O vezi și o încerci. Abia apoi hotărăști." },
+  { semn: "proba", titlu: "Demo gratuit înainte de plată", text: "Vezi prima pagină, abia apoi te hotărăști." },
   { semn: "pret", titlu: "Prețul din ofertă nu crește", text: "Ce scrie în oferta semnată, atât plătești." },
-  { semn: "cheie", titlu: "Domeniul și conturile sunt ale tale", text: "Pe numele tău, de la început. Pleci oricând cu ele." },
+  { semn: "cheie", titlu: "Domeniul și conturile sunt ale tale", text: "Pe numele tău, de la început." },
   { semn: "zi", titlu: "Răspuns într-o zi lucrătoare", text: "La mesaje, la formular și la cereri de modificare." },
 ] as const;
 
@@ -32,24 +38,24 @@ export const GRUPE: { nume: string; servicii: Serviciu[] }[] = [
   {
     nume: "Automatizări și AI",
     servicii: [
-      { nr: 4, slug: "automatizari", nume: "Automatizări", ce: "Răspunsurile, programările și reamintirile pleacă singure. Minimum 3 luni, plus contul n8n (aprox. 20 € pe lună).", pret: "de la 100 € / lună" },
-      { nr: 5, slug: "asistent-ai", nume: "Asistent AI și recepționer", ce: "Răspunde pe site, pe WhatsApp sau la telefon când tu nu poți.", pret: "de la 400 €" },
+      { nr: 4, slug: "automatizari", nume: "Automatizări", ce: "Răspunsurile, programările și reamintirile se fac în mod automat. Minimum 3 luni, plus contul n8n (aprox. 20 € pe lună).", pret: "de la 100 € / lună" },
+      { nr: 5, slug: "asistent-ai", nume: "Asistent AI și recepționer", ce: "Chatbot live pe site. Răspunde pe WhatsApp sau la telefon când tu nu poți.", pret: "de la 400 €" },
     ],
   },
   {
     nume: "Vânzări",
     servicii: [
-      { nr: 6, slug: "crm", nume: "CRM", ce: "Cererile, apelurile și programările echipei, într-un singur loc. Plus 20 € pe lună de om, minimum 3.", pret: "de la 500 €" },
+      { nr: 6, slug: "crm", nume: "CRM", ce: "Sistem complet pentru echipe de vânzări.", pret: "de la 500 €" },
     ],
   },
 ];
 
 /** Pașii (fostele nume din „Acul” erau metafore de croitorie; acum spun direct ce se întâmplă). */
 export const PASI = [
-  { nume: "Apelul", termen: "gratuit", text: "Ne spui ce faci, cui vinzi și ce te încurcă. Noi întrebăm, tu nu pregătești nimic." },
-  { nume: "Prima pagină", termen: "în 2–3 zile lucrătoare", text: "Facem prima pagină a site-ului tău, cu textele tale, nu cu exemple." },
-  { nume: "O încerci", termen: "înainte de plată", text: "O vezi pe telefonul tău. Dacă nu e ce ți-ai dorit, ne oprim aici." },
-  { nume: "Ajustăm", termen: "2 runde incluse", text: "Schimbăm ce nu-ți place. Apoi facem restul paginilor." },
+  { nume: "Apelul", termen: "gratuit", text: "Avem o discuție deschisă despre afacerea ta, pentru a putea înțelege viziunea ta." },
+  { nume: "Demo gratuit", termen: "în 2–3 zile lucrătoare", text: "Aici îți arătăm primul model de test al site-ului tău." },
+  { nume: "Testezi", termen: "înainte de plată", text: "Vezi pagina pe telefon, iar apoi modificăm după preferințele tale." },
+  { nume: "Ajustăm", termen: "2 runde incluse", text: "Comunicăm continuu cu tine și modificăm restul site-ului în funcție de preferințele tale." },
   { nume: "Predăm", termen: "în 2–3 săptămâni", text: "Site-ul e live, domeniul e pe numele tău. 30 de zile reparăm gratuit orice eroare." },
 ] as const;
 
@@ -109,8 +115,8 @@ export const RECENZIE = {
 /* ---------- bucata 2: „Ce primești” (grila) și „Automatizările” (filele) ---------- */
 
 export const CE_PRIMESTI = {
-  titlu: "Ce primești,",
-  cheie: "nu doar un site.",
+  titlu: "Nu primești",
+  cheie: "doar un site.",
   surse: ["Formular de pe site", "WhatsApp", "Instagram", "Telefon"],
   modificare: {
     cerere: "Poți schimba programul de sâmbătă în 9–14?",
@@ -120,7 +126,7 @@ export const CE_PRIMESTI = {
     { cheie: "Domeniu", valoare: "clinica-ta.ro" },
     { cheie: "Proprietar", valoare: "tu", bifa: true },
     { cheie: "Conturile", valoare: "pe numele tău", bifa: true },
-    { cheie: "Dacă pleci", valoare: "le iei cu tine", bifa: true },
+    { cheie: "Dacă pleci", valoare: "rămân ale tale", bifa: true },
   ],
 } as const;
 
@@ -128,22 +134,22 @@ export const AUTOMATIZARI = [
   {
     id: "whatsapp",
     titlu: "WhatsApp: răspunde în câteva secunde",
-    text: "Întrebările despre program, prețuri și locuri libere primesc răspuns imediat, și seara târziu.",
+    text: "Întrebările despre program, prețuri și locuri libere primesc răspuns imediat, chiar și seara târziu.",
   },
   {
     id: "reamintire",
-    titlu: "Reamintirea: pacientul confirmă dintr-un clic",
-    text: "Cu o zi înainte pleacă reamintirea. Dacă nu poate veni, alege altă oră, iar locul se eliberează.",
+    titlu: "Reamintirea: pacientul primește mesajul în mod automat",
+    text: "Cu o zi înainte primește reamintirea. Dacă nu poate veni, alege altă oră, iar locul se eliberează.",
   },
   {
     id: "notificari",
-    titlu: "Notificări: afli pe loc de fiecare cerere",
-    text: "Cererile din site, din reclame și de pe WhatsApp ajung la tine pe telefon, cu tot ce trebuie știut.",
+    titlu: "Notificări: afli instant de fiecare cerere",
+    text: "Cererile din site, din reclame și de pe WhatsApp ajung la tine pe telefon.",
   },
   {
     id: "asistent",
     titlu: "Asistentul de pe site: răspunde când tu nu poți",
-    text: "Știe serviciile, prețurile de pornire și programul. Ce nu știe, îți trimite ție.",
+    text: "Cunoaște toate informațiile de pe site, iar ce nu știe îți trimite ție.",
   },
 ] as const;
 
@@ -155,9 +161,9 @@ export const DURATA_FILA = 3800;
 /* ---------- secțiunea „Site-uri” ---------- */
 
 export const SITEURI = {
-  titlu: "Un site făcut întâi pentru telefon,",
+  titlu: "Un site optimizat pentru telefon,",
   cheie: "de acolo te caută clienții.",
-  text: "Scriem noi textele, facem designul și îl punem pe domeniul tău. Prima pagină o vezi înainte să plătești.",
+  text: "Scriem noi textele, facem designul, iar domeniul îți aparține. Demo gratuit, înainte să plătești.",
   fapte: ["De la 450 €", "Gata în 2–3 săptămâni", "Textele scrise de noi"],
 } as const;
 
@@ -178,10 +184,10 @@ export const CLINICA = {
 
 /** Notițele de lângă telefonul care se derulează singur. */
 export const NOTITE_SITE = [
-  { id: "sus", titlu: "Butonul de programare, la un deget distanță", text: "Primul lucru pe care îl vede clientul: ce faci și cum te prinde." },
-  { id: "servicii", titlu: "Serviciile, spuse pe înțeles", text: "Scriem noi textele, fără cuvinte de reclamă." },
-  { id: "recenzii", titlu: "Recenziile, la vedere", text: "Ce spun pacienții, pus acolo unde se vede." },
-  { id: "contact", titlu: "Programul și harta, fără căutat", text: "Un apăsat pentru apel, unul pentru drum." },
+  { id: "sus", titlu: "Butonul de programare, la un click distanță", text: "Primul lucru pe care îl vede clientul: ce faci și cum se poate programa." },
+  { id: "servicii", titlu: "Serviciile, clar formulate", text: "Texte scrise pe înțelesul tuturor." },
+  { id: "recenzii", titlu: "Recenzii vizibile", text: "Părerea clienților, evidențiată pe site." },
+  { id: "contact", titlu: "Programul și harta", text: "Un click pentru apel, unul pentru locație." },
 ] as const;
 export const DURATA_NOTITA = 2600;
 
@@ -200,27 +206,27 @@ export const PORTOFOLIU_NOU: {
     id: "crm",
     eticheta: "Proiect propriu · CRM",
     titlu: "CRM pentru echipe de vânzări",
-    text: "Cererile, apelurile, programările și reclamele Meta, într-un singur loc. L-am făcut întâi pentru noi, apoi l-am dus până unde poate lucra o echipă întreagă.",
-    bife: ["Fiecare cerere vine cu sursa și stadiul ei", "Programările intră în Google Calendar", "Pagina „Azi”: pe cine suni și ce urmează"],
+    text: "Un sistem CRM îți oferă claritate completă asupra proceselor comerciale și conectează echipa de vânzări într-o singură platformă.",
+    bife: ["Fiecare cerere are sursa și stadiul ei", "Programările intră în Google Calendar", "KPI bazat pe performanța echipei"],
   },
   {
     id: "imobiliare",
     eticheta: "Automatizare n8n · imobiliare",
     titlu: "Lead-uri pentru o agenție imobiliară",
-    text: "Fiecare cerere primește un scor de la AI. Agentul află pe loc, iar clientul primește proprietăți potrivite, fără să le caute nimeni de mână.",
-    bife: ["Scor de la AI pentru fiecare cerere", "Agentul află pe Telegram, în aceeași clipă", "Clientul primește 3 proprietăți, apoi follow-up"],
+    text: "Fiecare cerere primește un scor de la AI. Agentul află pe loc, iar clientul primește proprietăți potrivite, fără să le caute nimeni manual.",
+    bife: ["Calificarea clientului pentru fiecare cerere", "Notificări instant pe Telegram", "Clientul primește 3 proprietăți"],
   },
   {
     id: "lipsuri",
     eticheta: "Automatizare n8n · clinici",
     titlu: "Pacienții care n-au venit",
-    text: "Seara, clinica vede cine a lipsit de la programare. Pacientul e rugat frumos să aleagă altă oră, fără ca recepția să mai sune pe nimeni.",
+    text: "În afara programului, sistemul vede cine a lipsit de la programare, iar pacientul primește un mesaj automat de reprogramare.",
     bife: ["Pornește singură în fiecare seară, la 21:00", "SMS de reprogramare pentru cine a lipsit", "Raportul zilei, pe Telegram"],
   },
   {
     id: "carusele",
-    eticheta: "Automatizare n8n · conținut",
-    titlu: "Carusele de Instagram, din știri",
+    eticheta: "Automatizare n8n · social media",
+    titlu: "Postări pentru Instagram",
     text: "Dimineața citește noutățile din AI, alege subiectul și scrie caruselul în română. Rămâne doar să-l verifici și să-l postezi.",
     bife: ["Alege singură știrea zilei", "Scrie textul și face slide-urile", "Totul ajunge în Drive, cu previzualizare pe Telegram"],
   },
@@ -228,7 +234,7 @@ export const PORTOFOLIU_NOU: {
     id: "concepte",
     eticheta: "Concepte",
     titlu: "Site-uri-concept pentru firme",
-    text: "Cum ar putea arăta site-ul unei clinici, al unei frizerii sau al unui salon de tatuaje. Sunt concepte făcute de noi, nu site-uri de clienți.",
+    text: "Cum ar putea arăta site-ul unei clinici, al unei frizerii sau al unui salon de tatuaje. Sunt concepte făcute de noi, diferite de cele uzuale.",
     bife: ["Clinică: prima vizită explicată pas cu pas", "Frizerie: prețuri la vedere și programare", "Tatuaje: lucrările expuse ca tablouri"],
   },
 ];

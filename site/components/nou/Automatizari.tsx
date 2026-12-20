@@ -38,7 +38,7 @@ export function Automatizari() {
   return (
     <section className="n-sectiune" id="automatizari">
       <div className="n-w">
-        <h2 className="n-cap"><span>Răspunsurile, reamintirile și notificările</span> <em>pleacă singure.</em></h2>
+        <h2 className="n-cap"><span>Răspunsurile, reamintirile și notificările</span> <em>se trimit în mod automat.</em></h2>
         <div className="a-grila" ref={ref}>
           <ul className="a-lista" role="tablist" aria-label="Exemple de automatizări">
             {AUTOMATIZARI.map((x, n) => (

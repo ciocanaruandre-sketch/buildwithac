@@ -48,7 +48,7 @@ export function Formular({ serviciu: implicit, ghid }: { serviciu?: CheieServici
       <div className="fo-text">
         <h2 className="n-cap"><span>Nu știi de unde să începi?</span> <em>Întreabă-ne.</em></h2>
         <p className="fo-intro">
-          Începem cu o analiză gratuită. Ne spui ce faci și ce te încurcă. Îți spunem dacă un site sau o automatizare are sens pentru tine, sau dacă îți ajunge ceva mai simplu.
+          Începem cu o analiză gratuită. Ne spui ce faci și cu ce situații te confrunți. Îți arătăm dacă un site sau o automatizare are sens pentru tine.
         </p>
         {/* demo-ul e doar la site-uri (Andrei, 2026-12-17): dispare când e aleasă altă pastilă */}
         <ul className="fo-prom">{PROMISIUNI.filter((p) => p !== DEMO || !serviciu || serviciu === "site").map((p) => <li key={p}><Bifa />{p}</li>)}</ul>

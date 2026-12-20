@@ -13,7 +13,6 @@ import "./subsol.css";
 const PAGINI = [
   { href: "/nou#cum-lucram", nume: "Cum lucrăm" },
   { href: "/nou#portofoliu", nume: "Portofoliu" },
-  { href: "/nou#cine-suntem", nume: "Cine suntem" },
   { href: "/nou/ghiduri", nume: "Ghiduri" },
 ];
 const SERVICII = GRUPE.flatMap((g) => g.servicii);

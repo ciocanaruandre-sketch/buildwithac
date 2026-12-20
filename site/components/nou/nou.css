@@ -239,7 +239,7 @@
 .n-rand:hover { background: #f3f1ec; }
 .n-rand:hover h4 { color: var(--acc); }
 .n-nr { display: none; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
-.n-rand h4 { grid-row: 1; font-size: 18px; font-weight: 600; letter-spacing: -.02em; transition: color .2s; }
+.n-rand h4 { grid-row: 1; font-size: 18px; font-weight: 750; letter-spacing: -.02em; transition: color .2s; }
 .n-pret { grid-row: 1; grid-column: 2; font-weight: 600; white-space: nowrap; text-align: right; }
 .n-rand p { grid-column: 1 / -1; font-size: 14.5px; max-width: 58ch; color: var(--mut); }
 .n-rand .n-sag { display: none; color: var(--acc); opacity: .5; }
@@ -892,7 +892,7 @@ details[open] .sv-plus::after { transform: rotate(0); }
   transition: background .2s;
 }
 .an-grupa a:hover { background: rgba(11, 9, 8, .045); }
-.an-snume { font-weight: 600; letter-spacing: -.015em; }
+.an-snume { font-weight: 750; letter-spacing: -.015em; }
 .an-spret { font-size: 13px; color: var(--mut); white-space: nowrap; }
 .an-sce { grid-column: 1 / -1; grid-row: 2; font-size: 13.5px; line-height: 1.45; color: var(--mut); }
 .an-grupa a[aria-current="page"] .an-snume { color: var(--acc); }

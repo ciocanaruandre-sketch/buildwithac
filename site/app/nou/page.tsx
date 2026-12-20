@@ -11,7 +11,7 @@ import { CumLucram } from "@/components/nou/CumLucram";
 import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
 import { Subsol } from "@/components/nou/Subsol";
-import { CineSuntem } from "@/components/nou/CineSuntem";
+import { EroText } from "@/components/nou/EroText";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
 // Homepage-ul nou, în lucru (stilul B3). Ascuns: fără indexare, fără link din site.
@@ -52,14 +52,14 @@ export default function PaginaNoua() {
           <div className="fd" aria-hidden="true" />
           <div className="n-w n-erou-grila">
             <div className="n-erou-text">
-              <p className="n-eticheta"><b>{EROU.eticheta}</b> {EROU.pentru}</p>
+              <p className="n-eticheta"><b>{EROU.eticheta}</b></p>
               <h1>
                 {EROU.titlu1} <span className="n-gri">{EROU.titlu2} <em>{EROU.cheie}</em></span>
               </h1>
-              <p className="n-lead">{EROU.text}</p>
+              <EroText />
               <div className="n-ctas">
                 <a className="n-btn n-btn-primar" href="#final">Cere analiza gratuită <Sageata /></a>
-                <a className="n-btn n-btn-second" href="#servicii">Vezi prețurile</a>
+                <a className="n-btn n-btn-second" href="#servicii">Vezi serviciile</a>
               </div>
               <ul className="n-bife">
                 {EROU.bife.map((b) => <li key={b}><Bifa />{b}</li>)}
@@ -120,7 +120,7 @@ export default function PaginaNoua() {
           </div>
         </section>
 
-        <CineSuntem />
+        {/* „Cine suntem” (CineSuntem.tsx) e scoasă deocamdată: Andrei o adaugă mai târziu (2026-12-20) */}
 
         <section className="n-sectiune n-final" id="final">
           <div className="n-w">
