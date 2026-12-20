@@ -25,7 +25,7 @@ export const GRUPE: { nume: string; servicii: Serviciu[] }[] = [
     servicii: [
       { nr: 1, slug: "site-de-prezentare", nume: "Site de prezentare", ce: "Până la 5 pagini, cu textele scrise de noi. Gata în 2–3 săptămâni.", pret: "de la 450 €" },
       { nr: 2, slug: "landing-page", nume: "Landing page", ce: "O singură pagină pentru o ofertă, un eveniment sau înscrieri. Gata în 1–2 săptămâni.", pret: "de la 300 €" },
-      { nr: 3, slug: "mentenanta", nume: "Mentenanță", ce: "Găzduirea, actualizările și o oră de modificări pe lună. Se oprește oricând.", pret: "de la 40 € / lună" },
+      { nr: 3, slug: "mentenanta", nume: "Mentenanță", ce: "Actualizările, reparațiile și o oră de modificări pe lună. Se oprește oricând.", pret: "de la 40 € / lună" },
     ],
   },
   {
