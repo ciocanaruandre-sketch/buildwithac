@@ -173,7 +173,7 @@ export function AlteServicii({ p }: { p: PaginaServiciu }) {
   const alte = GRUPE.flatMap((g) => g.servicii).filter((s) => s.slug !== p.slug);
   return (
     <div className="sv-bucata">
-      <Titlu a="Alte servicii." b="Le poți lua și împreună." />
+      <Titlu a="Alte servicii." />
       <ul className="n-lista sv-alte">
         {alte.map((s) => (
           <li key={s.slug}>
