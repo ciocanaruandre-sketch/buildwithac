@@ -29,7 +29,7 @@ export function CumLucram() {
     <section className="n-sectiune c-sectiune" id="cum-lucram">
       <div className="n-w">
         <p className="c-pastila"><i />Cum lucrăm</p>
-        <h2 className="n-cap c-titlu"><span>De la primul apel la site‑ul publicat,</span> <em>în 2–3 săptămâni.</em></h2>
+        <h2 className="n-cap c-titlu"><span>De la primirea materialelor la site‑ul publicat,</span> <em>în 2–3 săptămâni.</em></h2>
       </div>
 
       <div className="c-intrebari" aria-label="Întrebări pe care ni le pun firmele">

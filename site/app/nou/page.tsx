@@ -11,7 +11,6 @@ import { CumLucram } from "@/components/nou/CumLucram";
 import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
 import { Subsol } from "@/components/nou/Subsol";
-import { EroText } from "@/components/nou/EroText";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
 // Homepage-ul nou, în lucru (stilul B3). Ascuns: fără indexare, fără link din site.
@@ -56,7 +55,7 @@ export default function PaginaNoua() {
               <h1>
                 {EROU.titlu1} <span className="n-gri">{EROU.titlu2} <em>{EROU.cheie}</em></span>
               </h1>
-              <EroText />
+              <p className="n-lead">{EROU.text}</p>
               <div className="n-ctas">
                 <a className="n-btn n-btn-primar" href="#final">Cere analiza gratuită <Sageata /></a>
                 <a className="n-btn n-btn-second" href="#servicii">Vezi serviciile</a>

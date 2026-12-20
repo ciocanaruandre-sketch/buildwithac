@@ -17,7 +17,7 @@ export function CePrimesti() {
           <Celula clasa="g-surse" titlu="Cererile vin din mai multe surse," gri="iar ele ajung într-un singur loc.">
             <Surse />
           </Celula>
-          <Celula clasa="g-modif" titlu="Ne spui ce modificări sunt necesare," gri="iar noi le efectuăm într-o zi lucrătoare.">
+          <Celula clasa="g-modif" titlu="Ne spui ce modificări sunt necesare," gri="iar noi îți răspundem în cel mult o zi lucrătoare.">
             <Modificare />
           </Celula>
           <Celula clasa="g-grafic" titlu="Vezi de unde vin cererile," gri="lună de lună.">

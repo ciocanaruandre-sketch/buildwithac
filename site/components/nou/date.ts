@@ -7,14 +7,7 @@ export const EROU = {
   titlu1: "Site-ul firmei tale, gata în 2–3 săptămâni.",
   titlu2: "Demo gratuit,",
   cheie: "înainte să plătești.",
-  // variantele textului de sub titlu, cu comutator pe pagină (EroText.tsx); Andrei alege una, restul se șterg
-  texte: [
-    "Crește-ți vizibilitatea online și eficientizează procesele prin automatizări și CRM-uri.",
-    "Orice firmă are nevoie să fie găsită online și să-și folosească mai bine timpul. Noi facem site-ul, automatizările și CRM-ul.",
-    "Site-ul te ajută să fii găsit online. Automatizările și CRM-ul îți economisesc timpul pierdut cu mesaje, programări și evidențe.",
-    "Fii mai ușor de găsit online și petrece mai puțin timp cu mesajele și programările. De restul ne ocupăm noi.",
-    "Facem site-ul care te prezintă online, automatizările care răspund în locul tău și CRM-ul în care îți ții toți clienții.",
-  ],
+  text: "Site-ul te ajută să fii găsit online. Automatizările și CRM-ul îți economisesc timpul pierdut cu mesaje, programări și evidențe.",
   bife: ["Fără obligații", "Răspuns într-o zi lucrătoare", "Domeniul pe numele tău"],
 } as const;
 
