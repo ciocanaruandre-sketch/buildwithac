@@ -11,7 +11,7 @@ test.describe("producție", () => {
     await expect(page.locator("#portofoliu")).toBeVisible();
   });
 
-  test("site-urile-concept merg și nu intră în căutări", async ({ request }) => {
+  test("site-urile concept merg și nu intră în căutări", async ({ request }) => {
     for (const slug of ["clinica", "frizerie", "tatuaje"]) {
       const r = await request.get(`/concepte/${slug}`);
       expect(r.status()).toBe(200);

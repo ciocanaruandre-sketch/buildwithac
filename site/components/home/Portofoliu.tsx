@@ -45,7 +45,7 @@ export function Portofoliu() {
       <p className="intro">Proiecte făcute de mine și concepte pentru firme, ca să vezi cum ar putea arăta și al tău. Conceptele sunt marcate.</p>
       <div className="pa">
         <div className="sus">{deTip("proiect").map((el, i) => <Foaie key={el.titlu} el={el} mare={i === 0} />)}</div>
-        {([["Automatizări", "automatizare"], ["Site-uri-concept", "concept"]] as const).map(([titlu, tip]) => (
+        {([["Automatizări", "automatizare"], ["Site-uri concept", "concept"]] as const).map(([titlu, tip]) => (
           <div className="grup" key={tip}>
             <div className="grup-t hand" aria-hidden>{titlu}</div>
             {/* tabIndex: rândul se derulează și din tastatură */}

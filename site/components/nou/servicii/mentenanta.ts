@@ -38,7 +38,7 @@ export const MENTENANTA: PaginaServiciu = {
     { nume: "Ne scrii", termen: "oricând", text: "Ce vrei schimbat: un preț, o poză, programul de sărbători." },
     { nume: "Schimbăm", termen: "într-o zi lucrătoare", text: "Îți trimitem link-ul să te uiți după fiecare schimbare." },
     { nume: "Raportul", termen: "în fiecare lună", text: "Pe scurt, ce s-a întâmplat pe site luna trecută." },
-    { nume: "Dacă te oprești", termen: "oricând", text: "Mutăm site-ul pe un cont gratuit, pe numele tău. Rămâne live." },
+    { nume: "Dacă te oprești", termen: "oricând", text: "Mutăm site-ul pe un cont gratuit, pe numele tău. Rămâne publicat." },
   ],
   maiSimplu: {
     titlu: "Nu vrei abonament?",
@@ -49,7 +49,7 @@ export const MENTENANTA: PaginaServiciu = {
     { q: "Cât costă?", a: "De la 40 € pe lună. Modificările de peste o oră se ofertează separat, cu prețul spus înainte." },
     { q: "Ce intră într-o oră de modificări?", a: "Schimbări mici: texte, poze, prețuri, programul. O pagină nouă sau o funcție nouă se ofertează separat." },
     { q: "Ce scrie în raportul lunar?", a: "Câți oameni au intrat pe site, ce au căutat în Google ca să te găsească și câte mesaje ai primit." },
-    { q: "Pot să mă opresc?", a: "Oricând, fără perioadă minimă. Mutăm site-ul pe un cont gratuit, pe numele tău, și rămâne live." },
+    { q: "Pot să mă opresc?", a: "Oricând, fără perioadă minimă. Mutăm site-ul pe un cont gratuit, pe numele tău, și rămâne publicat." },
     { q: "Domeniul intră în preț?", a: "Nu. Îl plătești tu, o dată pe an, și e pe numele tău de la început." },
     { q: "Faceți mentenanță și pentru un site făcut de altcineva?", a: "Nu. O facem doar pentru site-urile făcute de noi, pe care le cunoaștem bine." },
     { q: "Al cui rămâne site-ul?", a: "Al tău. Domeniul e pe numele tău de la început, cu sau fără mentenanță." },

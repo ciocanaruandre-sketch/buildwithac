@@ -38,7 +38,7 @@ export const LANDING_PAGE: PaginaServiciu = {
     { nume: "Prima variantă", termen: "în 2–3 zile lucrătoare", text: "Facem pagina cu textele tale, nu cu exemple." },
     { nume: "O încerci", termen: "înainte de plată", text: "O vezi pe telefonul tău. Dacă nu e ce ți-ai dorit, ne oprim aici." },
     { nume: "Ajustăm", termen: "2 runde incluse", text: "Schimbăm ce nu-ți place, până e gata de reclamă." },
-    { nume: "Predăm", termen: "în 1–2 săptămâni", text: "Pagina e live, domeniul e pe numele tău. 30 de zile reparăm gratuit orice eroare." },
+    { nume: "Predăm", termen: "în 1–2 săptămâni", text: "Pagina e publicată, domeniul e pe numele tău. 30 de zile reparăm gratuit orice eroare." },
   ],
   maiSimplu: {
     eticheta: "Când ai nevoie de mai mult",

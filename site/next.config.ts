@@ -12,11 +12,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/pdf/:fisier*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
-      // site-urile-concept: firme inventate, nu trebuie să apară în căutări
+      // site-urile concept: firme inventate, nu trebuie să apară în căutări
       { source: "/concepte/:cale*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
-  // site-urile-concept sunt pagini statice, fără meniul și subsolul site-ului
+  // site-urile concept sunt pagini statice, fără meniul și subsolul site-ului
   async rewrites() {
     return [{ source: "/concepte/:slug", destination: "/concepte/:slug/index.html" }];
   },

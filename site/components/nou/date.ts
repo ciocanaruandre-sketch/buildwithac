@@ -12,7 +12,7 @@ export const EROU = {
 } as const;
 
 export const PROMISIUNI = [
-  { semn: "proba", titlu: "Demo gratuit înainte de plată", text: "Vezi prima pagină, abia apoi te hotărăști." },
+  { semn: "proba", titlu: "Demo gratuit înainte de plată", text: "Vezi demo-ul, abia apoi te hotărăști." },
   { semn: "pret", titlu: "Prețul din ofertă nu crește", text: "Ce scrie în oferta semnată, atât plătești." },
   { semn: "cheie", titlu: "Domeniul și conturile sunt ale tale", text: "Pe numele tău, de la început." },
   { semn: "zi", titlu: "Răspuns într-o zi lucrătoare", text: "La mesaje, la formular și la cereri de modificare." },
@@ -49,7 +49,7 @@ export const PASI = [
   { nume: "Demo gratuit", termen: "în 2–3 zile lucrătoare", text: "Aici îți arătăm primul model de test al site-ului tău." },
   { nume: "Testezi", termen: "înainte de plată", text: "Vezi pagina pe telefon, iar apoi modificăm după preferințele tale." },
   { nume: "Ajustăm", termen: "2 runde incluse", text: "Comunicăm continuu cu tine și modificăm restul site-ului în funcție de preferințele tale." },
-  { nume: "Predăm", termen: "în 2–3 săptămâni", text: "Site-ul e live, domeniul e pe numele tău. 30 de zile reparăm gratuit orice eroare." },
+  { nume: "Predăm", termen: "în 2–3 săptămâni", text: "Site-ul e publicat, domeniul e pe numele tău. 30 de zile reparăm gratuit orice eroare." },
 ] as const;
 
 /* ---------- scenele din fereastră: o singură cerere, urmărită de la început la sfârșit ---------- */
@@ -226,7 +226,7 @@ export const PORTOFOLIU_NOU: {
   {
     id: "concepte",
     eticheta: "Concepte",
-    titlu: "Site-uri-concept pentru firme",
+    titlu: "Site-uri concept pentru firme",
     text: "Cum ar putea arăta site-ul unei clinici, al unei frizerii sau al unui salon de tatuaje. Sunt concepte făcute de noi, diferite de cele uzuale.",
     bife: ["Clinică: prima vizită explicată pas cu pas", "Frizerie: prețuri la vedere și programare", "Tatuaje: lucrările expuse ca tablouri"],
   },

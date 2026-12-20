@@ -3,9 +3,9 @@
 import { CONCEPTE, PASI } from "../date";
 import type { Lucrare, PaginaServiciu } from "./tipuri";
 
-/** Site-urile-concept, mereu etichetate „Concept” (le folosește și landing page-ul). */
+/** Site-urile concept, mereu etichetate „Concept” (le folosește și landing page-ul). */
 export const LUCRARI_CONCEPTE: { titlu: { a: string; b: string }; lista: Lucrare[] } = {
-  titlu: { a: "Cum arată.", b: "Site-uri-concept făcute pentru diferite tipuri de afaceri." },
+  titlu: { a: "Cum arată.", b: "Site-uri concept făcute pentru diferite tipuri de afaceri." },
   lista: CONCEPTE.map((c) => ({ ...c, eticheta: "Concept" })),
 };
 
@@ -34,7 +34,7 @@ export const SITE_PREZENTARE: PaginaServiciu = {
     { titlu: "Înscrierea în Google", text: "Search Console, harta site-ului și cererea de indexare, ca site-ul să apară în căutări." },
   ],
   nuIntra: [
-    "Pagini peste cele 5 (le facem, dar prețul crește)",
+    "Versiunea în altă limbă",
     "Funcții noi după ce ai aprobat site\u2011ul",
     "Schimbarea designului aprobat",
     "Ședințe foto",
