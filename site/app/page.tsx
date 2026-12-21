@@ -12,13 +12,21 @@ import { Calcul } from "@/components/nou/Calcul";
 import { Formular } from "@/components/nou/Formular";
 import { Subsol } from "@/components/nou/Subsol";
 import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
+import { SITE } from "@/lib/config";
 
 // Homepage-ul (stilul B3, ales de Andrei pe 2026-12-15).
+// Titlul din Google e cel de pe copertă, iar descrierea nu pomenește AI-ul (Andrei, 2026-12-21).
 export const metadata: Metadata = {
-  title: "Site-uri, automatizări și CRM pentru firme · buildwithac",
-  description: "Site-ul firmei tale, gata în 2–3 săptămâni, cu demo gratuit înainte să plătești. Plus automatizări, asistent AI și CRM.",
+  title: `${EROU.titlu1.replace(/\.$/, "")} · buildwithac`,
+  description: "Demo gratuit, înainte să plătești. Facem site-uri, automatizări și CRM-uri, ca să fii găsit online și să nu mai pierzi timp cu mesaje și programări.",
   alternates: { canonical: "/" },
 };
+
+// numele și logo-ul firmei, pentru Google
+const LD = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "buildwithac", url: SITE.url },
+  { "@context": "https://schema.org", "@type": "Organization", name: "buildwithac", url: SITE.url, logo: `${SITE.url}/logo.png`, sameAs: [SITE.instagram.url, SITE.tiktok.url] },
+];
 
 const ICONITE: Record<string, ReactNode> = {
   proba: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
@@ -46,6 +54,7 @@ function Bifa() {
 export default function Acasa() {
   return (
     <div className="n-pagina">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
       <Antet />
       <main>
         <section className="n-erou">
