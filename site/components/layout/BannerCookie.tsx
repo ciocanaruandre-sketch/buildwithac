@@ -52,7 +52,7 @@ export function BannerCookie() {
       <div>
         <h2>Cookie-uri</h2>
         <p>
-          Folosesc cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.{" "}
+          Folosim cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.{" "}
           <Link href="/confidentialitate#cookie-uri">Detalii</Link>
         </p>
       </div>

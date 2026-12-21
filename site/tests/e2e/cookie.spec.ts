@@ -30,7 +30,7 @@ const linisteClarity = async (page: Page) => { await page.waitForTimeout(800); e
 test("la prima vizită apare bannerul și nu se cere nimic de la Clarity", async ({ page }) => {
   await page.goto("/");
   await expect(banner(page).getByRole("heading", { name: "Cookie-uri" })).toBeVisible();
-  await expect(banner(page)).toContainText("Folosesc cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.");
+  await expect(banner(page)).toContainText("Folosim cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.");
   await expect(banner(page).getByRole("link", { name: "Detalii" })).toHaveAttribute("href", "/confidentialitate#cookie-uri");
   await expect(buton(page, "Refuz")).toBeVisible();
   await expect(buton(page, "Accept")).toBeVisible();

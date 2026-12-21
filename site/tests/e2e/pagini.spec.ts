@@ -64,6 +64,14 @@ test("confidențialitate: CRM-ul, Supabase în UE și cererile fără nume după
   await expect(main).toContainText("copie de siguranță a CRM-ului");
 });
 
+test("confidențialitate: contactul prin WhatsApp, cine vede datele și cât le păstrăm", async ({ page }) => {
+  await page.goto("/confidentialitate");
+  const main = page.locator("main");
+  await expect(main).toContainText("Când ne suni sau ne scrii pe WhatsApp");
+  await expect(main).toContainText("WhatsApp Ireland Limited");
+  await expect(main).toContainText("Conversațiile de pe WhatsApp le păstrăm cât avem nevoie de ele");
+});
+
 test("confidențialitate: rezumatul de sus pomenește formularul de contact", async ({ page }) => {
   await page.goto("/confidentialitate");
   const rezumat = page.locator("main p", { hasText: "Pe scurt" });
