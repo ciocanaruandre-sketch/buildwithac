@@ -11,6 +11,7 @@ import type { PaginaServiciu } from "./tipuri";
 
 export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
   slug: "automatizari",
+  seo: { titlu: "Automatizări pentru firme", descriere: "Răspunsuri, programări și reamintiri, în mod automat. Le construim în contul tău și le ținem în funcțiune." },
   cheie: "automatizari",
   grupa: "Automatizări și AI",
   nume: "Automatizări",

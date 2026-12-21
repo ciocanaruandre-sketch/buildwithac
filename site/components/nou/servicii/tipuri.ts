@@ -6,6 +6,8 @@ export type Lucrare = { nume: string; poza: string; eticheta: string; link?: str
 /** Tot conținutul unei pagini de serviciu. „Site de prezentare” e prima; celelalte 5 folosesc aceeași formă. */
 export type PaginaServiciu = {
   slug: string;
+  /** pentru Google: titlul (prețul se adaugă singur, din `pret`) și descrierea */
+  seo: { titlu: string; descriere: string };
   /** pastila aleasă din oficiu în formular */
   cheie: CheieServiciu;
   /** grupa din lista de servicii, scrisă sus, lângă „Servicii” */

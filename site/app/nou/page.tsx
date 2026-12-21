@@ -15,7 +15,8 @@ import { EROU, GRUPE, PROMISIUNI } from "@/components/nou/date";
 
 // Homepage-ul nou, în lucru (stilul B3). Ascuns: fără indexare, fără link din site.
 export const metadata: Metadata = {
-  title: "buildwithac · site-ul nou (ciornă)",
+  title: "Site-uri, automatizări și CRM pentru firme · buildwithac",
+  description: "Site-ul firmei tale, gata în 2–3 săptămâni, cu demo gratuit înainte să plătești. Plus automatizări, asistent AI și CRM.",
   robots: { index: false, follow: false },
 };
 

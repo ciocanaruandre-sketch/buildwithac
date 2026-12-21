@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = ghidFirmeDupaSlug((await params).slug);
   if (!g) return {};
   return {
-    title: `${g.titluSeo ?? g.titlu} · buildwithac (ciornă)`,
+    title: `${g.titluSeo ?? g.titlu} · buildwithac`,
     description: g.descriere,
     robots: { index: false, follow: false },
     openGraph: { title: g.titlu, description: g.descriere, type: "article" },

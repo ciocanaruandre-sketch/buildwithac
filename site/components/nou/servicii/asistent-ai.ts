@@ -8,6 +8,7 @@ import type { PaginaServiciu } from "./tipuri";
 
 export const ASISTENT_AI: PaginaServiciu = {
   slug: "asistent-ai",
+  seo: { titlu: "Asistent AI / Recepționer", descriere: "Asistentul răspunde pe site, la orice oră. Recepționerul răspunde la telefon, când tu nu poți. Amândoi fac programări." },
   cheie: "automatizari",
   grupa: "Automatizări și AI",
   nume: "Asistent AI / Recepționer",

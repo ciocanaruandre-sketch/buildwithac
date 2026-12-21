@@ -5,6 +5,7 @@ import type { PaginaServiciu } from "./tipuri";
 
 export const LANDING_PAGE: PaginaServiciu = {
   slug: "landing-page",
+  seo: { titlu: "Landing page", descriere: "O singură pagină pentru o ofertă, un eveniment, înscrieri sau o lansare. Gata în 1–2 săptămâni, cu demo gratuit înainte să plătești." },
   cheie: "site",
   grupa: "Site-uri",
   nume: "Landing page",

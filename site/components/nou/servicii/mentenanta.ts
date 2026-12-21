@@ -6,6 +6,7 @@ import type { PaginaServiciu } from "./tipuri";
 
 export const MENTENANTA: PaginaServiciu = {
   slug: "mentenanta",
+  seo: { titlu: "Mentenanță site", descriere: "Actualizări, reparații și o oră de modificări pe lună, pentru site-urile făcute de noi. Se oprește oricând." },
   cheie: "site",
   grupa: "Site-uri",
   nume: "Mentenanță",

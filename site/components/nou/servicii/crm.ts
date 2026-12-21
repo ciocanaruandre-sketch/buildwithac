@@ -9,6 +9,7 @@ import type { PaginaServiciu } from "./tipuri";
 
 export const CRM_PAGINA: PaginaServiciu = {
   slug: "crm",
+  seo: { titlu: "CRM pentru echipe de vânzări", descriere: "Cererile, apelurile și programările echipei, într-un singur loc. Pornim de la CRM-ul nostru și îl adaptăm afacerii tale." },
   cheie: "crm",
   grupa: "Vânzări",
   nume: "CRM",

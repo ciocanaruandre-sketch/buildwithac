@@ -19,7 +19,13 @@ const gaseste = (slug: string) => PAGINI_SERVICII.find((p) => p.slug === slug);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = gaseste((await params).slug);
-  return { title: `buildwithac · ${p?.nume ?? "Serviciu"} (ciornă)`, robots: { index: false, follow: false } };
+  if (!p) return {};
+  return {
+    title: `${p.seo.titlu}, ${p.pret.replace(" / ", " pe ")} · buildwithac`,
+    description: p.seo.descriere,
+    // până la mutarea /nou → /
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function PaginaServiciuRuta({ params }: { params: Promise<{ slug: string }> }) {

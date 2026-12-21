@@ -9,8 +9,8 @@ import { ghiduriFirme, peCategorii } from "@/lib/ghiduri";
 
 // Lista ghidurilor pentru firme, în lucru (designul din 2026-12-17). Ascunsă: fără indexare, până la mutarea finală pe /ghiduri.
 export const metadata: Metadata = {
-  title: "Ghiduri · buildwithac (ciornă)",
-  description: "Ghiduri despre site-uri, automatizări și asistenți AI: cât costă, cât durează și ce îți trebuie.",
+  title: "Ghiduri despre site-uri și automatizări · buildwithac",
+  description: "Cât costă, cât durează și ce îți trebuie: ghiduri despre site-uri, automatizări și asistenți AI.",
   robots: { index: false, follow: false },
 };
 

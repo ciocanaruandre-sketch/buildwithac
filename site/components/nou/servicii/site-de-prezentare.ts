@@ -11,6 +11,7 @@ export const LUCRARI_CONCEPTE: { titlu: { a: string; b: string }; lista: Lucrare
 
 export const SITE_PREZENTARE: PaginaServiciu = {
   slug: "site-de-prezentare",
+  seo: { titlu: "Site de prezentare", descriere: "Până la 5 pagini, cu textele scrise de noi, gata în 2–3 săptămâni. Demo gratuit înainte să plătești, domeniul pe numele tău." },
   cheie: "site",
   grupa: "Site-uri",
   nume: "Site de prezentare",
