@@ -1,0 +1,9 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capturile n8n: luminos / întunecat / vechi</title>
+<style>body{margin:0;background:#f1efea;color:#0b0908;font:400 16px/1.5 Inter,system-ui,sans-serif;padding:28px 20px 110px}main{max-width:1100px;margin:auto}h2{font-size:30px;letter-spacing:-.04em;line-height:1.1;margin:0 0 20px}h2 span{color:#8c867d}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}@media(min-width:760px){ul{grid-template-columns:repeat(3,1fr)}}li{border-radius:18px;overflow:hidden;background:#fbfaf7;border:1px solid rgba(11,9,8,.1)}img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+p{margin:0;padding:14px 16px;font-weight:600}nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;background:#0b0908;padding:5px;border-radius:99px}button{border:0;background:none;color:#fff;font:600 14px Inter,system-ui;padding:11px 16px;border-radius:99px}button[aria-pressed=true]{background:#8a1426}</style>
+<main><h2>Cum arată. <span>Fluxuri n8n făcute de noi, capturi reale.</span></h2><ul id="l"></ul></main>
+<nav><button data-v="luminos">Luminos</button><button data-v="intunecat">Întunecat</button><button data-v="vechi">Cele de acum</button></nav>
+<script>const N=[["raspuns","Răspuns în primul minut"],["reamintiri","Reamintiri de programare"],["neprezentari","Pacienții care n-au venit"]],V=["Lead-uri pentru o agenție imobiliară","Pacienții care n-au venit","Postări pentru Instagram"];
+function f(v){l.innerHTML=N.map((n,i)=>`<li><img src="capturi-n8n/${v=="vechi"?"vechi-"+i:n[0]+"-"+v}.webp" alt=""><p>${v=="vechi"?V[i]:n[1]}</p></li>`).join("");document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v))}
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>f(b.dataset.v));f("luminos")</script></html>

@@ -54,11 +54,12 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
   },
   calculator: true,
   lucrari: {
-    titlu: { a: "Cum arată.", b: "Fluxuri n8n făcute de noi, capturi reale." },
+    titlu: { a: "Cum arată.", b: "Fluxuri n8n făcute de noi, capturi reale. Apasă pe una ca să o vezi mare." },
     lista: [
-      { nume: "Lead-uri pentru o agenție imobiliară", poza: "/portofoliu/imobiliare-leaduri.webp", eticheta: "n8n" },
-      { nume: "Pacienții care n-au venit", poza: "/portofoliu/clinica-noshow.webp", eticheta: "n8n" },
-      { nume: "Postări pentru Instagram", poza: "/portofoliu/instagram-carusele.webp", eticheta: "n8n" },
+      { nume: "Răspuns în primul minut", poza: "/portofoliu/n8n-raspuns.webp", link: "/portofoliu/n8n-raspuns.webp", eticheta: "n8n" },
+      { nume: "Reamintiri de programare", poza: "/portofoliu/n8n-reamintiri.webp", link: "/portofoliu/n8n-reamintiri.webp", eticheta: "n8n" },
+      { nume: "Pacienții care n-au venit", poza: "/portofoliu/n8n-neprezentari.webp", link: "/portofoliu/n8n-neprezentari.webp", eticheta: "n8n" },
+      { nume: "Lead-uri pentru o agenție imobiliară", poza: "/portofoliu/n8n-imobiliare.webp", link: "/portofoliu/n8n-imobiliare.webp", eticheta: "n8n" },
     ],
   },
   intrebari: [

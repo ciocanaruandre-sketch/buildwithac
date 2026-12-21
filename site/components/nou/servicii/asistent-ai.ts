@@ -64,6 +64,10 @@ export const ASISTENT_AI: PaginaServiciu = {
     linkText: "Vezi automatizările",
   },
   simulare: "asistent",
+  lucrari: {
+    titlu: { a: "Ce rulează în spate.", b: "Fluxul n8n al asistentului, captură reală. Apasă pe ea ca să o vezi mare." },
+    lista: [{ nume: "Asistentul de pe site", poza: "/portofoliu/n8n-asistent.webp", link: "/portofoliu/n8n-asistent.webp", eticheta: "n8n" }],
+  },
   intrebari: [
     { q: "Cât costă?", a: "De la 400\u00a0€ construirea, apoi de la 30\u00a0€ pe lună pentru ajustări și verificarea conversațiilor. Prețurile sunt aceleași la asistent și la recepționer, pentru fiecare în parte. Prețul exact e în oferta scrisă. Separat, plătești direct costul AI-ului și contul n8n, programul în care rulează asistentul (aprox. 20\u00a0€ pe lună), iar la recepționer și minutele de apel." },
     { q: "Ce intră în cei 30\u00a0€ pe lună?", a: "Reparațiile, trecerea pe un model AI nou când cel vechi e retras, schimbările de prețuri și program (până la o oră pe lună) și o verificare lunară a conversațiilor. Fără perioadă minimă: oprești oricând." },
