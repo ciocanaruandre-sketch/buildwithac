@@ -32,7 +32,7 @@ export const GRUPE: { nume: string; servicii: Serviciu[] }[] = [
     nume: "Automatizări și AI",
     servicii: [
       { nr: 4, slug: "automatizari", nume: "Automatizări", ce: "Răspunsurile, programările și reamintirile se fac în mod automat. Minimum 3 luni, plus contul n8n (aprox. 20 € pe lună).", pret: "de la 100 € / lună" },
-      { nr: 5, slug: "asistent-ai", nume: "Asistent AI și recepționer", ce: "Chatbot pe site. Răspunde pe WhatsApp sau la telefon când tu nu poți.", pret: "de la 400 €" },
+      { nr: 5, slug: "asistent-ai", nume: "Asistent AI / Recepționer", ce: "Chatbot pe site. Răspunde pe WhatsApp sau la telefon când tu nu poți.", pret: "de la 400 €" },
     ],
   },
   {

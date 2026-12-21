@@ -1,4 +1,4 @@
-import { AlteServicii, Cap, Cere, Cifre, DeHotarat, Intrebari, Lucrari, MaiSimplu, NuIntra, Pasi, Primesti, Simulare } from "./Bucati";
+import { AlteServicii, Cap, Cere, Cifre, DeHotarat, Intrebari, Lucrari, MaiSimplu, NuIntra, Pasi, Primesti, Separat, Simulare } from "./Bucati";
 import { BaraPret } from "./BaraPret";
 import { Calcul } from "../Calcul";
 import type { PaginaServiciu } from "./tipuri";
@@ -17,6 +17,7 @@ export function PaginaDeServiciu({ p }: { p: PaginaServiciu }) {
           <Cifre p={p} className="sv-a-scurt" />
           <Primesti p={p} />
           <NuIntra p={p} />
+          <Separat p={p} />
           <Pasi p={p} />
           <MaiSimplu p={p} />
           <Lucrari p={p} />

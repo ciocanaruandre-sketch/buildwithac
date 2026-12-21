@@ -34,7 +34,7 @@ export const LANDING_PAGE: PaginaServiciu = {
     "Reclamele plătite: bugetul și administrarea lor",
   ],
   pasi: [
-    { nume: "Apelul", termen: "gratuit", text: "Ne spui scopul paginii, cui i se adresează și de unde vin oamenii. Tu nu pregătești nimic." },
+    { nume: "Apelul", termen: "gratuit", text: "Ne spui scopul paginii, cui i se adresează și de unde vin oamenii." },
     { nume: "Demo gratuit", termen: "în 2–3 zile lucrătoare", text: "Facem pagina cu textele tale, nu cu exemple." },
     { nume: "O încerci", termen: "înainte de plată", text: "O vezi pe telefonul tău și ne spui ce vrei schimbat." },
     { nume: "Ajustăm", termen: "2 runde incluse", text: "Schimbăm ce nu-ți place, până e gata de publicat." },

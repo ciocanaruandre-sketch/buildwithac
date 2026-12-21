@@ -75,6 +75,22 @@ export function NuIntra({ p, titlu = true }: { p: PaginaServiciu; titlu?: boolea
   );
 }
 
+/** Ceva legat de serviciu, explicat separat (la asistent: recepționerul de la telefon). */
+export function Separat({ p }: { p: PaginaServiciu }) {
+  const s = p.separat;
+  if (!s) return null;
+  return (
+    <div className="sv-bucata">
+      <Titlu a={s.titlu.a} b={s.titlu.b} />
+      <ul className="sv-da">
+        {s.lista.map((x) => (
+          <li key={x.titlu}><span className="sv-semn"><Bifa /></span><div><h3>{x.titlu}</h3><p>{x.text}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Pasi({ p }: { p: PaginaServiciu }) {
   return (
     <div className="sv-bucata">

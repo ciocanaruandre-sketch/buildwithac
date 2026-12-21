@@ -21,6 +21,8 @@ export type PaginaServiciu = {
   /** titlul listei de jos (din oficiu: „Ce NU intră.” / „Le ofertăm separat, dacă ai nevoie.”) */
   nuIntraTitlu?: { a: string; b: string };
   nuIntra: string[];
+  /** ceva legat de serviciu, explicat separat (la asistent: recepționerul de la telefon) */
+  separat?: { titlu: { a: string; b: string }; lista: { titlu: string; text: string }[] };
   pasi: readonly { nume: string; termen: string; text: string }[];
   maiSimplu?: { eticheta?: string; titlu: string; text: string; link: string; linkText?: string };
   /** cu calculatorul de pe homepage (la Automatizări, hotărât pe 2026-12-14) */
