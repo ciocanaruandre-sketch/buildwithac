@@ -12,6 +12,15 @@ test("în afara producției, robots.txt blochează indexarea", async ({ request 
   expect(txt).toMatch(/Disallow: \//);
 });
 
+test("în Google, prima pagină are titlul copertii, fără AI, iar logo-ul e la adrese stabile", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Site-ul firmei tale, gata în 2–3 săptămâni · buildwithac");
+  const descriere = await page.locator('meta[name="description"]').getAttribute("content");
+  expect(descriere).toContain("Demo gratuit");
+  expect(descriere).not.toMatch(/\bAI\b/);
+  for (const cale of ["/logo.png", "/favicon.ico"]) expect((await request.get(cale)).status()).toBe(200);
+});
+
 test("prima pagină se indexează, are adresa canonică și imaginea nouă de la distribuire", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
