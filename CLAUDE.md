@@ -56,11 +56,11 @@ Nu se inventează clienți, cifre, recenzii sau notițe „greșeala mea”. O c
 Fără testare cap-coadă (decizia lui Andrei). Claude verifică singur tot ce se poate fără conturile lui Andrei: link-urile, cifrele din afară (pe site-ul oficial, azi), numele butoanelor. În ghid scrie „actualizat la [data]”. Testarea riguroasă rămâne pentru produsele plătite.
 
 ## Publicarea
-1. Ramura `ghid/<slug>`, pornită din `site-nou` cât există ramura asta (ghidurile ies odată cu site-ul nou), apoi din `main`. **Pe ramura publică nu ajung niciodată ghiduri neterminate.**
+1. Ramura `ghid/<slug>`, pornită din `main`. **Pe ramura publică nu ajung niciodată ghiduri neterminate.**
 2. Claude cercetează, îi arată lui Andrei structura, apoi scrie `site/content/ghiduri/<slug>/index.mdx` (note și surse în `continut/ghiduri/<slug>/note.md`).
 3. Lucrează cu Andrei pe text.
 4. `git push`: Vercel face o previzualizare, pe care Andrei o verifică pe telefon.
-5. La „Publică”: verificările, apoi unirea în ramura de bază, apoi push.
+5. La „Publică”: verificările, apoi unirea în `main`, apoi push.
 
 Pașii exacți sunt în `.claude/skills/ghid-nou/publicare.md`. Înainte de orice unire în `main`, rulează din `site/`: `npx vitest run`, `npm run verifica`, `npm run lint`.
 

@@ -8,5 +8,5 @@ export const size = MARIME_OG;
 export const contentType = "image/png";
 
 export default function Imagine() {
-  return imagineOg(EROU.eticheta, EROU.titlu1);
+  return imagineOg(EROU.eticheta, EROU.titlu1, { text: EROU.titlu2, cheie: EROU.cheie });
 }
