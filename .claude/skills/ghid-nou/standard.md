@@ -87,7 +87,7 @@ Numele meniurilor din exemple arată doar forma. În ghid scrii numele reale, ve
 - Fără poze și capturi (deocamdată). Ce se vede pe ecran se descrie în text.
 
 ## Link-urile
-- Spre serviciul ghidului: îl pune pagina (butonul cu prețul). În text, cel mult un link spre alt serviciu, dacă ajută (`/nou/servicii/mentenanta` până la lansare; la lansare devine `/servicii/…`).
+- Spre serviciul ghidului: îl pune pagina (butonul cu prețul). În text, cel mult un link spre alt serviciu, dacă ajută (`/servicii/mentenanta`).
 - Spre alte ghiduri: prin `inrudite`; în text, doar dacă trimite chiar la răspuns.
 - Spre surse: în `surse`, nu în text. În text, doar link-ul oficial de care cititorul are nevoie ca să facă ceva (pagina de ajutor WhatsApp).
 

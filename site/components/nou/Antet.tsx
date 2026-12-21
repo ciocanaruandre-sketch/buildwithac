@@ -9,14 +9,14 @@ import { Logo } from "./Logo";
 // Bara de sus, varianta C „Foaia” (aleasă de Andrei pe 2026-12-16; A „Lista” și B „Banda” șterse):
 // pe ecran lat, „Servicii ▾” deschide un panou mare, cu propoziția și prețul fiecărui serviciu și un card „Cere analiza”;
 // pe telefon, butonul ☰ ridică de jos o foaie cu serviciile pe grupe.
-// Link-urile sunt <a> cu /nou#…, ca să meargă și de pe paginile de serviciu (cu <Link>, Next 16 păstrează pagina veche ascunsă).
+// Link-urile sunt <a> cu /#…, ca să meargă și de pe paginile de serviciu (cu <Link>, Next 16 păstrează pagina veche ascunsă).
 const LINKURI = [
-  { href: "/nou#cum-lucram", nume: "Cum lucrăm" },
-  { href: "/nou#portofoliu", nume: "Portofoliu" },
-  { href: "/nou/ghiduri", nume: "Ghiduri" },
+  { href: "/#cum-lucram", nume: "Cum lucrăm" },
+  { href: "/#portofoliu", nume: "Portofoliu" },
+  { href: "/ghiduri", nume: "Ghiduri" },
 ];
 
-const href = (slug: string) => `/nou/servicii/${slug}`;
+const href = (slug: string) => `/servicii/${slug}`;
 
 function Sageata({ jos }: { jos?: boolean }) {
   return (
@@ -52,7 +52,9 @@ function ListaServicii({ activ, lung, inchide }: { activ?: string; lung?: boolea
   );
 }
 
-/** `formular`: unde duce „Analiză gratuită”; pe paginile fără formular (404, confidențialitatea), la cel de pe prima pagină. */
+/**
+ * `formular`: unde duce „Analiză gratuită”; pe paginile fără formular (404, confidențialitatea), la cel de pe prima pagină.
+ */
 export function Antet({ activ, formular = "#formular" }: { activ?: string; formular?: string }) {
   const [sus, setSus] = useState(false);
   /** „lista”: panoul „Servicii” de pe ecran lat; „foaie”: meniul de pe telefon */
@@ -93,7 +95,7 @@ export function Antet({ activ, formular = "#formular" }: { activ?: string; formu
     <>
       <header ref={cap} className={`n-nav${sus || deschis ? " sus" : ""}`}>
         <div className="n-nav-in">
-          <a className="n-logo" href="/nou" aria-label="buildwithac, prima pagină">
+          <a className="n-logo" href="/" aria-label="buildwithac, prima pagină">
             <Logo />
           </a>
           <nav className="n-linkuri" aria-label="Meniu">

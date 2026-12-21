@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { citesteAcord, scrieAcord, EVENIMENT_SETARI } from "@/lib/acord";
 import { clarityPeGazda, clarityPornit, opresteClarity, pornesteClarity } from "@/lib/clarity";
@@ -48,12 +47,12 @@ export function BannerCookie() {
 
   if (!deschis && (ales || !faraAcord)) return null;
   return (
-    <section className="cookie" aria-label="Cookie-uri" data-fara-tipar>
+    <section className="cookie" aria-label="Cookie-uri">
       <div>
         <h2>Cookie-uri</h2>
         <p>
           Folosim cookie-uri Microsoft Clarity pentru a vedea cum este folosit site-ul și pentru a-l îmbunătăți.{" "}
-          <Link href="/confidentialitate#cookie-uri">Detalii</Link>
+          <a href="/confidentialitate#cookie-uri">Detalii</a>
         </p>
       </div>
       <div className="cookie-but">

@@ -1,5 +1,5 @@
-/* Homepage-ul nou (/nou), stilul B3: gri cald, titluri groase strânse, accent vișiniu.
-   Totul e sub .n-pagina, ca să nu atingă restul site-ului. Telefonul întâi (390 px). */
+/* Site-ul, stilul B3: gri cald, titluri groase strânse, accent vișiniu.
+   Totul e sub .n-pagina. Telefonul întâi (390 px). */
 
 .n-pagina {
   --fb: #f1efea;
@@ -748,7 +748,7 @@
 
 
 /* =========================================================================
-   Pagina de serviciu (/nou/servicii/<serviciu>), varianta A „Documentul” (aleasă pe 2026-12-16)
+   Pagina de serviciu (/servicii/<serviciu>), varianta A „Documentul” (aleasă pe 2026-12-16)
    ========================================================================= */
 .sv { padding: 104px 0 24px; }
 .sv-cap { max-width: 760px; }
@@ -823,14 +823,9 @@ details[open] .sv-plus::after { transform: rotate(0); }
 @media (min-width: 760px) { .sv-alte .n-rand { grid-template-columns: minmax(180px, 1fr) minmax(0, 1.6fr) 150px 24px; } }
 
 /* ---------- A „Documentul” ---------- */
-/* simularea asistentului pe pagina lui: aceeași fereastră ca pe /nou, fără lista de file */
+/* simularea asistentului pe pagina lui: aceeași fereastră ca pe prima pagină, fără lista de file */
 .sv-sim { max-width: 560px; }
 
-/* ce n-a hotărât încă Andrei: doar pe ciornă, se scoate la lansare */
-.sv-dehotarat { margin-top: 32px; padding: 16px 18px; border: 1.5px dashed #c98a00; border-radius: 14px; background: #fff8e6; }
-.sv-dehotarat-et { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a5a00; }
-.sv-dehotarat ul { margin-top: 8px; display: grid; gap: 6px; padding-left: 18px; list-style: disc; }
-.sv-dehotarat li { font-size: 14.5px; color: #5a3d00; }
 
 .sv-a-grila { display: grid; gap: 40px; }
 .sv-a-scurt { margin-top: 40px; }
@@ -944,27 +939,6 @@ details[open] .sv-plus::after { transform: rotate(0); }
 @keyframes an-umbra { from { opacity: 0; } to { opacity: 1; } }
 @keyframes an-foaie { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .an-lista, .an-foaie, .an-umbra { animation: none; } }
-
-/* ---------- bannerul de cookie-uri pe paginile noi: varianta C „Vișiniu” (aleasă pe 2026-12-16) ----------
-   Bannerul vine din layout (cadru.css, întunecat); aici îl aducem în stilul B3: panoul vișiniu, text crem.
-   Doar pe paginile cu .n-pagina; site-ul live rămâne neschimbat. „Refuz” și „Accept” rămân egale ca greutate. */
-html:has(.n-pagina) .cookie {
-  color: #f6efe3; font-family: var(--nf-inter);
-  background: radial-gradient(120% 90% at 85% 0%, #a8283d 0%, #6a0f1e 45%, #2a0510 100%);
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  border: 1px solid rgba(246, 239, 227, .12); box-shadow: 0 24px 60px rgba(42, 5, 16, .35);
-}
-html:has(.n-pagina) .cookie::before { content: none; }
-html:has(.n-pagina) .cookie h2 { font-family: var(--nf-inter); font-size: 15.5px; font-weight: 650; letter-spacing: -.02em; }
-html:has(.n-pagina) .cookie p { color: rgba(246, 239, 227, .78); font-size: 14px; }
-html:has(.n-pagina) .cookie-but button { font-weight: 600; color: #f6efe3; background: transparent; border: 1px solid rgba(246, 239, 227, .4); }
-html:has(.n-pagina) .cookie-but button:hover { background: rgba(246, 239, 227, .1); border-color: #f6efe3; }
-html:has(.n-pagina) .cookie a:focus-visible,
-html:has(.n-pagina) .cookie-but button:focus-visible { outline-color: #f6efe3; }
-@media (min-width: 900px) {
-  html:has(.n-pagina) .cookie { left: 20px; bottom: 20px; margin-left: 0; width: 400px; display: block; padding: 22px; }
-  html:has(.n-pagina) .cookie-but { margin-top: 16px; }
-}
 
 /* ---------- „Cine suntem” (varianta A „Scrisoarea”, aleasă 2026-12-17) ---------- */
 .cs-cap .n-cap { margin: 20px 0 0; }

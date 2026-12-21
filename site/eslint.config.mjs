@@ -5,9 +5,9 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // site-ul nou are link-uri <a> intenționat: cu <Link>, Next 16 păstrează pagina veche ascunsă (vezi Antet.tsx)
+  // link-urile interne sunt <a> intenționat: cu <Link>, Next 16 păstrează pagina veche ascunsă (vezi Antet.tsx)
   {
-    files: ["components/nou/**", "app/nou/**"],
+    files: ["components/**", "app/**"],
     rules: { "@next/next/no-html-link-for-pages": "off" },
   },
   // Override default ignores of eslint-config-next.
@@ -15,9 +15,7 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     "public/concepte/_comun/**", // GSAP minificat, copiat din node_modules
     ".next/**",
-    ".next-demo/**",
     ".next-prod/**",
-    ".next-pdf/**",
     ".next-perf/**",
     "test-results/**",
     "playwright-report/**",

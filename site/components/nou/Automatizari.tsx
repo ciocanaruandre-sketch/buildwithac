@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useRedus } from "./bucla";
 import { siWhatsapp } from "simple-icons";
 import { AnimatedList } from "@/components/ui/animated-list";
 import { TypingAnimation } from "@/components/ui/typing-animation";
@@ -16,7 +17,7 @@ export function Automatizari() {
   const [tura, setTura] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const vizibil = useInView(ref, { amount: 0.4 });
-  const redus = useReducedMotion();
+  const redus = useRedus();
   const merge = vizibil && !redus;
   const durata = DURATA_FILA;
 
@@ -183,7 +184,7 @@ function ExNotificari({ f }: { f: number }) {
 export function SimulareAsistent() {
   const ref = useRef<HTMLDivElement>(null);
   const vizibil = useInView(ref, { amount: 0.4 });
-  const redus = useReducedMotion();
+  const redus = useRedus();
   const [tura, setTura] = useState(0);
   useEffect(() => {
     if (!vizibil || redus) return;

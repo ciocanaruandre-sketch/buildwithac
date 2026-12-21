@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { siGoogledrive, siTelegram, type SimpleIcon } from "simple-icons";
-import { useBucla, useViteza } from "./bucla";
+import { useBucla, useViteza, useRedus } from "./bucla";
 import { CONCEPTE, PORTOFOLIU_NOU, type IdProiect } from "./date";
 
 /**
@@ -43,7 +43,7 @@ export function Portofoliu() {
 function Simulare({ id }: { id: IdProiect }) {
   const ref = useRef<HTMLDivElement>(null);
   const f = useViteza();
-  const redus = useReducedMotion();
+  const redus = useRedus();
   const tura = useBucla(Math.round((id === "concepte" ? 3200 : 6500) * f), ref);
   if (id === "concepte") {
     return <div className="p-sim" ref={ref}><ScenaConcepte fata={tura % CONCEPTE.length} /></div>;

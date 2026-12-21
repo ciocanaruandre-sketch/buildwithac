@@ -1,9 +1,9 @@
 # buildwithac — regulile proiectului
 
 ## Proiectul
-Site-ul contului **@buildwithac.ai** (TikTok și Instagram), live pe `https://buildwithac.ro`. **Homepage-ul vinde colaborarea cu firme** (portofoliu → servicii → calculator → formularul „analiză gratuită”); **Ghidurile** (`/ghiduri`) sunt pentru patronii de firme (din 2026-12-17): răspund la ce caută pe Google înainte să cumpere și duc spre serviciul potrivit. Tutorialele AI stau doar pe TikTok și Instagram; cele 6 vechi rămân online la aceleași adrese, dar nu mai apar în listă.
+Site-ul contului **@buildwithac.ai** (TikTok și Instagram), live pe `https://buildwithac.ro`. **Homepage-ul vinde colaborarea cu firme** (ce primești → calculator → portofoliu → servicii → formularul „analiză gratuită”); **Ghidurile** (`/ghiduri`) sunt pentru patronii de firme (din 2026-12-17): răspund la ce caută pe Google înainte să cumpere și duc spre serviciul potrivit. Tutorialele AI stau doar pe TikTok și Instagram; cele 6 vechi au ieșit de pe site (2026-12-21), iar adresele lor duc la `/ghiduri`. **Fără newsletter.** Ghidurile pentru cei care comentează și dau follow se fac mai târziu, pe designul de azi, și le trimite Andrei în privat, nu stau în lista de pe site.
 Două drumuri: Google → ghidul → serviciul → formularul; clip sau reclamă → homepage → formularul de analiză. În clipuri nu se pun link-uri (risc de ban pe TikTok).
-Pe homepage **nu se inventează** cifre, clienți sau recenzii; calculatorul e o estimare prudentă (părțile luate în calcul sunt în `site/lib/calculator.ts`). CRM-ul e și în portofoliu, și serviciu (primul la Servicii); regulile lui în `servicii/` vin mai târziu.
+Pe homepage **nu se inventează** cifre, clienți sau recenzii; calculatorul e o estimare prudentă (părțile luate în calcul sunt în `site/lib/calculator.ts`). CRM-ul e și în portofoliu, și serviciu; regulile lui în `servicii/` vin mai târziu.
 Publicul site-ului: patroni de firme de servicii (cafenele, saloane, clinici, imobiliare); pe rețele, și oameni care învață AI. Expresia „firme mici” nu apare nicăieri public. Vin mai ales **de pe telefon**: totul se proiectează întâi la ~390px.
 - Documentul de design (aprobat): `docs/superpowers/specs/2026-10-22-site-buildwithac-design.md`
 - **Stadiul:** `docs/progres-brainstorming.md`. La începutul sesiunii citește secțiunea „DE AICI CONTINUĂM”.
@@ -25,18 +25,20 @@ Totul în **română, cu diacritice cu virgulă** (ș, ț), niciodată cu sedil�
 - Orice arată „făcut cu AI”: șablon generic, gradient mov, carduri identice.
 
 ## Sistemul vizual
-Cinematic: întunecat, fotografii de atmosferă, cuvinte-cheie în italic în gradientul logo-ului, accente de colaj (hârtie, bandă adezivă, scris de mână). Animații la scroll cu GSAP.
+Stilul B3 (ales de Andrei pe 2026-12-15): luminos, gri cald, titluri groase strânse, cu un singur accent, vișiniul. Referința e chiar site-ul; stilurile sunt în `site/components/nou/nou.css`, sub `.n-pagina`.
 
 | Rol | Valoare |
 |---|---|
-| fundal `ink` | `#0b0908` |
-| text / hârtie `cream` | `#f6efe3` |
-| text secundar `muted` | `#a99d92` |
-| auriu / portocaliu / roșu / vișiniu | `#ffb52e` / `#f26a21` / `#e53222` / `#7a0e0e` |
-| gradientul logo-ului | `linear-gradient(90deg, #ffb52e, #f26a21 45%, #e53222)` |
+| fundal `--fb` | `#f1efea` |
+| text `--ink` / secundar `--mut` / gri din titluri `--gri` | `#0b0908` / `#69645d` / `#8c867d` |
+| accent vișiniu `--acc` | `#8a1426` |
+| gradientul cuvintelor-cheie `--em` | `linear-gradient(90deg, #7a0e1e, #b2263c)` |
+| panourile vișinii `--panou` | gradient radial `#a8283d` → `#6a0f1e` → `#2a0510` |
+| subsolul | `#25050f`, text `#f6efe3` |
 
-Fonturile: **Unbounded** (titluri), **Inter** (text), **Instrument Serif** italic (cuvinte-cheie în gradient), **Caveat** (scris de mână), **Anton** (secțiunea de e-mail), **JetBrains Mono** (prompturi, cod). Fără Shrikhand. Rămân 6 fonturi (decizia lui Andrei).
-Homepage-ul: referința e chiar site-ul (designul: `docs/superpowers/specs/2026-11-25-homepage-vanzari-design.md`); `prototip/index.html` e depășit. Prototipurile încă valabile: `prototip/ghid.html` (varianta 3e, „pași în caiet”), `prototip/ghiduri.html` (aranjarea B, „Colaj”).
+Fonturile: **Inter** (titluri și text), **Instrument Serif** italic (cuvinte-cheie în gradient), **Caveat** (scris de mână).
+Designul întunecat de dinainte (homepage-ul, tutorialele, generatorul de PDF) e doar în istoria git; `prototip/index.html`, `ghid.html` și `ghiduri.html` sunt depășite.
+Link-urile interne sunt `<a>`, nu `<Link>`: cu `<Link>`, Next 16 păstrează pagina veche ascunsă în DOM.
 
 ## Ghidurile
 Standardul complet (cititorul, prețurile, componentele, tonul) e în `.claude/skills/ghid-nou/standard.md`; designul, în `docs/superpowers/specs/2026-12-17-ghiduri-pentru-firme-design.md`. Un ghid nou se face **doar** prin skill-ul `ghid-nou`; subiectele, în ordine, stau în `continut/ghiduri/subiecte.md`. Prețurile noastre apar în ghiduri doar prin `<Pret>` (din paginile de serviciu); orice altă cifră are sursă sau e marcată ca estimare. Tonul se aplică și textelor de pe site:
@@ -60,7 +62,7 @@ Fără testare cap-coadă (decizia lui Andrei). Claude verifică singur tot ce s
 4. `git push`: Vercel face o previzualizare, pe care Andrei o verifică pe telefon.
 5. La „Publică”: verificările, apoi unirea în ramura de bază, apoi push.
 
-Pașii exacți sunt în `.claude/skills/ghid-nou/publicare.md`; actualizarea celor 6 tutoriale vechi (cu PDF), în `tutoriale-vechi.md`, alături. Înainte de orice unire în `main`, rulează din `site/`: `npx vitest run`, `npm run verifica`, `npm run lint`.
+Pașii exacți sunt în `.claude/skills/ghid-nou/publicare.md`. Înainte de orice unire în `main`, rulează din `site/`: `npx vitest run`, `npm run verifica`, `npm run lint`.
 
 ## Ce se poate copia de la alții
 Subiectul și ideea, da. Textul și designul, cuvânt cu cuvânt, nu.
@@ -86,10 +88,9 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 |---|---|
 | `npm run dev` | serverul local, pe portul 3000 |
 | `npx vitest run` | testele unitare |
-| `npx playwright test` | testele în browser (pornesc singure serverele de dev) |
+| `npx playwright test` | testele în browser (pornesc singure serverul de dev) |
 | `npm run e2e:prod` | build de producție + testele de producție (~2 min) |
-| `npm run verifica -- <slug> [--ciorna]` | verifică un ghid (`--ciorna`: capturile lipsă sunt doar avertismente); fără slug, toate cele adevărate |
-| `npm run pdf -- <slug>` | face PDF-ul ghidului în `public/pdf/` și afișează link-ul |
+| `npm run verifica -- <slug>` | verifică un ghid; fără slug, toate cele adevărate |
 | `npx tsc --noEmit -p .` | verificarea tipurilor (prinde ce nu prinde vitest) |
 
 - Nu rula `next build` fără `NEXT_DIST_DIR` cât merge serverul de dev: strică dosarul `.next` al acestuia.
@@ -99,18 +100,18 @@ Doar munca lui Andrei. Site-urile-concept sunt marcate clar „Concept”.
 ## Unde sunt lucrurile
 | Ce | Unde |
 |---|---|
-| Site-ul | `site/` |
-| Notele și sursele ghidurilor (la tutorialele vechi: carusele, transcrieri) | `continut/ghiduri/<slug>/` |
+| Site-ul | `site/` (paginile: `app/`; componentele: `components/nou/`) |
+| Textele și prețurile paginilor de serviciu | `site/components/nou/servicii/` |
+| Notele și sursele ghidurilor; tutorialele vechi scoase de pe site (`tutorial.mdx`, `imagini/`, carusele) | `continut/ghiduri/<slug>/` |
 | Subiectele ghidurilor pentru firme, în ordine | `continut/ghiduri/subiecte.md` |
 | Clipurile lui Andrei / de inspirație (ignorate în git) | `continut/clipuri/`, `continut/inspiratie/` |
 | Lista de idei de postări (doar pe rețele) | `continut/idei.md` |
-| PDF-urile ghidurilor, pentru Andrei (`<slug>.pdf`, ignorate în git) | `PDF ghiduri/` (le pune `npm run pdf`) |
+| PDF-urile tutorialelor vechi, pentru Andrei (ignorate în git); link-urile trimise deja merg din `site/public/pdf/` | `PDF ghiduri/` |
 | Skill-urile | `.claude/skills/ghid-nou/`, `.claude/skills/idei/` |
 | Site-urile-concept (pagini statice, cu `noindex`) | `site/public/concepte/<slug>/`, resursele comune în `_comun/` |
 | Sursele pozelor din concepte | `continut/concepte/surse-poze.md` |
 | Prototipurile | `prototip/` |
-| Montajul imaginii hero | `prototip/montaj/` (`compose.py`; pașii în `docs/progres-brainstorming.md`) |
-| Logo-ul | site-ul nou: N4 în `site/components/nou/Logo.tsx` și `continut/brand/logo-N4.svg`; cel vechi (literele rotunde) în `C:\Instagram Content Pipeline\buildwithacai\brand\`, recolorat în vișiniu în `continut/brand/` (pentru TikTok) |
+| Logo-ul | N4, în `site/components/nou/Logo.tsx` și `continut/brand/logo-N4.svg`; cel vechi (literele rotunde) în `C:\Instagram Content Pipeline\buildwithacai\brand\`, recolorat în vișiniu în `continut/brand/` (pentru TikTok) |
 | Planurile și specificația | `docs/superpowers/` |
 | Serviciile pentru clienți (regulile, pașii) | `servicii/` |
 | Șablonul site-urilor pentru clienți | `servicii/site-uri/sablon/` |

@@ -80,13 +80,13 @@ test("Detalii duce la secțiunea Cookie-uri din confidențialitate", async ({ pa
   await page.goto("/");
   await banner(page).getByRole("link", { name: "Detalii" }).click();
   await expect(page).toHaveURL(/\/confidentialitate#cookie-uri$/);
-  await expect(page.locator("main.legal h2#cookie-uri")).toHaveText("Cookie-uri");
-  await expect(page.locator("main.legal")).toContainText("Clarity");
+  await expect(page.locator("main h2#cookie-uri")).toHaveText("Cookie-uri");
+  await expect(page.locator("main")).toContainText("Clarity");
   // site-ul poate șterge doar cookie-urile lui; pe cele ale Microsoft nu (pagina nu promite mai mult)
-  await expect(page.locator("main.legal")).toContainText("pe cele ale Microsoft le ștergi din setările browserului");
+  await expect(page.locator("main")).toContainText("pe cele ale Microsoft le ștergi din setările browserului");
   // duratele măsurate live pe buildwithac.ro (2026-11-30): _clck 365 de zile, _clsk o zi
-  await expect(page.locator("main.legal")).toContainText("_clck, care te recunoaște la vizita următoare (un an)");
-  await expect(page.locator("main.legal")).toContainText("_clsk, care leagă paginile aceleiași vizite (o zi)");
+  await expect(page.locator("main")).toContainText("_clck, care te recunoaște la vizita următoare (un an)");
+  await expect(page.locator("main")).toContainText("_clsk, care leagă paginile aceleiași vizite (o zi)");
 });
 
 test("pe telefon bannerul nu lățește pagina, iar după alegere butoanele copertei se pot apăsa", async ({ page }, info) => {

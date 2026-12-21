@@ -39,10 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-/.next-demo/
 /.next-prod/
 /.next-perf/
-/.next-pdf/
 
 # acordul de cookie-uri pentru teste (scris la fiecare rulare)
 /tests/.acord.json

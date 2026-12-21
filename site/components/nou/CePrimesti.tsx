@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type ReactNode, type RefObject } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useRedus } from "./bucla";
 import { siFacebook, siGmail, siGooglecalendar, siGooglemaps, siGooglesheets, siInstagram, siN8n, siWhatsapp, type SimpleIcon } from "simple-icons";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { Marquee } from "@/components/ui/marquee";
@@ -54,7 +55,7 @@ function Surse() {
   const r1 = useRef<HTMLDivElement>(null);
   const r2 = useRef<HTMLDivElement>(null);
   const r3 = useRef<HTMLDivElement>(null);
-  const redus = useReducedMotion() ?? false;
+  const redus = useRedus();
   const [s0, s1, s2, s3] = CE_PRIMESTI.surse;
   return (
     <div className="g-raze" ref={cadru}>

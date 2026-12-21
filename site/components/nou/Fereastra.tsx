@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useRedus } from "./bucla";
 import { AnimatedList } from "@/components/ui/animated-list";
 import { TypingAnimation } from "@/components/ui/typing-animation";
 import { CALENDAR, CERERI, CLIENT, CONVERSATIE, CRM, MENIU, RECENZIE, SCENE, type Meniu } from "./date";
@@ -16,7 +17,7 @@ export function Fereastra() {
   const [tura, setTura] = useState(0); // crește la fiecare scenă, ca animațiile să pornească din nou
   const ref = useRef<HTMLDivElement>(null);
   const vizibil = useInView(ref, { amount: 0.35 });
-  const redus = useReducedMotion();
+  const redus = useRedus();
   const [filaAscunsa, setFilaAscunsa] = useState(false);
   const merge = vizibil && !redus && !filaAscunsa;
 

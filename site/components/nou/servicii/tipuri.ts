@@ -33,6 +33,4 @@ export type PaginaServiciu = {
   simulare?: "asistent";
   lucrari?: { titlu: { a: string; b: string }; lista: readonly Lucrare[] };
   intrebari: { q: string; a: string }[];
-  /** ce n-a hotărât încă Andrei; apare pe ciornă într-o casetă vizibilă, ca să fie ales pe bucăți */
-  deHotarat?: string[];
 };

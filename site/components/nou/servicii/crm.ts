@@ -5,6 +5,7 @@
 // hotărât apoi: 500 € la început („de la”), 20 € pe lună de utilizator, minimum 3 utilizatori; un clip-tutorial cu CRM-ul vine la „Cum arată”.
 // Varianta B (Andrei, 2026-12-17): găzduim noi totul, o bază de date pe client, cu un cont de Admin al nostru în CRM-ul lui;
 // la plecare, clientul primește datele lui; contractul de prelucrare a datelor (GDPR).
+// Clipul-tutorial cu CRM-ul (îl face Andrei) vine la „Cum arată”.
 import type { PaginaServiciu } from "./tipuri";
 
 export const CRM_PAGINA: PaginaServiciu = {
@@ -50,7 +51,7 @@ export const CRM_PAGINA: PaginaServiciu = {
   maiSimplu: {
     titlu: "Lucrezi singur, fără echipă de vânzări?",
     text: "Atunci probabil nu-ți trebuie un CRM. Îți pot ajunge automatizările: cererile vin pe telefonul tău, iar programările intră în mod automat în calendar.",
-    link: "/nou/servicii/automatizari",
+    link: "/servicii/automatizari",
     linkText: "Vezi automatizările",
   },
   lucrari: {
@@ -65,8 +66,5 @@ export const CRM_PAGINA: PaginaServiciu = {
     { q: "Ce se întâmplă cu datele mele?", a: "Stau într-o bază de date doar a firmei tale, separată de alți clienți. Semnăm contractul de prelucrare a datelor (GDPR)." },
     { q: "Ce se întâmplă dacă renunț?", a: "Îți dăm toate datele tale, într-un fișier pe care îl poți deschide oriunde. CRM-ul rămâne al nostru." },
     { q: "Se leagă de reclamele mele?", a: "Da, de reclamele Meta care duc la formularul de pe site: vezi din ce reclamă vine fiecare cerere." },
-  ],
-  deHotarat: [
-    "Clipul-tutorial cu CRM-ul (îl face Andrei) vine la „Cum arată”.",
   ],
 };

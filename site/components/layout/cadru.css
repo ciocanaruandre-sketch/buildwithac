@@ -1,76 +1,21 @@
-/* portat din prototip/index.html: bară, footer, fundal Aurora, utilitare */
+/* bannerul de cookie-uri și regulile comune, pe tot site-ul */
 img { display: block; }
-.gtxt { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* ultima literă italică iese din cutia textului, iar gradientul se oprește la cutie: fără spațiul ăsta, „?” apare tăiat */
-.serif.gtxt { padding-right: .18em; margin-right: -.18em; }
-.eb { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: #ff8a3d; }
-
-/* BARA */
-.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(16px, 4vw, 40px); }
-.nav .logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 20px rgba(0,0,0,.4); }
-.nav .links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; background: rgba(11,9,8,.35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); }
-.nav .links a { color: var(--color-cream); text-decoration: none; opacity: .85; }
-.nav .links a.cta { opacity: 1; font-weight: 700; color: #fff; background: var(--grad); padding: 7px 14px; margin: -6px -8px -6px 0; border-radius: 999px; }
-.dd { position: relative; }
-.dd button { background: none; border: 0; color: var(--color-cream); font: inherit; opacity: .85; cursor: pointer; padding: 0; }
-.dd button i { font-style: normal; font-size: .75em; display: inline-block; transition: transform .3s; }
-.ddm { position: absolute; top: calc(100% + 16px); left: 50%; min-width: 170px; padding: 8px; border-radius: 18px; background: rgba(20,15,12,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 20px 50px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity .25s, transform .25s, visibility .25s; }
-.ddm::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
-.dd:hover .ddm, .dd.on .ddm { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.dd:hover button i, .dd.on button i { transform: rotate(180deg); }
-.ddm a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; opacity: 1 !important; }
-.ddm a:hover { background: rgba(242,106,33,.14); }
-.ic-s { width: 26px; height: 26px; border-radius: 8px; background: var(--grad); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
-.burger { display: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(11,9,8,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14); color: var(--color-cream); font-size: 18px; cursor: pointer; }
-.mmenu { position: fixed; inset: 0; z-index: 99; background: rgba(11,9,8,.97); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 80px 28px 40px; }
-.mmenu a { font-family: var(--nf-unbounded); font-weight: 800; font-size: 30px; letter-spacing: -.03em; color: var(--color-cream); text-decoration: none; padding: 6px 0; }
-.mmenu .soc { display: flex; gap: 12px; margin-top: 24px; }
-.mmenu .soc a { font-family: var(--nf-inter); font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); }
-.mmenu .x { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; background: none; border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 18px; }
-@media (max-width: 860px) { .nav .links { display: none; } .burger { display: block; } }
-
-/* FOOTER */
-.foot { position: relative; padding: 120px 20px 40px; background: #0b0908; overflow: hidden; text-align: center; }
-.foot .big { line-height: 1; will-change: transform; }
-.foot .big span { font-family: var(--nf-unbounded); font-weight: 800; letter-spacing: -.05em; font-size: clamp(44px, 7vw, 110px); display: inline-block; }
-.foot .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin: 40px auto 0; color: var(--color-muted); font-size: 13px; max-width: 1200px; }
-.foot .row a { color: inherit; }
-@media (max-width: 700px) { .foot { padding-top: 76px; } }
-
-/* FUNDAL secțiuni: Aurora */
-.bgs { position: relative; isolation: isolate; }
-.secbg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; border-radius: inherit; }
-.secbg .grain { position: absolute; inset: 0; opacity: .13; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-/* fără mix-blend-mode: pe fundalul aproape negru, „screen” arată la fel, dar obliga telefonul să amestece straturile la fiecare cadru */
-/* marginea moale vine dintr-o mască, nu din filter: blur. Blurul mare pe suprafețe late îl recalcula placa video a telefonului
-   la fiecare cadru, iar secțiunea apărea o clipă neagră până se desena (2026-11-09) */
-.secbg .rib { position: absolute; left: -20%; width: 140%; height: 34%; margin-top: -4%; opacity: .38; transform: translateX(-8%) rotate(var(--r)) scaleY(.8);
-  -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent); mask-image: radial-gradient(closest-side, #000 10%, transparent); }
-/* pe telefon panglicile stau pe loc (ca fundalurile de pe craftedbyvlad.com): mișcate, obligau telefonul să refacă la fiecare cadru
-   amestecul cu textura de deasupra și sticla mată a cardurilor din Contact */
-@media (hover: hover) { .secbg[data-activ] .rib { animation: rib 16s ease-in-out infinite alternate; } }
-@keyframes rib { 0% { transform: translateX(-8%) rotate(var(--r)) scaleY(.8); } 100% { transform: translateX(8%) rotate(calc(var(--r) * -1)) scaleY(1.2); } }
-
 @media (prefers-reduced-motion: reduce) {
-  .secbg .rib { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
 
-/* BANNERUL DE COOKIE-URI (varianta „Bandă” din prototip/cookie-banner.html) */
-.cookie { position: fixed; z-index: 90; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 18px 18px 16px; border-radius: 22px; background: rgba(20,15,12,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(246,239,227,.12); box-shadow: 0 20px 50px rgba(0,0,0,.55); color: var(--color-cream); animation: cookie-intra .45s cubic-bezier(.16,1,.3,1) both; }
-.cookie::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; border-radius: 2px; background: var(--grad); }
-.cookie h2 { font-family: var(--nf-unbounded); font-weight: 600; font-size: 15px; letter-spacing: -.02em; margin-bottom: 6px; }
-.cookie p { font-size: 14px; line-height: 1.5; color: #cfc4ba; }
+/* BANNERUL DE COOKIE-URI: varianta C „Vișiniu” (aleasă pe 2026-12-16). „Refuz” și „Accept” au aceeași greutate. */
+.cookie { position: fixed; z-index: 90; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 18px 18px 16px; border-radius: 22px; color: #f6efe3; font-family: var(--nf-inter); background: radial-gradient(120% 90% at 85% 0%, #a8283d 0%, #6a0f1e 45%, #2a0510 100%); border: 1px solid rgba(246,239,227,.12); box-shadow: 0 24px 60px rgba(42,5,16,.35); animation: cookie-intra .45s cubic-bezier(.16,1,.3,1) both; }
+.cookie h2 { font-size: 15.5px; font-weight: 650; letter-spacing: -.02em; margin-bottom: 6px; }
+.cookie p { font-size: 14px; line-height: 1.5; color: rgba(246,239,227,.78); }
 .cookie a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .cookie-but { display: flex; gap: 10px; margin-top: 14px; }
-.cookie-but button { flex: 1; font-family: var(--nf-inter); font-weight: 700; font-size: 14.5px; color: var(--color-cream); background: none; border: 1.5px solid rgba(246,239,227,.55); border-radius: 999px; padding: 12px 10px; cursor: pointer; transition: background-color .2s, border-color .2s; }
-.cookie-but button:hover { background: rgba(246,239,227,.08); border-color: var(--color-cream); }
-.cookie a:focus-visible, .cookie-but button:focus-visible, .setari-cookie:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.cookie-but button { flex: 1; font-family: var(--nf-inter); font-weight: 600; font-size: 14.5px; color: #f6efe3; background: transparent; border: 1px solid rgba(246,239,227,.4); border-radius: 999px; padding: 12px 10px; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.cookie-but button:hover { background: rgba(246,239,227,.1); border-color: #f6efe3; }
+.cookie a:focus-visible, .cookie-but button:focus-visible { outline: 2px solid #f6efe3; outline-offset: 3px; }
 @keyframes cookie-intra { from { opacity: 0; transform: translateY(16px); } }
 @media (min-width: 900px) {
-  .cookie { left: 50%; right: auto; bottom: 24px; width: 760px; margin-left: -380px; display: grid; grid-template-columns: 1fr 250px; gap: 24px; align-items: center; padding: 20px 24px; }
-  .cookie-but { margin-top: 0; }
+  .cookie { left: 20px; right: auto; bottom: 20px; width: 400px; padding: 22px; }
+  .cookie-but { margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .cookie { animation: none; } }
-/* „Setări cookie-uri” din subsol: buton care arată ca linkurile de lângă el */
-.setari-cookie { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }

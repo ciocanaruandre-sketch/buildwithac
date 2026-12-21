@@ -1,6 +1,6 @@
 ---
 name: ghid-nou
-description: Folosește când Andrei vrea un ghid nou pe buildwithac.ro pentru patronii de firme (cât costă, ce le trebuie, cum sunt găsiți pe Google, cum nu mai pierd clienți), când zice „fă ghidul”, „ghid nou”, „următorul ghid”, „scrie ghidul despre…”, sau când un ghid publicat (inclusiv unul din cele 6 tutoriale vechi) trebuie actualizat.
+description: Folosește când Andrei vrea un ghid nou pe buildwithac.ro pentru patronii de firme (cât costă, ce le trebuie, cum sunt găsiți pe Google, cum nu mai pierd clienți), când zice „fă ghidul”, „ghid nou”, „următorul ghid”, „scrie ghidul despre…”, sau când un ghid publicat trebuie actualizat.
 ---
 
 # Ghid nou
@@ -8,7 +8,7 @@ description: Folosește când Andrei vrea un ghid nou pe buildwithac.ro pentru p
 ## Pe scurt
 Ghidurile de pe site sunt pentru **patronii de firme**: răspund la ce caută pe Google înainte să cumpere și îi duc, cinstit, spre serviciul potrivit. Claude face tot: cercetarea, structura, textul, verificarea. Andrei aprobă structura, citește ghidul pe telefon și spune „Publică”.
 
-Tutorialele AI nu mai ajung pe site (stau doar pe rețele). Pentru actualizarea celor 6 tutoriale vechi, vezi `tutoriale-vechi.md`.
+Tutorialele AI nu ajung pe site (stau doar pe rețele); cele 6 vechi au fost scoase pe 2026-12-21. Ghidurile pe care Andrei le trimite în privat celor care comentează nu se fac prin skill-ul ăsta.
 
 Citește înainte: `CLAUDE.md` (regulile) și **`standard.md`** din dosarul ăsta (cititorul, frontmatter-ul, prețurile, componentele, tonul). Fără ele nu scrii nimic.
 
@@ -21,7 +21,7 @@ Citește înainte: `CLAUDE.md` (regulile) și **`standard.md`** din dosarul ăst
 4. **Structura, la Andrei.** Îi arăți în chat, scurt: titlul, `raspuns`, titlurile `##` (cu o frază fiecare), întrebările frecvente, serviciul spre care duce și categoria. Scrii textul doar după ce o aprobă. Ce schimbă el devine structura.
 5. **Textul.** `site/content/ghiduri/<slug>/index.mdx`, după `standard.md`: 1.000–1.500 de cuvinte, `tip: firme`, `actualizat` și `publicat` = azi.
 6. **Verifică.** Din `site/`: `npm run verifica -- <slug>` (zero erori; fiecare avertisment citit și rezolvat sau explicat) și `npm run lint`. Apoi lista de mai jos, de mână.
-7. **Andrei citește** pe telefon: pornești serverul (`npm run dev`) și îi dai adresa exactă (`http://localhost:3000/nou/ghiduri/<slug>`; după lansare, fără `/nou`), sau previzualizarea Vercel după push (`publicare.md`). Corecturile, până spune „Publică”.
+7. **Andrei citește** pe telefon: pornești serverul (`npm run dev`) și îi dai adresa exactă (`http://localhost:3000/ghiduri/<slug>`), sau previzualizarea Vercel după push (`publicare.md`). Corecturile, până spune „Publică”.
 8. **Publică** după `publicare.md`.
 9. **Marchează subiectul** ca publicat în `continut/ghiduri/subiecte.md` (data și slug-ul).
 

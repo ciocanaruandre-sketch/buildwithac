@@ -7,6 +7,7 @@
 // prima zi în producție. Gata în 1–2 săptămâni de la apelul cu contul n8n. Avansul nu se restituie (Andrei): ca să fie valabil,
 // clientul acceptă propunerea scrisă, cu clauza asta, ÎNAINTE să plătească (Codul civil: altfel avansul se returnează).
 // 2026-12-21 (Andrei): pe pagină nu mai scriem despre avans și prima lună plătită; stau doar în ofertă.
+// Clipurile editate cu automatizările testate (le face Andrei) vin la „Cum arată”, în locul capturilor.
 import type { PaginaServiciu } from "./tipuri";
 
 export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
@@ -67,8 +68,5 @@ export const AUTOMATIZARI_PAGINA: PaginaServiciu = {
     { q: "Ce e n8n?", a: "Programul în care rulează automatizările. Leagă aplicațiile tale (formularul, calendarul, WhatsApp, e-mailul) și face pașii în locul tău." },
     { q: "Ce se întâmplă după cele 3 luni?", a: "Continui lună de lună sau te oprești. Dacă te oprești, automatizările rămân în contul tău, iar alertele de erori vin la tine." },
     { q: "Ce se întâmplă cu datele clienților mei?", a: "Rămân în conturile tale. Noi lucrăm în ele doar cu contractul de prelucrare a datelor semnat." },
-  ],
-  deHotarat: [
-    "Clipurile editate cu automatizările testate (le face Andrei) vin la „Cum arată”, în locul capturilor.",
   ],
 };

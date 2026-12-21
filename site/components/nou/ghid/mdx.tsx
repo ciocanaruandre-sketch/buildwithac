@@ -16,7 +16,7 @@ export function CardServiciu({ serviciu, mic = false }: { serviciu: string; mic?
   const p = PAGINI_SERVICII.find((x) => x.slug === serviciu);
   if (!p) return null;
   return (
-    <a className={`gp-serviciu${mic ? " gp-serviciu-mic" : ""}`} href={`/nou/servicii/${p.slug}`}>
+    <a className={`gp-serviciu${mic ? " gp-serviciu-mic" : ""}`} href={`/servicii/${p.slug}`}>
       <span className="gp-serviciu-et">Serviciul nostru</span>
       <span className="gp-serviciu-nume">{p.nume}</span>
       <span className="gp-serviciu-pret">{p.pret}</span>

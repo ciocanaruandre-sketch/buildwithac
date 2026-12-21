@@ -1,4 +1,4 @@
-// Textele homepage-ului nou (ruta ascunsă /nou, stilul B3 ales pe 2026-12-15).
+// Textele homepage-ului (stilul B3, ales pe 2026-12-15).
 // Prețurile și termenele vin din docs/2026-12-14-simplifyweb-oferta-si-demo.md („Hotărât”). Nu inventăm cifre.
 // Scenele din fereastră sunt simulări, cu date fictive, și sunt marcate așa pe pagină.
 

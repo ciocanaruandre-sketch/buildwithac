@@ -45,7 +45,7 @@ export const LANDING_PAGE: PaginaServiciu = {
     eticheta: "Când ai nevoie de mai mult",
     titlu: "Ai mai multe servicii de prezentat?",
     text: "Un landing page are un singur scop. Pentru firmă, cu servicii, prețuri și contact, îți trebuie un site de prezentare: până la 5 pagini, de la 450 €.",
-    link: "/nou/servicii/site-de-prezentare",
+    link: "/servicii/site-de-prezentare",
     linkText: "Vezi site-ul de prezentare",
   },
   lucrari: LUCRARI_CONCEPTE,

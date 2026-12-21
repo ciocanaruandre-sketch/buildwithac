@@ -6,7 +6,7 @@ import type { GhidFirme } from "@/lib/ghiduri";
 const g = {
   tip: "firme", titlu: "Cât costă un site", slug: "cat-costa", descriere: "Descriere.", exemplu: false,
   actualizat: new Date("2026-12-10"), publicat: new Date("2026-12-01"), categorie: "Prețuri", serviciu: "site-de-prezentare",
-  raspuns: "R.", intrebari: [{ q: "q", a: "a" }], surse: [], inrudite: [], corp: "", dosar: "cat-costa", cuprins: [], minute: 1,
+  raspuns: "R.", intrebari: [{ q: "q", a: "a" }], surse: [], inrudite: [], corp: "", cuprins: [], minute: 1,
 } satisfies GhidFirme;
 const url = `${SITE.url}/ghiduri/cat-costa`;
 

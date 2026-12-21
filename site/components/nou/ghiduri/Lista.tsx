@@ -8,7 +8,7 @@ import { useState } from "react";
 export type GhidInLista = { slug: string; titlu: string; descriere: string; minute: number };
 export type Grupa = { categorie: string; ghiduri: GhidInLista[] };
 
-const href = (slug: string) => `/nou/ghiduri/${slug}`;
+const href = (slug: string) => `/ghiduri/${slug}`;
 
 function Sageata() {
   return (

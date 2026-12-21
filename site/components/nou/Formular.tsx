@@ -1,13 +1,13 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useFormularContact } from "@/components/home/useFormularContact";
+import { useFormularContact } from "@/components/nou/useFormularContact";
 import { SITE } from "@/lib/config";
 import { SERVICII_CONTACT, type CampContact, type CheieServiciu } from "@/lib/contact";
 
-// Formularul „analiză gratuită” de pe /nou (varianta B, aleasă de Andrei pe 2026-12-16): cardul împărțit,
+// Formularul „analiză gratuită” (varianta B, aleasă de Andrei pe 2026-12-16): cardul împărțit,
 // textul pe vișiniu în stânga, formularul pe alb în dreapta; pe telefon, unul sub altul.
-// Logica e cea de pe homepage (useFormularContact): aceeași trimitere spre CRM.
+// Logica și trimiterea spre CRM: useFormularContact.
 
 const GRESELI: Record<CampContact, string> = {
   nume: "Scrie-ne cum te cheamă.",
@@ -101,7 +101,7 @@ export function Formular({ serviciu: implicit, ghid }: { serviciu?: CheieServici
               {stare === "trimite" ? "Se trimite…" : <>Vreau analiza gratuită <Sageata /></>}
             </button>
             <p className="fo-legal">
-              Folosim numele și telefonul doar ca să te contactăm despre cererea ta. Detalii în <a href="/nou/confidentialitate">politica de confidențialitate</a>.
+              Folosim numele și telefonul doar ca să te contactăm despre cererea ta. Detalii în <a href="/confidentialitate">politica de confidențialitate</a>.
             </p>
             <p className="fo-mesaj" role="status" aria-live="polite">
               {stare === "esec" && <>Acum nu merge trimiterea. Încearcă puțin mai târziu sau <a href={SITE.telefon.whatsapp} target="_blank" rel="noopener">scrie-ne pe WhatsApp</a>.</>}

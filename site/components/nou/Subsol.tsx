@@ -11,9 +11,9 @@ import "./subsol.css";
 // Datele firmei: Legea 365/2002, art. 5. Pictograma SAL: Ordinul ANPC 449/2022, modificat prin Ordinul 270/2026 (fără SOL).
 // Despre TVA nu scrie nimic aici: hotărârea lui Andrei (2026-12-18), apare doar în oferta scrisă.
 const PAGINI = [
-  { href: "/nou#cum-lucram", nume: "Cum lucrăm" },
-  { href: "/nou#portofoliu", nume: "Portofoliu" },
-  { href: "/nou/ghiduri", nume: "Ghiduri" },
+  { href: "/#cum-lucram", nume: "Cum lucrăm" },
+  { href: "/#portofoliu", nume: "Portofoliu" },
+  { href: "/ghiduri", nume: "Ghiduri" },
 ];
 const SERVICII = GRUPE.flatMap((g) => g.servicii);
 const { telefon, firma } = SITE;
@@ -22,7 +22,7 @@ function Servicii() {
   return (
     <nav className="sb-servicii" aria-label="Servicii">
       <p className="sb-cap">Servicii</p>
-      <ul>{SERVICII.map((s) => <li key={s.slug}><a href={`/nou/servicii/${s.slug}`}>{s.nume}</a></li>)}</ul>
+      <ul>{SERVICII.map((s) => <li key={s.slug}><a href={`/servicii/${s.slug}`}>{s.nume}</a></li>)}</ul>
     </nav>
   );
 }
@@ -87,7 +87,7 @@ function Mici() {
   return (
     <div className="sb-mici">
       <span>© 2026 buildwithac</span>
-      <a href="/nou/confidentialitate">Confidențialitate</a>
+      <a href="/confidentialitate">Confidențialitate</a>
       <button type="button" onClick={() => window.dispatchEvent(new Event(EVENIMENT_SETARI))}>Setări cookie-uri</button>
       <a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a>
     </div>
@@ -96,7 +96,7 @@ function Mici() {
 
 export function Subsol() {
   return (
-    <footer className="n-subsol sb" data-fara-tipar>
+    <footer className="n-subsol sb">
       <div className="n-w">
         <div className="sb-sus">
           <div className="sb-noi">

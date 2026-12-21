@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { calcul, LIMITE, textCalcul, type Intrari } from "@/lib/calculator";
 import { cuDe, mii } from "@/lib/numere";
 
-// Calculatorul de pe /nou (varianta B, aleasă de Andrei pe 2026-12-16): cursoarele, apoi panoul vișiniu
+// Calculatorul (varianta B, aleasă de Andrei pe 2026-12-16): cursoarele, apoi panoul vișiniu
 // cu suma mare care urcă lin și barele pe fiecare câștig. Socoteala prudentă e cea din lib/calculator.ts.
 
 type Camp = keyof Intrari;

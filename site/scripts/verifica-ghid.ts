@@ -1,16 +1,13 @@
-// npm run verifica -- <slug> [--ciorna]   (fără slug: toate ghidurile care nu sunt de exemplu)
-// --ciorna: înainte de previzualizare, capturile și coperta care lipsesc sunt doar avertismente
+// npm run verifica -- <slug>   (fără slug: toate ghidurile care nu sunt de exemplu)
 // --productie: pentru `prebuild`; verifică doar în build-ul de producție de pe Vercel, ca ciornele de pe previzualizări să treacă
-import path from "node:path";
 import { incarcaGhiduri } from "@/lib/ghiduri";
-import { verificaGhid, verificaGhidFirme } from "@/lib/verificare";
+import { verificaGhidFirme } from "@/lib/verificare";
 
 const argumente = process.argv.slice(2);
 if (argumente.includes("--productie") && process.env.VERCEL_ENV !== "production") {
   console.log("verifica: sar, nu e producție");
   process.exit(0);
 }
-const ciorna = argumente.includes("--ciorna");
 const slug = argumente.find((a) => !a.startsWith("--"));
 let toate;
 try {
@@ -28,9 +25,7 @@ if (!alese.length) console.log("Niciun ghid adevărat de verificat.");
 
 let cuErori = false;
 for (const g of alese) {
-  const probleme = g.tip === "firme"
-    ? verificaGhidFirme(g, { slugFirme: toate.filter((x) => x.tip === "firme").map((x) => x.slug) })
-    : verificaGhid(g, { dosarPublic: path.join(process.cwd(), "public"), ciorna });
+  const probleme = verificaGhidFirme(g, { slugFirme: toate.map((x) => x.slug) });
   const erori = probleme.filter((p) => p.nivel === "eroare");
   const avertismente = probleme.filter((p) => p.nivel === "avertisment");
   console.log(`\n${g.slug}: ${erori.length} erori, ${avertismente.length} avertismente`);

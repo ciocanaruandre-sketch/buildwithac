@@ -19,7 +19,7 @@ function ghid(corp: string, extra: Partial<GhidFirme> = {}): GhidFirme {
     actualizat: new Date("2026-12-10"), publicat: new Date("2026-12-10"), exemplu: false,
     categorie: "Prețuri", serviciu: "site-de-prezentare", raspuns: "Pornește de la prețul de pe pagina serviciului.",
     intrebari: [{ q: "Include TVA?", a: "Nu." }], surse: [], inrudite: [],
-    corp, dosar: "cat-costa", cuprins: extrageCuprins(corp), minute: minuteCitit(corp), ...extra,
+    corp, cuprins: extrageCuprins(corp), minute: minuteCitit(corp), ...extra,
   };
 }
 

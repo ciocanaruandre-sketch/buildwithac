@@ -157,17 +157,6 @@ export function Simulare({ p }: { p: PaginaServiciu }) {
   );
 }
 
-/** Ce n-a hotărât încă Andrei. Doar pe ciornă: se scoate înainte de lansare. */
-export function DeHotarat({ p }: { p: PaginaServiciu }) {
-  if (!p.deHotarat?.length) return null;
-  return (
-    <aside className="sv-dehotarat" aria-label="De hotărât">
-      <p className="sv-dehotarat-et">De hotărât · doar pe ciornă</p>
-      <ul>{p.deHotarat.map((x) => <li key={x}>{x}</li>)}</ul>
-    </aside>
-  );
-}
-
 export function Intrebari({ p }: { p: PaginaServiciu }) {
   return (
     <div className="sv-bucata">
@@ -194,7 +183,7 @@ export function AlteServicii({ p }: { p: PaginaServiciu }) {
         {alte.map((s) => (
           <li key={s.slug}>
             {/* <a>, nu <Link>: cu Link, Next păstrează pagina veche ascunsă, iar #formular ar apărea de două ori */}
-            <a className="n-rand" href={`/nou/servicii/${s.slug}`}>
+            <a className="n-rand" href={`/servicii/${s.slug}`}>
               <h4>{s.nume}</h4>
               <p>{s.ce}</p>
               <span className="n-pret">{s.pret}</span>
@@ -211,7 +200,7 @@ export function AlteServicii({ p }: { p: PaginaServiciu }) {
 export function Cap({ p, children }: { p: PaginaServiciu; children?: ReactNode }) {
   return (
     <header className="sv-cap">
-      <p className="n-eticheta"><a href="/nou#servicii">Servicii</a> · {p.grupa}</p>
+      <p className="n-eticheta"><a href="/#servicii">Servicii</a> · {p.grupa}</p>
       <h1>{p.nume}<span className="n-gri">, <em>{p.pret}.</em></span></h1>
       <p className="n-lead">{p.fraza}</p>
       {children}

@@ -1,4 +1,4 @@
-/* Lista ghidurilor pentru firme (/nou/ghiduri, ciornă). Telefonul întâi. Totul sub .n-pagina. */
+/* Lista ghidurilor pentru firme (/ghiduri). Telefonul întâi. Totul sub .n-pagina. */
 
 .gl-sus { padding: 104px 0 28px; }
 .gl-sus h1 { margin-top: 18px; font: 650 clamp(34px, 9vw, 60px)/1.04 var(--nf-inter); letter-spacing: -.045em; max-width: 16ch; }

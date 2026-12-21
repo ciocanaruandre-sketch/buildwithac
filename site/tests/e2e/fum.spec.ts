@@ -13,3 +13,16 @@ test("homepage răspunde, e în română, fără erori și fără scroll orizont
   expect(font).toMatch(/Inter/);
   expect(erori).toEqual([]);
 });
+
+test("cu mișcare redusă (setarea iPhone-ului), browserul desenează același lucru ca serverul", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const erori: string[] = [];
+  page.on("pageerror", (e) => erori.push(e.message));
+  for (const cale of ["/", "/servicii/asistent-ai"]) {
+    await page.goto(cale);
+    await expect(page.locator("#formular")).toHaveAttribute("data-hidratat", "true");
+  }
+  expect(erori).toEqual([]);
+  await context.close();
+});

@@ -1,19 +1,58 @@
 import type { Metadata } from "next";
-import "@/components/ghiduri/ghiduri.css";
-import { faraCorp, tutoriale } from "@/lib/ghiduri";
-import { Aurora } from "@/components/layout/Aurora";
-import { Colaj } from "@/components/ghiduri/Colaj";
+import "@/components/nou/nou.css";
+import "@/components/nou/ghiduri/ghiduri.css";
+import { Antet } from "@/components/nou/Antet";
+import { Formular } from "@/components/nou/Formular";
+import { Subsol } from "@/components/nou/Subsol";
+import { Lista } from "@/components/nou/ghiduri/Lista";
+import { ghiduriFirme, peCategorii } from "@/lib/ghiduri";
 
+// Lista ghidurilor pentru firme (designul din 2026-12-17).
 export const metadata: Metadata = {
-  title: "Toate ghidurile · buildwithac",
-  description: "Ghiduri gratuite, pas cu pas, pentru tot ce vezi pe TikTok la @buildwithac.ai.",
+  title: "Ghiduri despre site-uri și automatizări · buildwithac",
+  description: "Cât costă, cât durează și ce îți trebuie: ghiduri despre site-uri, automatizări și asistenți AI.",
+  alternates: { canonical: "/ghiduri" },
 };
 
-export default function PaginaGhiduri() {
+function Sageata() {
   return (
-    <main className="toate-ghid">
-      <Aurora />
-      <Colaj ghiduri={tutoriale().map(faraCorp)} />
-    </main>
+    <svg className="n-sag" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export default function PaginaGhiduri() {
+  const grupe = peCategorii(ghiduriFirme()).map((g) => ({
+    categorie: g.categorie,
+    ghiduri: g.ghiduri.map(({ slug, titlu, descriere, minute }) => ({ slug, titlu, descriere, minute })),
+  }));
+  return (
+    <div className="n-pagina">
+      <Antet />
+      <main>
+        <section className="n-w gl-sus">
+          <p className="n-eticheta"><b>Ghiduri</b> gratuite, actualizate</p>
+          <h1>Cât costă, cât durează <span className="n-gri">și ce îți trebuie, <em>spus pe față.</em></span></h1>
+          <p className="n-lead">Răspunsurile la întrebările pe care ni le pun patronii înainte de un site sau de o automatizare. Fiecare ghid pornește cu răspunsul scurt și are data la care l-am verificat.</p>
+        </section>
+
+        <section className="n-w gl-corp">
+          <Lista grupe={grupe} />
+          <a className="gl-punte" href="/#servicii">
+            <span>
+              <b>Vrei să facem noi asta pentru tine?</b>
+              <span>Site-uri, automatizări și asistenți AI, cu prețul spus de la început.</span>
+            </span>
+            <span className="gl-punte-l">Vezi serviciile <Sageata /></span>
+          </a>
+        </section>
+
+        <section className="n-sectiune n-final" id="final">
+          <div className="n-w"><Formular /></div>
+        </section>
+      </main>
+      <Subsol />
+    </div>
   );
 }

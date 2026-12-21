@@ -14,7 +14,7 @@ describe("verifica --productie (prebuild)", () => {
 
   it("în producție verifică ghidurile adevărate", () => {
     const r = ruleaza({ VERCEL_ENV: "production" });
-    expect(r.stdout).toContain("harvey-agent-clienti: 0 erori");
+    expect(r.stdout).toContain("cat-costa-un-site-de-prezentare: 0 erori");
     expect(r.status).toBe(0);
   }, 30_000);
 });

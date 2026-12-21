@@ -3,7 +3,7 @@
 // În cei 30 €/lună: reparații și alerte (și trecerea pe un model nou), datele firmei la zi (până la o oră/lună), verificarea
 // lunară a conversațiilor. Fără perioadă minimă (Andrei, 2026-12-16).
 // Ce face și ce nu face vine din servicii/automatizari/modele/asistent-site/README.md (făcut și testat).
-// Asistentul pe WhatsApp și recepționerul vocal (planul 19, ramura receptioner-vocal) nu sunt construite: stau la „de hotărât”.
+// Asistentul pe WhatsApp și recepționerul vocal (planul 19, ramura receptioner-vocal) nu sunt construite încă.
 import type { PaginaServiciu } from "./tipuri";
 
 export const ASISTENT_AI: PaginaServiciu = {
@@ -60,7 +60,7 @@ export const ASISTENT_AI: PaginaServiciu = {
   maiSimplu: {
     titlu: "Primești doar câteva întrebări pe zi?",
     text: "Poate îți ajunge o automatizare: un răspuns personal în primul minut și cererea pe telefonul tău. Mai simplu și mai ieftin.",
-    link: "/nou/servicii/automatizari",
+    link: "/servicii/automatizari",
     linkText: "Vezi automatizările",
   },
   simulare: "asistent",
