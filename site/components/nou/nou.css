@@ -806,6 +806,8 @@
 @media (min-width: 760px) { .sv-lucrari { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sv-lucrare > a, .sv-lucrare > div { height: 100%; } .sv-lucrare:only-child { grid-column: 1 / -1; } }
 /* o singură lucrare (CRM): poza întreagă, fără decupaj */
 .sv-lucrare:only-child .sv-poza { aspect-ratio: 1500 / 826; }
+/* patru lucrări: două pe rând, nu trei și una singură dedesubt */
+@media (min-width: 760px) { .sv-lucrari:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* întrebările */
 .sv-intrebari { border-top: 1px solid var(--lin); }

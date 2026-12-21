@@ -19,8 +19,8 @@ export function PaginaDeServiciu({ p }: { p: PaginaServiciu }) {
           <Separat p={p} />
           <Pasi p={p} />
           <MaiSimplu p={p} />
-          <Lucrari p={p} />
           <Simulare p={p} />
+          <Lucrari p={p} />
           <Intrebari p={p} />
           <AlteServicii p={p} />
         </div>

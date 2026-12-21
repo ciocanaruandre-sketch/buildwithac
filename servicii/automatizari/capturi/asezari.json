@@ -1,0 +1,316 @@
+{
+ "raspuns": {
+  "flux": "raspuns-primul-minut/flux.json",
+  "gy": 208,
+  "poz": {
+   "Cerere de pe site": [
+    0,
+    0
+   ],
+   "Setări firmă": [
+    1,
+    0
+   ],
+   "Cereri": [
+    2,
+    0
+   ],
+   "Verifică cererea": [
+    3,
+    0
+   ],
+   "E bună?": [
+    4,
+    0
+   ],
+   "Prompt": [
+    5,
+    0.35
+   ],
+   "Claude scrie mesajul": [
+    6,
+    0.35
+   ],
+   "Notează cererea sărită": [
+    5,
+    -0.65
+   ],
+   "Pregătește mesajele": [
+    0,
+    2.15
+   ],
+   "Mesaj fix": [
+    1,
+    3
+   ],
+   "Mesajele": [
+    2,
+    2.15
+   ],
+   "Pe ce canal?": [
+    3,
+    2.15
+   ],
+   "Trimite SMS-ul": [
+    4,
+    1.7
+   ],
+   "Trimite e-mailul": [
+    4,
+    2.7
+   ],
+   "Notează în Jurnal": [
+    5,
+    2.15
+   ],
+   "Notează cererea": [
+    6,
+    2.15
+   ],
+   "Rezumat la patron": [
+    7,
+    2.15
+   ],
+   "A picat ceva?": [
+    6,
+    3.05
+   ],
+   "Alertă: n-a plecat": [
+    7,
+    3.05
+   ]
+  }
+ },
+ "reamintiri": {
+  "flux": "programari/flux-verificare.json",
+  "gy": 208,
+  "poz": {
+   "La fiecare jumătate de oră": [
+    0,
+    0
+   ],
+   "Setări firmă": [
+    1,
+    0
+   ],
+   "Jurnal": [
+    2,
+    0
+   ],
+   "Nu trimite": [
+    3,
+    0
+   ],
+   "Oamenii": [
+    4,
+    0
+   ],
+   "Câte un om": [
+    5,
+    0
+   ],
+   "Programările omului": [
+    6,
+    0
+   ],
+   "Al cui e": [
+    0,
+    1.7
+   ],
+   "Verificare": [
+    1,
+    1.7
+   ],
+   "De trimis?": [
+    2,
+    1.7
+   ],
+   "Pe ce canal?": [
+    3,
+    1.5
+   ],
+   "Trimite SMS-ul": [
+    4,
+    1.1
+   ],
+   "Trimite e-mailul": [
+    4,
+    2.1
+   ],
+   "Notează în Jurnal": [
+    5,
+    1.7
+   ],
+   "A picat ceva?": [
+    6,
+    1.7
+   ],
+   "Alertă: n-a plecat": [
+    7,
+    1.6
+   ]
+  }
+ },
+ "neprezentari": {
+  "flux": "clinica-wf4-neprezentari/flux.json",
+  "gy": 208,
+  "poz": {
+   "În fiecare seară la 21:00": [
+    0,
+    0
+   ],
+   "Citește setările": [
+    1,
+    0
+   ],
+   "Setările clinicii": [
+    2,
+    0
+   ],
+   "Citește programările": [
+    3,
+    0
+   ],
+   "Citește jurnalul mesajelor": [
+    4,
+    0
+   ],
+   "Analiza zilei": [
+    5,
+    0
+   ],
+   "Raportul pentru medic": [
+    1,
+    1.3
+   ],
+   "Sub limita de 10?": [
+    1,
+    2.3
+   ],
+   "Câte un pacient": [
+    2,
+    2.3
+   ],
+   "Marchează neprezentat": [
+    3,
+    2.3
+   ],
+   "SMS de reprogramare": [
+    4,
+    2.3
+   ],
+   "Notează în jurnal": [
+    5,
+    2.3
+   ]
+  }
+ },
+ "asistent": {
+  "flux": "asistent-site/flux.json",
+  "gx": 192,
+  "gy": 208,
+  "poz": {
+   "Mesaj în chat": [
+    0,
+    0
+   ],
+   "Setări firmă": [
+    1.1,
+    0
+   ],
+   "Pregătește conversația": [
+    2.2,
+    0
+   ],
+   "Prea multe mesaje?": [
+    3.3,
+    0
+   ],
+   "Răspuns fix": [
+    5.2,
+    -0.5
+   ],
+   "Asistentul": [
+    4.7,
+    0.8
+   ],
+   "Claude": [
+    2.4,
+    2.1
+   ],
+   "Memoria conversației": [
+    3.4,
+    2.1
+   ],
+   "ore_libere": [
+    4.4,
+    2.1
+   ],
+   "programeaza": [
+    5.4,
+    2.1
+   ],
+   "transmite_patronului": [
+    6.6,
+    2.1
+   ]
+  },
+  "raport": 1.8159806295399517
+ },
+ "imobiliare": {
+  "flux": "imobiliare-lead-uri/flux.json",
+  "gy": 208,
+  "scoate": [
+   "Sticky Note"
+  ],
+  "nume": {
+   "Webhook Lead": "Cerere de pe site",
+   "OpenAI Calificare Lead": "AI-ul dă scorul",
+   "Parseaza Raspuns AI": "Citește scorul",
+   "Lead Calificat?": "E calificat?",
+   "Telegram Agent": "Anunță agentul",
+   "Gmail Lead Calificat": "E-mail: te sunăm",
+   "Sheets Calificat": "Notează lead-ul",
+   "Gmail Lead Necalificat": "E-mail de mulțumire",
+   "Sheets Necalificat": "Notează cererea"
+  },
+  "poz": {
+   "Webhook Lead": [
+    0,
+    1.5
+   ],
+   "OpenAI Calificare Lead": [
+    1,
+    1.5
+   ],
+   "Parseaza Raspuns AI": [
+    2,
+    1.5
+   ],
+   "Lead Calificat?": [
+    3,
+    1.5
+   ],
+   "Telegram Agent": [
+    4.4,
+    -0.3
+   ],
+   "Gmail Lead Calificat": [
+    4.4,
+    0.6
+   ],
+   "Sheets Calificat": [
+    4.4,
+    1.5
+   ],
+   "Gmail Lead Necalificat": [
+    4.4,
+    2.4
+   ],
+   "Sheets Necalificat": [
+    4.4,
+    3.3
+   ]
+  }
+ }
+}
