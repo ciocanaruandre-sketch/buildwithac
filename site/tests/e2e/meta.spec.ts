@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 
-test("sitemap-ul are paginile și ghidurile", async ({ request }) => {
+test("sitemap-ul are paginile, serviciile și ghidurile", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const cale of ["/", "/ghiduri", "/ghiduri/site-uri-fara-aer-de-ai", "/confidentialitate"]) {
+  for (const cale of ["/", "/ghiduri", "/ghiduri/cat-costa-un-site-de-prezentare", "/servicii/crm", "/confidentialitate"]) {
     expect(xml).toContain(`https://buildwithac.ro${cale === "/" ? "" : cale}<`);
   }
 });
@@ -12,9 +12,11 @@ test("în afara producției, robots.txt blochează indexarea", async ({ request 
   expect(txt).toMatch(/Disallow: \//);
 });
 
-test("pagina de ghid are titlu și imagine Open Graph", async ({ page }) => {
-  await page.goto("/ghiduri/exemplu-test");
-  await expect(page).toHaveTitle("Ghid de test · buildwithac");
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/ghiduri\/exemplu-test\/cover\.webp$/);
-  await expect(page.locator('link[rel="icon"]').first()).toHaveAttribute("href", /icon/);
+test("prima pagină se indexează, are adresa canonică și imaginea nouă de la distribuire", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://buildwithac.ro");
+  const adresa = await page.locator('meta[property="og:image"]').getAttribute("content");
+  const r = await request.get(new URL(adresa!).pathname + new URL(adresa!).search);
+  expect([r.status(), r.headers()["content-type"]]).toEqual([200, "image/png"]);
 });

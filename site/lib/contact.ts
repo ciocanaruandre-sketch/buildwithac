@@ -10,7 +10,8 @@ export const SERVICII_CONTACT = [
 
 export type CheieServiciu = (typeof SERVICII_CONTACT)[number]["cheie"];
 export type CampContact = "nume" | "telefon" | "serviciu" | "descriere";
-export type CerereContact = { nume: string; telefon: string; serviciu: CheieServiciu; descriere: string; utm?: Record<string, string> };
+/** `ghid`: slug-ul ghidului de pe care a venit cererea (doar pentru e-mail; CRM-ul nu-l primește). */
+export type CerereContact = { nume: string; telefon: string; serviciu: CheieServiciu; descriere: string; utm?: Record<string, string>; ghid?: string };
 
 /** Serviciul din linkul unei reclame (`?serviciu=automatizari`): doar unul din formular, altfel nimic. */
 export function serviciuDinLink(search: string): CheieServiciu | null {
@@ -44,6 +45,8 @@ export function verificaCerere(date: unknown): { cerere: CerereContact } | { gre
   const utm = curataUtm(d.utm);
   const cerere: CerereContact = { nume: nume!, telefon: telefon!, serviciu: serviciu!, descriere: descriere! };
   if (Object.keys(utm).length) cerere.utm = utm;
+  // ca utm: un ghid stricat se aruncă, nu strică cererea
+  if (typeof d.ghid === "string" && /^[a-z0-9-]{1,80}$/.test(d.ghid)) cerere.ghid = d.ghid;
   return { cerere };
 }
 
@@ -64,12 +67,13 @@ export function construiesteEmail(c: CerereContact, acum: Date, crm?: { id: stri
   const fisa = crm ? `${SITE.crm}/lead-uri/${crm.id}` : null;
   const ATENTIE = "ATENȚIE: lead-ul n-a intrat în CRM. Adaugă-l de mână.";
   const randCrm = crm === undefined ? [] : [fisa ? `În CRM: ${fisa}` : ATENTIE];
-  const text = [`Nume: ${c.nume}`, `Telefon: ${c.telefon}`, `Serviciu: ${serviciu}`, `Descriere: ${descriere}`, `Trimisă: ${trimisa}`, ...randCrm].join("\n");
+  const text = [`Nume: ${c.nume}`, `Telefon: ${c.telefon}`, `Serviciu: ${serviciu}`, ...(c.ghid ? [`A venit din ghidul: ${c.ghid}`] : []), `Descriere: ${descriere}`, `Trimisă: ${trimisa}`, ...randCrm].join("\n");
   const rand = (eticheta: string, valoare: string) => `<p><b>${eticheta}:</b> ${valoare}</p>`;
   const html = [
     rand("Nume", escapa(c.nume)),
     rand("Telefon", `<a href="tel:${tel}">${escapa(c.telefon)}</a>`),
     rand("Serviciu", escapa(serviciu)),
+    ...(c.ghid ? [rand("A venit din ghidul", escapa(c.ghid))] : []),
     rand("Descriere", escapa(descriere).replace(/\n/g, "<br>")),
     rand("Trimisă", escapa(trimisa)),
     ...(crm === undefined ? [] : [fisa ? `<p><a href="${fisa}">Deschide fișa în CRM</a></p>` : `<p><b>${ATENTIE}</b></p>`]),

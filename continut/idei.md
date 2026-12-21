@@ -1,6 +1,6 @@
 # Idei de postări
 
-Lista o ține skill-ul `idei`. Andrei alege ce intră în „De făcut”. Când o idee e postată, trece în „Postate”, cu data și slug-ul ghidului.
+Lista o ține skill-ul `idei`. Andrei alege ce intră în „De făcut”. Când o idee e postată, trece în „Postate”, cu data. Ideile de dinainte de 2026-12-17 au și ghid pe site; cele noi, nu (tutorialele stau doar pe rețele).
 
 ## De făcut
 

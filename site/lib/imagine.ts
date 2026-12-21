@@ -1,4 +1,2 @@
-import type { Ghid } from "./ghiduri";
-
-/** Calea publică a unei imagini a ghidului (din public/ghiduri/<dosar>/). */
-export const imagineGhid = (g: Pick<Ghid, "dosar">, fisier: string) => `/ghiduri/${g.dosar}/${fisier}`;
+/** Mărimea imaginilor care apar când cineva trimite un link. */
+export const MARIME_OG = { width: 1200, height: 630 } as const;

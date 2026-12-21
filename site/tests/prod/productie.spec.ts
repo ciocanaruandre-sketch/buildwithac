@@ -1,17 +1,27 @@
 import { test, expect } from "@playwright/test";
 
-// în producție apar doar ghidurile adevărate; cele de exemplu (inclusiv cel de test) nu
 test.describe("producție", () => {
-  test("homepage-ul arată ghidurile adevărate, fără exemple", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("h1")).toHaveText("buildwithac");
-    await expect(page.locator("#ghiduri")).toBeVisible();
-    await expect(page.locator("#ghiduri")).toContainText("Ghiduri gratuite");
-    await expect(page.locator("#ghiduri")).not.toContainText("Ghid de test");
-    await expect(page.locator("#portofoliu")).toBeVisible();
+  test("prima pagină și paginile de serviciu se indexează", async ({ page, request }) => {
+    for (const cale of ["/", "/servicii/site-de-prezentare", "/ghiduri", "/ghiduri/cat-costa-un-site-de-prezentare"]) {
+      expect((await page.goto(cale))!.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    }
+    expect(await (await request.get("/robots.txt")).text()).toContain("Allow: /");
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("/servicii/crm<");
+    expect(xml).not.toContain("exemplu");
+    expect(xml).not.toContain("/nou");
   });
 
-  test("site-urile-concept merg și nu intră în căutări", async ({ request }) => {
+  test("tutorialele vechi duc la lista de ghiduri", async ({ request }) => {
+    for (const slug of ["site-uri-fara-aer-de-ai", "animatii-video-cu-claude", "claude-tradingview-mcp", "harvey-agent-clienti", "clipuri-cu-claude-pe-vocea-ta", "raspuns-in-primul-minut"]) {
+      const raspuns = await request.get(`/ghiduri/${slug}`, { maxRedirects: 0 });
+      expect([raspuns.status(), raspuns.headers()["location"]]).toEqual([308, "/ghiduri"]);
+    }
+  });
+
+  test("site-urile concept merg și nu intră în căutări", async ({ request }) => {
     for (const slug of ["clinica", "frizerie", "tatuaje"]) {
       const r = await request.get(`/concepte/${slug}`);
       expect(r.status()).toBe(200);
@@ -30,21 +40,6 @@ test.describe("producție", () => {
       await expect(page.locator(tinta)).toBeInViewport();
     });
   }
-
-  test("pagina de ghiduri n-are ghidurile de exemplu", async ({ page }) => {
-    await page.goto("/ghiduri");
-    await expect(page.locator(".colaj .gc").first()).toBeVisible();
-    await expect(page.locator(".colaj")).not.toContainText("Ghid de test");
-    await expect(page.locator(".colaj")).not.toContainText("Animații video cu Claude");
-    await expect(page.getByText("Primul ghid vine curând.")).toHaveCount(0);
-  });
-
-  // statusul HTTP nu se verifică: primul acces dă 200 (problemă cunoscută, amânată pentru Plan 3)
-  test("ghidul de test nu există în producție", async ({ page }) => {
-    await page.goto("/ghiduri/exemplu-test");
-    await expect(page.locator("h1")).not.toHaveText("Ghid de test");
-    await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
-  });
 
   test("un ghid inexistent duce la 404-ul nostru", async ({ page }) => {
     // slug nou la fiecare rulare: prima cerere, nu una din cache, trebuie să dea 404

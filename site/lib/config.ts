@@ -5,6 +5,8 @@ export const SITE = {
   crm: "https://crm.buildwithac.ro",
   emailContact: "contact@buildwithac.ro",
   emailFormular: "formular@buildwithac.ro",
+  // numărul personal al lui Andrei, deocamdată (hotărât 2026-12-18); mai târziu, poate unul de WhatsApp Business
+  telefon: { afisat: "0774 675 983", numar: "+40774675983", whatsapp: "https://wa.me/40774675983" },
   instagram: { handle: "@buildwithac.ai", url: "https://www.instagram.com/buildwithac.ai/" },
   tiktok: { handle: "@buildwithac.ai", url: "https://www.tiktok.com/@buildwithac.ai" },
   // Microsoft Clarity: se încarcă doar după „Accept” în bannerul de cookie-uri

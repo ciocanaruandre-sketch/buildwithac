@@ -1,0 +1,44 @@
+/* Subsolul: varianta A „Antetul”, pe vișiniu foarte închis (ales 2026-12-18). Telefonul întâi (390 px). */
+.sb {
+  --sb-mut: rgba(246, 239, 227, .72); --sb-lin: rgba(246, 239, 227, .18); --sb-acc: var(--acc-des);
+  /* tonurile logo-ului, mai deschise, ca să se vadă pe închis */
+  --lg-1: #e2566b; --lg-2: #b82a40; --lg-3: #85172a; --lg-4: #c93850; --lg-5: #f08a9a;
+  padding: 48px 0 32px; font-size: 15px; line-height: 1.5; background: #25050f; color: var(--cream);
+}
+.sb a, .sb-mici button { transition: color .2s; }
+.sb a:hover, .sb-mici button:hover { color: var(--sb-acc); }
+.sb-cap { font-size: 14px; color: var(--sb-mut); }
+.sb-servicii li a, .sb-pagini li a { display: block; padding: 7px 0; font-weight: 550; letter-spacing: -.01em; }
+.sb-cap + ul { margin-top: 6px; }
+.sb-unde { max-width: 34ch; color: var(--sb-mut); }
+.sb-contact a { display: inline-flex; align-items: center; gap: 9px; padding: 6px 0; font-weight: 550; }
+.sb-contact i { width: 7px; height: 7px; margin-left: 3px; border-radius: 50%; background: #2fbf6b; box-shadow: 0 0 0 3px rgba(47, 191, 107, .18); }
+.sb-retele { display: flex; gap: 8px; }
+.sb-retele a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--sb-lin); }
+.sb-retele svg { width: 20px; height: 20px; }
+.sb-firma { display: grid; gap: 2px; font-style: normal; font-size: 13.5px; color: var(--sb-mut); }
+.sb-firma b { font-weight: 600; color: var(--cream); }
+.sb-sal { display: grid; place-items: center start; width: 250px; height: 50px; flex: none; }
+.sb-sal img { width: 201px; height: 50px; }
+.sb-sus { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+.sb-jos { display: grid; gap: 22px; margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--sb-lin); }
+.sb-mici { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 20px; font-size: 13.5px; color: var(--sb-mut); }
+.sb-mici > * { padding: 8px 0; }
+.sb-mici button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (min-width: 760px) {
+  .sb-jos { grid-template-columns: 1fr auto; align-items: center; }
+  .sb-sal { place-items: center end; }
+}
+
+.sb-noi { grid-column: 1 / -1; }
+.sb-unde { margin-top: 18px; }
+.sb-contact { margin-top: 16px; }
+.sb .sb-tel { font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
+.sb-retele { margin: 14px 0 0; }
+@media (min-width: 900px) {
+  .sb { padding-top: 72px; }
+  .sb-sus { grid-template-columns: 1.5fr 1fr .7fr; gap: 60px; }
+  .sb-noi { grid-column: auto; }
+}
+
+.sb :focus-visible { outline-color: var(--sb-acc); }

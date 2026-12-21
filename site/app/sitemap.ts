@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
+import { PAGINI_SERVICII } from "@/components/nou/servicii/pagini";
 import { SITE } from "@/lib/config";
-import { toateGhidurile } from "@/lib/ghiduri";
+import { ghiduriFirme } from "@/lib/ghiduri";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pagini = ["", "/ghiduri", "/confidentialitate"].map((cale) => ({ url: `${SITE.url}${cale}` }));
-  const ghiduri = toateGhidurile().map((g) => ({ url: `${SITE.url}/ghiduri/${g.slug}`, lastModified: g.actualizat }));
-  return [...pagini, ...ghiduri];
+  const pagini = ["", "/ghiduri", "/confidentialitate", ...PAGINI_SERVICII.map((p) => `/servicii/${p.slug}`)];
+  return [
+    ...pagini.map((cale) => ({ url: `${SITE.url}${cale}` })),
+    ...ghiduriFirme().map((g) => ({ url: `${SITE.url}/ghiduri/${g.slug}`, lastModified: g.actualizat })),
+  ];
 }

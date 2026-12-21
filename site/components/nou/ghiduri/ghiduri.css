@@ -1,0 +1,51 @@
+/* Lista ghidurilor pentru firme (/ghiduri). Telefonul întâi. Totul sub .n-pagina. */
+
+.gl-sus { padding: 104px 0 28px; }
+.gl-sus h1 { margin-top: 18px; font: 650 clamp(34px, 9vw, 60px)/1.04 var(--nf-inter); letter-spacing: -.045em; max-width: 16ch; }
+.gl-corp { padding-bottom: 32px; }
+
+.gl-min { font-size: 13px; color: var(--gri); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* rândul unui ghid */
+.gl-rand { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: baseline; padding: 18px 4px; border-radius: 12px; transition: background .2s; }
+.gl-rand h3 { font-size: 17.5px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; transition: color .2s; }
+.gl-rand p { grid-column: 1 / -1; font-size: 14.5px; color: var(--mut); max-width: 62ch; }
+.gl-rand .gl-min { grid-row: 1; grid-column: 2; }
+.gl-rand .n-sag { display: none; color: var(--acc); opacity: .5; }
+.gl-rand:hover { background: #f3f1ec; }
+.gl-rand:hover h3 { color: var(--acc); }
+li + li > .gl-rand { border-top: 1px solid var(--lin); }
+@media (min-width: 760px) {
+  .gl-rand { grid-template-columns: minmax(220px, 1fr) minmax(0, 1.4fr) 110px 24px; align-items: center; padding: 22px 8px; }
+  .gl-rand p, .gl-rand .gl-min { grid-row: auto; grid-column: auto; }
+  .gl-rand .gl-min { text-align: right; }
+  .gl-rand .n-sag { display: block; transition: transform .2s, opacity .2s; }
+  .gl-rand:hover .n-sag { transform: translateX(4px); opacity: 1; }
+}
+
+/* filele și lista */
+.gl-file {
+  position: sticky; top: 74px; z-index: 20; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -20px 18px; padding: 10px 20px; background: linear-gradient(var(--fb) 70%, rgba(241, 239, 234, 0));
+}
+.gl-file::-webkit-scrollbar { display: none; }
+.gl-file button {
+  flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--lin); background: #fff; color: var(--ink);
+  font: 550 14px/1 var(--nf-inter); cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.gl-file button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.gl-sectiune + .gl-sectiune { margin-top: 26px; }
+.gl-sectiune h2 { font-size: 22px; font-weight: 650; letter-spacing: -.03em; padding-bottom: 6px; }
+.gl-filtrate { background: #fbfaf7; border: 1px solid var(--lin); border-radius: 22px; padding: 18px 18px 10px; }
+@media (min-width: 900px) { .gl-file { margin-inline: 0; padding-inline: 0; } }
+
+/* puntea spre servicii */
+.gl-punte {
+  margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+  padding: 22px 22px; border-radius: 20px; background: var(--panou); color: var(--cream);
+}
+.gl-punte > span:first-child { display: grid; gap: 4px; max-width: 52ch; }
+.gl-punte b { font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+.gl-punte > span:first-child > span { font-size: 14.5px; color: rgba(246, 239, 227, .75); }
+.gl-punte-l { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--acc-des); }
+.gl-punte:hover .n-sag { transform: translateX(3px); }
