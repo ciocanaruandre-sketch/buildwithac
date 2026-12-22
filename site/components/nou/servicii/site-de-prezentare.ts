@@ -35,7 +35,6 @@ export const SITE_PREZENTARE: PaginaServiciu = {
     { titlu: "Înscrierea în Google", text: "Search Console, harta site-ului și cererea de indexare, ca site-ul să apară în căutări." },
   ],
   nuIntra: [
-    "Versiunea în altă limbă",
     "Funcții noi după ce ai aprobat site\u2011ul",
     "Schimbarea designului aprobat",
     "Ședințe foto",

@@ -182,7 +182,7 @@ export const NOTITE_SITE = [
   { id: "recenzii", titlu: "Recenzii vizibile", text: "Părerea clienților, evidențiată pe site." },
   { id: "contact", titlu: "Programul și harta", text: "Un click pentru apel, unul pentru locație." },
 ] as const;
-export const DURATA_NOTITA = 2600;
+export const DURATA_NOTITA = 3200;
 
 /* ---------- bucata 3: portofoliul (doar munca noastră; ecranele sunt simulări) ---------- */
 

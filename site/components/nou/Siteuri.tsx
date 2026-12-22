@@ -30,42 +30,44 @@ export function Siteuri() {
 /** Site-ul clinicii (date fictive), desenat în ecranul telefonului. */
 function MiniSite({ ecranRef }: { ecranRef: RefObject<HTMLDivElement | null> }) {
   return (
-    <div className="s-site" ref={ecranRef}>
-      <div className="s-nav" data-sectiune="sus">
-        <b className="s-logo"><Dinte />{CLINICA.nume}</b>
-        <span className="s-burger"><i /><i /></span>
-      </div>
-      <div className="s-erou">
-        <div className="s-foto">
-          <Image src="/concepte/clinica/foto/explica.webp" alt="" fill sizes="260px" />
+    <div className="s-site">
+      <div className="s-rola" ref={ecranRef}>
+        <div className="s-nav" data-sectiune="sus">
+          <b className="s-logo"><Dinte />{CLINICA.nume}</b>
+          <span className="s-burger"><i /><i /></span>
         </div>
-        <p className="s-titlu">{CLINICA.titlu}</p>
-        <p className="s-par">{CLINICA.text}</p>
-        <div className="s-butoane">
-          <span className="s-btn1">Programează-te online</span>
-          <span className="s-btn2">Sună</span>
-        </div>
-      </div>
-      <div className="s-carduri" data-sectiune="servicii">
-        <p className="s-mic">Servicii</p>
-        {CLINICA.servicii.map((s) => (
-          <div className="s-card" key={s.nume}>
-            <b>{s.nume}</b>
-            <span>{s.ce}</span>
+        <div className="s-erou">
+          <div className="s-foto">
+            <Image src="/concepte/clinica/foto/explica.webp" alt="" fill sizes="260px" />
           </div>
-        ))}
+          <p className="s-titlu">{CLINICA.titlu}</p>
+          <p className="s-par">{CLINICA.text}</p>
+          <div className="s-butoane">
+            <span className="s-btn1">Programează-te online</span>
+            <span className="s-btn2">Sună</span>
+          </div>
+        </div>
+        <div className="s-carduri" data-sectiune="servicii">
+          <p className="s-mic">Servicii</p>
+          {CLINICA.servicii.map((s) => (
+            <div className="s-card" key={s.nume}>
+              <b>{s.nume}</b>
+              <span>{s.ce}</span>
+            </div>
+          ))}
+        </div>
+        <div className="s-recenzie" data-sectiune="recenzii">
+          <span className="s-stele" aria-label="5 stele">★★★★★</span>
+          <p>„{CLINICA.recenzie.text}”</p>
+          <small>{CLINICA.recenzie.cine} · recenzie pe Google</small>
+        </div>
+        <div className="s-contact" data-sectiune="contact">
+          <div className="s-harta" aria-hidden="true"><HartaMica /></div>
+          <p><b>{CLINICA.adresa}</b><span>L–V 9–19 · S 9–14</span></p>
+          <div className="s-butoane"><span className="s-btn1">Sună</span><span className="s-btn2">Drum până aici</span></div>
+        </div>
+        <div className="s-subsol"><b><Dinte />{CLINICA.nume}</b><span>Programări online, non-stop</span></div>
       </div>
-      <div className="s-recenzie" data-sectiune="recenzii">
-        <span className="s-stele" aria-label="5 stele">★★★★★</span>
-        <p>„{CLINICA.recenzie.text}”</p>
-        <small>{CLINICA.recenzie.cine} · recenzie pe Google</small>
-      </div>
-      <div className="s-contact" data-sectiune="contact">
-        <div className="s-harta" aria-hidden="true"><HartaMica /></div>
-        <p><b>{CLINICA.adresa}</b><span>L–V 9–19 · S 9–14</span></p>
-        <div className="s-butoane"><span className="s-btn1">Sună</span><span className="s-btn2">Drum până aici</span></div>
-      </div>
-      <div className="s-subsol"><b><Dinte />{CLINICA.nume}</b><span>Programări online, non-stop</span></div>
     </div>
   );
 }
@@ -78,12 +80,14 @@ function TelefonAdnotat() {
   const { i, tura, merge, alege } = useTura(DURATE_B, ref);
   const notita = NOTITE_SITE[i];
 
-  // derulează ecranul telefonului la bucata notiței active (la ultima, browserul se oprește la capătul site-ului)
+  // mută site-ul din telefon la bucata notiței active, cel mult până la capătul lui. Cu transform (animat în nou.css),
+  // nu cu scrollTo: derularea browserului dura 0,3 s și sărea din pixel în pixel
   useEffect(() => {
     const e = ecran.current;
     const tinta = e?.querySelector<HTMLElement>(`[data-sectiune="${notita.id}"]`);
-    if (!e || !tinta) return;
-    e.scrollTo({ top: Math.max(0, tinta.offsetTop - 44), behavior: "smooth" });
+    if (!e?.parentElement || !tinta) return;
+    const capat = Math.max(0, e.offsetHeight - e.parentElement.clientHeight);
+    e.style.transform = `translate3d(0, ${-Math.min(capat, Math.max(0, tinta.offsetTop - 44))}px, 0)`;
   }, [notita.id]);
 
   return (
@@ -111,12 +115,16 @@ function TelefonAdnotat() {
         </div>
       </div>
       <div className="s-notita-mobil" aria-live="polite">
-        <AnimatePresence mode="wait">
-          <motion.div key={notita.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>
-            <b>{notita.titlu}</b>
-            <span>{notita.text}</span>
-          </motion.div>
-        </AnimatePresence>
+        <div className="s-notita-loc">
+          {/* toate notițele, invizibile, țin înălțimea celei mai lungi: altfel telefonul tresare la fiecare schimbare */}
+          {NOTITE_SITE.map((x) => <div key={x.id} className="s-notita-umbra" aria-hidden="true"><b>{x.titlu}</b><span>{x.text}</span></div>)}
+          <AnimatePresence mode="wait">
+            <motion.div key={notita.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}>
+              <b>{notita.titlu}</b>
+              <span>{notita.text}</span>
+            </motion.div>
+          </AnimatePresence>
+        </div>
         <div className="s-puncte">
           {NOTITE_SITE.map((x, n) => (
             <button key={x.id} type="button" aria-label={x.titlu} className={n === i ? "activ" : ""} onClick={() => alege(n)} />
